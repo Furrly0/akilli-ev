@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { DayTeaser } from "@/components/home/DayTeaser";
+import { HouseTour } from "@/components/home/HouseTour";
 import { SitePlan } from "@/components/SitePlan";
 import { StatusCard } from "@/components/StatusCard";
+import tour from "@/content/tour.json";
 import { getDictionary, readLang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/metadata";
 import { pageHref } from "@/lib/pages";
@@ -65,6 +67,8 @@ export default async function HomePage({ params }: Props) {
           <p className="mt-8 max-w-lg text-lg">{home.statementText}</p>
         </div>
       </section>
+
+      <HouseTour t={tour[lang]} href={pageHref(lang, "systems")} />
 
       <DayTeaser lang={lang} />
 

@@ -1,0 +1,186 @@
+/*
+  Ev turunun iki hâli var:
+  1) Tur: fotoğraf ekranda yapışık kalır, kaydırdıkça kamera ilerler.
+  2) Liste: JavaScript yoksa, hareket azaltma açıksa ya da ekran çok alçaksa duraklar alt alta durur.
+*/
+
+/* 1) Tur */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 34rem) {
+  /* Bölüm uzun, sahne bir ekran: aradaki fark turun kaydırma payıdır (yaklaşık 4,2 ekran) */
+  .tour {
+    height: 520svh;
+  }
+
+  /* svh: telefonda adres çubuğu açılıp kapanınca boy değişmez. 4.5rem üst menünün boyu */
+  .stage {
+    position: sticky;
+    top: 4.5rem;
+    height: calc(100svh - 4.5rem);
+    overflow: hidden;
+    --photo: 46%; /* telefonda fotoğrafın sahnedeki payı */
+  }
+
+  /* Kısa telefonlarda yazıya daha çok yer kalsın */
+  @media (height < 44rem) {
+    .stage {
+      --photo: 37%;
+    }
+  }
+
+  /* Tablette yazı az yer kaplar, fotoğraf büyür */
+  @media (width >= 48rem) {
+    .stage {
+      --photo: 52%;
+    }
+  }
+
+  /* Telefonda fotoğraf üstte, yazı altta */
+  .photos {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--photo);
+    overflow: hidden;
+    container-type: size; /* aşağıdaki cqw ve cqh bu kutunun eni ve boyu */
+  }
+
+  /* 16:9 fotoğraf kutuyu hep doldurur ve sağa yaslanır, çünkü ev fotoğrafın sağında */
+  .film {
+    position: absolute;
+    right: 0;
+    top: min(0px, (100cqh - 56.25cqw) * 0.2);
+    width: max(100cqw, 177.78cqh);
+    transform-origin: 0 0;
+  }
+
+  .dot {
+    position: absolute;
+  }
+
+  .closeUp {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+
+  /* Bütün yazılar aynı yerde üst üste durur, her an yalnız biri görünür */
+  .caption {
+    position: absolute;
+    inset: calc(var(--photo) + 1.5rem) 1.25rem auto;
+  }
+
+  .listPhoto {
+    display: none;
+  }
+
+  .panel {
+    position: absolute;
+    inset: var(--photo) 0 0;
+  }
+
+  .progress {
+    position: absolute;
+    inset: 0 0 auto;
+  }
+
+  /* Geniş ekranda fotoğraf bütün sahneyi kaplar, koyu yazı paneli soldan üstüne kayar */
+  @media (width >= 64rem) and (aspect-ratio >= 3/2) {
+    .photos {
+      height: 100%;
+    }
+
+    .panel {
+      inset: 0 auto 0 0;
+      width: 36%;
+    }
+
+    .closeUp {
+      left: 36%;
+    }
+
+    .caption {
+      inset: 26% auto auto 4vw;
+      width: 28vw;
+    }
+
+    .progress {
+      inset: auto auto 3rem 4vw;
+      width: 28vw;
+    }
+
+    /* İlk ve son yazı fotoğrafın açık gökyüzünde durur, bu yüzden koyu renktir */
+    .onSky {
+      top: 6%;
+      color: var(--text);
+    }
+
+    .onSky a:focus-visible {
+      outline-color: var(--primary);
+    }
+  }
+
+  @media (width < 64rem) or (aspect-ratio < 3/2) {
+    /* Dar ekranda panel hep yerinde durur */
+    .panel {
+      transform: none !important;
+    }
+
+    /* Son düğme koyu zeminde durur, bu yüzden beyazdır */
+    .onSky a {
+      background: var(--surface);
+      color: var(--text);
+    }
+  }
+}
+
+/* 2) Liste */
+@media not ((scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 34rem)) {
+  .closeUp,
+  .dot,
+  .panel,
+  .progress {
+    display: none;
+  }
+
+  /* Motion'un tur için yazdığı saydamlık ve kayma listede geçersizdir */
+  .film,
+  .caption,
+  .state {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .link {
+    pointer-events: auto !important;
+  }
+
+  .listPhoto {
+    margin-bottom: 1.5rem;
+  }
+
+  .caption {
+    width: min(100% - 2.5rem, 75rem);
+    margin: 4rem auto;
+  }
+
+  .onSky a {
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .tour {
+    padding-bottom: 1rem;
+  }
+
+  @media (width >= 48rem) {
+    .stop {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .listPhoto {
+      margin-bottom: 0;
+    }
+  }
+}
