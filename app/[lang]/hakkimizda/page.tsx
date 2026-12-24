@@ -3,7 +3,8 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { PageIntro } from "@/components/PageIntro";
 import { getDictionary, readLang } from "@/lib/i18n";
-import { pageHref, pageMetadata } from "@/lib/pages";
+import { pageMetadata } from "@/lib/metadata";
+import { pageHref } from "@/lib/pages";
 
 type Props = PageProps<"/[lang]/hakkimizda">;
 

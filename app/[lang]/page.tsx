@@ -6,7 +6,8 @@ import { DayTeaser } from "@/components/home/DayTeaser";
 import { SitePlan } from "@/components/SitePlan";
 import { StatusCard } from "@/components/StatusCard";
 import { getDictionary, readLang } from "@/lib/i18n";
-import { pageHref, pageMetadata } from "@/lib/pages";
+import { pageMetadata } from "@/lib/metadata";
+import { pageHref } from "@/lib/pages";
 
 type Props = PageProps<"/[lang]">;
 

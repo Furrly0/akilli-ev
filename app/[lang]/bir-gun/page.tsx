@@ -25,7 +25,8 @@ import { PageIntro } from "@/components/PageIntro";
 import { StatusCard } from "@/components/StatusCard";
 import dayTexts from "@/content/day.json";
 import { getDictionary, type Lang, readLang } from "@/lib/i18n";
-import { pageHref, pageMetadata } from "@/lib/pages";
+import { pageMetadata } from "@/lib/metadata";
+import { pageHref } from "@/lib/pages";
 
 type Props = PageProps<"/[lang]/bir-gun">;
 

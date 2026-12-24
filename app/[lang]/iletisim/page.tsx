@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { SitePlan } from "@/components/SitePlan";
 import { getDictionary, readLang } from "@/lib/i18n";
-import { pageMetadata } from "@/lib/pages";
+import { pageMetadata } from "@/lib/metadata";
 
 type Props = PageProps<"/[lang]/iletisim">;
 

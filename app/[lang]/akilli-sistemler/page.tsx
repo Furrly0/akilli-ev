@@ -6,7 +6,8 @@ import { RuleFlow } from "@/components/systems/RuleFlow";
 import { SystemCards } from "@/components/systems/SystemCards";
 import { systemsTexts } from "@/components/systems/texts";
 import { getDictionary, readLang } from "@/lib/i18n";
-import { pageHref, pageMetadata } from "@/lib/pages";
+import { pageMetadata } from "@/lib/metadata";
+import { pageHref } from "@/lib/pages";
 
 type Props = PageProps<"/[lang]/akilli-sistemler">;
 
