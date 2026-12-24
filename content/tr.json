@@ -1,10 +1,47 @@
 {
-  "meta": {
-    "title": "Hanea | Akıllı ev sistemleri",
-    "description": "Hanea; ışığı, iklimi, güvenliği ve enerjiyi tek yerden yöneten akıllı ev sistemidir."
+  "site": {
+    "name": "Hanea",
+    "tagline": "Hanea Evleri için akıllı ev sistemi.",
+    "note": "Hanea, bir ders projesi için kurgulanmış bir markadır."
+  },
+  "ui": {
+    "skip": "İçeriğe geç",
+    "mainNav": "Ana menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "otherLang": "English",
+    "otherLangLabel": "Switch to English"
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "systems": "Akıllı Sistemler",
+    "day": "Bir Gün",
+    "contact": "İletişim"
   },
   "home": {
+    "metaTitle": "Hanea | Akıllı ev sistemleri",
+    "metaDescription": "Hanea; ışığı, iklimi, güvenliği ve enerjiyi tek yerden yöneten akıllı ev sistemidir.",
     "title": "Eviniz güne sizinle başlar.",
-    "text": "Hanea; ışığı, iklimi, güvenliği ve enerjiyi tek yerden yönetir."
+    "text": "Hanea; ışığı, iklimi, güvenliği ve enerjiyi tek yerden yönetir.",
+    "primary": "Sistemleri gör",
+    "secondary": "Bize yazın"
+  },
+  "systems": {
+    "metaTitle": "Akıllı Sistemler | Hanea",
+    "metaDescription": "Işık, iklim, güvenlik ve enerji: Hanea evindeki akıllı cihazlar ve onları yöneten kontrol paneli.",
+    "title": "Akıllı sistemler",
+    "text": "Işık, iklim, güvenlik ve enerji tek panelde buluşur. Evde olmasanız da ne olup bittiğini görür, dilediğinizi değiştirirsiniz."
+  },
+  "day": {
+    "metaTitle": "Hanea Sakininin Bir Günü | Hanea",
+    "metaDescription": "Sabah uyanıştan gece kapanışa kadar bir Hanea sakininin günü ve evin ona nasıl eşlik ettiği.",
+    "title": "Hanea sakininin bir günü",
+    "text": "Perde güneşle açılır, kapı arkanızdan kilitlenir, ev siz dönmeden ısınır. Sabahtan geceye bir günü birlikte izleyin."
+  },
+  "contact": {
+    "metaTitle": "İletişim | Hanea",
+    "metaDescription": "Evinize uygun Hanea sistemini konuşmak için bize yazın.",
+    "title": "Evinizi konuşalım",
+    "text": "Kaç odanız olduğunu ve en çok neyi kolaylaştırmak istediğinizi yazın, size uygun sistemi önerelim."
   }
 }

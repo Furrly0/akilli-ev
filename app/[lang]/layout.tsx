@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { Footer } from "@/components/Footer";
+import { Header } from "@/components/Header";
 import { fontVariables } from "@/lib/fonts";
-import { getDictionary, isLang, languages } from "@/lib/i18n";
+import { getDictionary, languages, readLang } from "@/lib/i18n";
 import "../globals.css";
 
 // Yalnız /tr/ ve /en/ üretilir, başka bir dil adresi 404 verir.
@@ -11,19 +11,22 @@ export function generateStaticParams() {
   return languages.map((lang) => ({ lang }));
 }
 
-export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLang(lang)) notFound();
-  return getDictionary(lang).meta;
-}
-
 export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
-  const { lang } = await params;
-  if (!isLang(lang)) notFound();
+  const lang = await readLang(params);
+  const { nav, ui, site } = getDictionary(lang);
 
   return (
     <html lang={lang} className={fontVariables}>
-      <body>{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <a href="#icerik" className="skip-link">
+          {ui.skip}
+        </a>
+        <Header lang={lang} texts={{ nav, ui, site }} />
+        <main id="icerik" tabIndex={-1} className="flex-1">
+          {children}
+        </main>
+        <Footer lang={lang} texts={{ nav, site }} />
+      </body>
     </html>
   );
 }

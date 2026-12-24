@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import en from "@/content/en.json";
 import tr from "@/content/tr.json";
 
@@ -14,4 +15,11 @@ export function isLang(value: string): value is Lang {
 
 export function getDictionary(lang: Lang) {
   return dictionaries[lang];
+}
+
+// Adresteki dili okur: /tr/... -> "tr"
+export async function readLang(params: Promise<{ lang: string }>): Promise<Lang> {
+  const { lang } = await params;
+  if (!isLang(lang)) notFound();
+  return lang;
 }

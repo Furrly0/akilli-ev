@@ -1,10 +1,47 @@
 {
-  "meta": {
-    "title": "Hanea | Smart home systems",
-    "description": "Hanea is a smart home system that runs lighting, climate, security and energy from one place."
+  "site": {
+    "name": "Hanea",
+    "tagline": "The smart home system for Hanea Homes.",
+    "note": "Hanea is a fictional brand created for a course project."
+  },
+  "ui": {
+    "skip": "Skip to content",
+    "mainNav": "Main menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "otherLang": "Türkçe",
+    "otherLangLabel": "Türkçeye geç"
+  },
+  "nav": {
+    "home": "Home",
+    "systems": "Smart Systems",
+    "day": "One Day",
+    "contact": "Contact"
   },
   "home": {
+    "metaTitle": "Hanea | Smart home systems",
+    "metaDescription": "Hanea is a smart home system that runs lighting, climate, security and energy from one place.",
     "title": "Your home starts the day with you.",
-    "text": "Hanea runs lighting, climate, security and energy from one place."
+    "text": "Hanea runs lighting, climate, security and energy from one place.",
+    "primary": "See the systems",
+    "secondary": "Write to us"
+  },
+  "systems": {
+    "metaTitle": "Smart Systems | Hanea",
+    "metaDescription": "Lighting, climate, security and energy: the smart devices in a Hanea home and the panel that runs them.",
+    "title": "Smart systems",
+    "text": "Lighting, climate, security and energy meet in one panel. Even when you are away, you can see what is happening and change what you like."
+  },
+  "day": {
+    "metaTitle": "A Day in a Hanea Home | Hanea",
+    "metaDescription": "From waking up to lights out: one day with a Hanea resident and how the home keeps up.",
+    "title": "A day with a Hanea resident",
+    "text": "The blinds open with the sun, the door locks behind you and the house warms up before you return. Follow one day from morning to night."
+  },
+  "contact": {
+    "metaTitle": "Contact | Hanea",
+    "metaDescription": "Write to us to talk about the right Hanea system for your home.",
+    "title": "Let's talk about your home",
+    "text": "Tell us how many rooms you have and what you would most like to make easier, and we will suggest a system that fits."
   }
 }
