@@ -1,0 +1,60 @@
+{
+  "tr": {
+    "title": "Sensörün gözünden bakın",
+    "text": "Sensör sizi tanımaz, yalnız hareket eden sıcaklığı fark eder. Koridordakinin bir kamera olmadığını kendiniz görün.",
+    "photoAlt": "Akşam vakti bir evin girişi: solda duvarda yuvarlak hareket sensörü, ortada ahşap merdiven, sağda açık kapıdan giren omzu çantalı bir adam.",
+    "divider": "İki görüntü arasındaki ayraç",
+    "dividerValue": "Sizin gördüğünüz: %{n}",
+    "view": "Kimin gözünden?",
+    "eye": "Sizin gözünüz",
+    "sensor": "Sensörün gözü",
+    "eyeLabel": "Sizin gördüğünüz",
+    "sensorLabel": "Sensörün gördüğü",
+    "who": "Kim geçsin?",
+    "person": "İnsan",
+    "cat": "Kedi",
+    "pass": "Geçsin",
+    "wait": "Işık ne kadar beklesin?",
+    "short": "Kısa · 1 dk",
+    "long": "Uzun · 5 dk",
+    "demo": "Bu gösterimde {n} saniye sürer.",
+    "seconds": "{n} sn",
+    "status": {
+      "start": "Kapıdaki kişi henüz kıpırdamadı. Sensöre göre koridor boş.",
+      "personPassing": "Sıcaklık bir bölgeden ötekine geçiyor. Hareket var, ışık yanıyor.",
+      "catPassing": "Kedi geçiyor. Alçaktan giden küçük bir iz, o kadar.",
+      "waiting": "Işık sizi karanlıkta bırakmaz. Yeniden hareket olursa süre baştan başlar.",
+      "personDone": "Süre doldu, yeni hareket olmadı. Koridor karardı.",
+      "catDone": "Işık yanmadı. Evcil hayvan ayarı küçük ve alçak hareketi saymaz."
+    }
+  },
+  "en": {
+    "title": "See what the sensor sees",
+    "text": "The sensor doesn't know who you are, it only notices warmth that moves. See for yourself that this is not a camera in your hallway.",
+    "photoAlt": "A home entrance in the evening: a round motion sensor on the wall to the left, wooden stairs in the middle, and a man with a shoulder bag coming in through the open door on the right.",
+    "divider": "Divider between the two views",
+    "dividerValue": "What you see: {n}%",
+    "view": "Whose eyes?",
+    "eye": "Your eyes",
+    "sensor": "Sensor's eyes",
+    "eyeLabel": "What you see",
+    "sensorLabel": "What it sees",
+    "who": "Who walks by?",
+    "person": "Person",
+    "cat": "Cat",
+    "pass": "Walk by",
+    "wait": "How long should the light wait?",
+    "short": "Short · 1 min",
+    "long": "Long · 5 min",
+    "demo": "In this demo it takes {n} seconds.",
+    "seconds": "{n} s",
+    "status": {
+      "start": "The person at the door hasn't moved yet. To the sensor, the hallway is empty.",
+      "personPassing": "Warmth is moving from one zone to the next. That's motion, so the light comes on.",
+      "catPassing": "A cat is walking by. Just a small trace, low to the floor.",
+      "waiting": "The light won't leave you in the dark. Any new motion restarts the timer.",
+      "personDone": "Time is up and nothing else moved. The hallway went dark.",
+      "catDone": "The light stayed off. The pet setting ignores small, low movement."
+    }
+  }
+}

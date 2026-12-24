@@ -1,0 +1,142 @@
+{
+  "tr": {
+    "title": "Kuralınızı kurun",
+    "text": "Altı çizili yerlere dokunup cümleyi değiştirin. Bir kez söylersiniz, ev her seferinde kendisi yapar.",
+    "whenLabel": "Ne zaman",
+    "deviceLabel": "Hangi cihaz",
+    "actionLabel": "Ne yapsın",
+    "when": {
+      "sunset": "Güneş batınca",
+      "leave": "Herkes evden çıkınca",
+      "movie": "Film başlayınca",
+      "bed": "Yatma saatinde"
+    },
+    "device": {
+      "living": "salon ışığı",
+      "garden": "bahçe yolu ışığı",
+      "pool": "havuz ışığı",
+      "curtain": "salon perdesi",
+      "door": "dış kapı"
+    },
+    "action": {
+      "on": "yansın",
+      "dim": "kısılsın",
+      "off": "sönsün",
+      "open": "açılsın",
+      "close": "kapansın",
+      "lock": "kilitlensin"
+    },
+    "doorNote": "Kapı kendiliğinden kilitlenir ama açılmaz; kilidi yalnız siz açarsınız.",
+    "try": "Dene",
+    "houseAlt": "Aynı ev: kuralın çalıştırdığı ışık, perde ya da kapı burada değişir",
+    "idle": "Dene'ye basın, kural evde çalışsın.",
+    "trigger": {
+      "sunset": "Güneş batıyor.",
+      "leave": "Herkes evden çıkıyor.",
+      "movie": "Film başlıyor.",
+      "bed": "Yatma saati geldi."
+    },
+    "subject": {
+      "living": "Salon ışığı",
+      "garden": "Bahçe yolu ışığı",
+      "pool": "Havuz ışığı",
+      "curtain": "Salon perdesi",
+      "door": "Dış kapı"
+    },
+    "changing": {
+      "on": "yanıyor",
+      "dim": "kısılıyor",
+      "off": "sönüyor",
+      "open": "açılıyor",
+      "close": "kapanıyor",
+      "lock": "kilitleniyor"
+    },
+    "done": {
+      "on": "yandı",
+      "dim": "kısıldı",
+      "off": "söndü",
+      "open": "açıldı",
+      "close": "kapandı",
+      "lock": "kilitlendi"
+    },
+    "internet": "İnternet",
+    "on": "Açık",
+    "off": "Kesik",
+    "cloud": "Bulut",
+    "noInternet": "İnternet yok",
+    "local": "Yerel ağda çalışıyor",
+    "onlineNote": "Kurallar buluttan değil, evin içindeki merkezden çalışır. İnterneti kesip yeniden deneyin.",
+    "offlineNote": "Kurallar evin içindeki merkezde durduğu için çalışmayı sürdürür. Dışarıdayken telefondan kontrol ise internet gelene kadar çalışmaz.",
+    "readyTitle": "Hazır kuralı dene"
+  },
+  "en": {
+    "title": "Build your own rule",
+    "text": "Tap the underlined parts to change the sentence. Say it once and the house does it every time.",
+    "whenLabel": "When",
+    "deviceLabel": "Which device",
+    "actionLabel": "What it does",
+    "when": {
+      "sunset": "At sunset",
+      "leave": "When everyone leaves",
+      "movie": "When a movie starts",
+      "bed": "At bedtime"
+    },
+    "device": {
+      "living": "the living room light",
+      "garden": "the garden path light",
+      "pool": "the pool light",
+      "curtain": "the living room curtain",
+      "door": "the front door"
+    },
+    "action": {
+      "on": "turn on",
+      "dim": "dim",
+      "off": "turn off",
+      "open": "open",
+      "close": "close",
+      "lock": "lock"
+    },
+    "doorNote": "The door can lock by itself but never unlock; only you can unlock it.",
+    "try": "Try it",
+    "houseAlt": "The same house: the light, curtain or door in your rule changes here",
+    "idle": "Press Try it to run the rule.",
+    "trigger": {
+      "sunset": "The sun is setting.",
+      "leave": "Everyone is leaving.",
+      "movie": "The movie is starting.",
+      "bed": "It's bedtime."
+    },
+    "subject": {
+      "living": "The living room light",
+      "garden": "The garden path light",
+      "pool": "The pool light",
+      "curtain": "The living room curtain",
+      "door": "The front door"
+    },
+    "changing": {
+      "on": "is turning on",
+      "dim": "is dimming",
+      "off": "is turning off",
+      "open": "is opening",
+      "close": "is closing",
+      "lock": "is locking"
+    },
+    "done": {
+      "on": "is on",
+      "dim": "is dimmed",
+      "off": "is off",
+      "open": "is open",
+      "close": "is closed",
+      "lock": "is locked"
+    },
+    "internet": "Internet",
+    "on": "On",
+    "off": "Cut off",
+    "cloud": "Cloud",
+    "noInternet": "No internet",
+    "local": "Running locally",
+    "onlineNote": "Rules run from the hub inside the house, not from the cloud. Cut the internet and try again.",
+    "offlineNote": "Rules keep running because they live on the hub inside the house. Controlling the house from your phone while you're away won't work until the internet is back.",
+    "readyTitle": "Try a ready-made rule"
+  }
+}

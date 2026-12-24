@@ -1,0 +1,52 @@
+{
+  "tr": {
+    "source": "Televizyonda ne açık olsun?",
+    "sources": {
+      "film": "Film",
+      "game": "Oyun konsolu",
+      "off": "Kapalı"
+    },
+    "screenOff": "Televizyon kapalı",
+    "raise": "Uçurtmayı yükselt",
+    "bellHint": "Zil çalarsa ekran durur, kapı görünür.",
+    "atDoor": "Kapıda biri var",
+    "ring": "Kapıyı çal",
+    "visit": "Kapıda biri var. Ev {list} durdurdu.",
+    "visitQuiet": "Kapıda biri var. Görüntüsü burada.",
+    "stopped": {
+      "vacuum": "süpürgeyi",
+      "film": "filmi",
+      "game": "oyunu"
+    },
+    "and": " ve ",
+    "open": "Kapıyı aç",
+    "notNow": "Şimdi değil",
+    "opened": "Kapı açıldı. Ev kaldığı yerden sürüyor.",
+    "resumed": "Ev kaldığı yerden sürüyor."
+  },
+  "en": {
+    "source": "What should the TV show?",
+    "sources": {
+      "film": "Film",
+      "game": "Game console",
+      "off": "Off"
+    },
+    "screenOff": "The TV is off",
+    "raise": "Lift the kite",
+    "bellHint": "If the doorbell rings, the screen pauses and shows the door.",
+    "atDoor": "Someone is at the door",
+    "ring": "Ring the doorbell",
+    "visit": "Someone is at the door. The house paused {list}.",
+    "visitQuiet": "Someone is at the door. Here is the view.",
+    "stopped": {
+      "vacuum": "the vacuum",
+      "film": "the film",
+      "game": "the game"
+    },
+    "and": " and ",
+    "open": "Open the door",
+    "notNow": "Not now",
+    "opened": "Door open. The house picks up where it left off.",
+    "resumed": "The house picks up where it left off."
+  }
+}

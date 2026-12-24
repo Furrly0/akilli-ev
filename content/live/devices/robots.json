@@ -1,0 +1,38 @@
+{
+  "tr": {
+    "start": "Başlat",
+    "pause": "Duraklat",
+    "resume": "Devam et",
+    "dock": "Yuvaya dön",
+    "tour": "Tur",
+    "waiting": "Kapı çaldığı için durdu. Zil susunca kaldığı yerden sürer.",
+    "vacuum": {
+      "dock": "Tur bitince yuvasına döner ve şarj olur.",
+      "running": "Salonu ve mutfağı süpürüyor.",
+      "paused": "Duraklatıldı, olduğu yerde bekliyor."
+    },
+    "mower": {
+      "dock": "Tur bitince yuvasına döner ve şarj olur.",
+      "running": "Bahçedeki çimi biçiyor.",
+      "paused": "Duraklatıldı, olduğu yerde bekliyor."
+    }
+  },
+  "en": {
+    "start": "Start",
+    "pause": "Pause",
+    "resume": "Resume",
+    "dock": "Send to dock",
+    "tour": "Round",
+    "waiting": "It stopped because the doorbell rang. It carries on when the bell goes quiet.",
+    "vacuum": {
+      "dock": "After each round it returns to its dock and charges.",
+      "running": "Vacuuming the living room and kitchen.",
+      "paused": "Paused, waiting where it is."
+    },
+    "mower": {
+      "dock": "After each round it returns to its dock and charges.",
+      "running": "Mowing the garden lawn.",
+      "paused": "Paused, waiting where it is."
+    }
+  }
+}

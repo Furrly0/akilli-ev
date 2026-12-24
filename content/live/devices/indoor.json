@@ -1,0 +1,54 @@
+{
+  "tr": {
+    "shutter": "Kamera kapağı",
+    "cameras": {
+      "living": "Salon",
+      "entry": "Giriş ve mutfak"
+    },
+    "pickCamera": "Kamera seçin",
+    "imageAlt": {
+      "living": "Salon kamerasının görüntüsü",
+      "entry": "Giriş ve mutfak kamerasının görüntüsü"
+    },
+    "live": "Canlı",
+    "open": "Açık",
+    "closed": "Kapalı",
+    "blind": "Kapak kapalı, kamera görmüyor",
+    "rule": "Siz evdeyken kapak kapalı durur. “Evden çık” deyince açılır.",
+    "noBedroom": "Yatak odasında kamera yok.",
+    "track": "Akşam listesi",
+    "play": "Çal",
+    "pause": "Duraklat",
+    "playing": "Çalıyor",
+    "paused": "Duraklatıldı",
+    "bell": "Kapı çalıyor, müzik kısıldı",
+    "volume": "Ses",
+    "silent": "Bu bir gösterim, gerçek ses çalmaz."
+  },
+  "en": {
+    "shutter": "Camera shutter",
+    "cameras": {
+      "living": "Living room",
+      "entry": "Entry and kitchen"
+    },
+    "pickCamera": "Choose a camera",
+    "imageAlt": {
+      "living": "View from the living room camera",
+      "entry": "View from the entry and kitchen camera"
+    },
+    "live": "Live",
+    "open": "Open",
+    "closed": "Closed",
+    "blind": "Shutter closed, the camera can't see",
+    "rule": "The shutter stays closed while you are home. It opens when you choose “Leaving”.",
+    "noBedroom": "There is no camera in the bedroom.",
+    "track": "Evening playlist",
+    "play": "Play",
+    "pause": "Pause",
+    "playing": "Playing",
+    "paused": "Paused",
+    "bell": "Doorbell ringing, music turned down",
+    "volume": "Volume",
+    "silent": "This is a demo, no real sound plays."
+  }
+}

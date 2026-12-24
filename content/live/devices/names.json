@@ -1,0 +1,102 @@
+{
+  "tr": {
+    "rooms": {
+      "living": "Salon",
+      "kitchen": "Mutfak",
+      "bedroom": "Yatak odası",
+      "garden": "Bahçe"
+    },
+    "whole": "Evin tamamı",
+    "pickRoom": "Bir odaya dokunun, kamera yaklaşsın.",
+    "pickDevice": "Şimdi bir eşyaya dokunun.",
+    "names": {
+      "vacuum": "Robot süpürge",
+      "tv": "Televizyon ve konsol",
+      "speaker": "Hoparlör",
+      "indoor": "İç kameralar",
+      "curtain": "Salon perdesi",
+      "livingLamp": "Salon ışığı",
+      "kitchenLamp": "Mutfak ışığı",
+      "oven": "Fırın",
+      "washer": "Çamaşır makinesi",
+      "thermostat": "Termostat",
+      "bedroomLamp": "Yatak odası ışığı",
+      "mower": "Çim robotu",
+      "bell": "Kapı zili",
+      "poolLamp": "Havuz ışığı",
+      "gardenLamp": "Bahçe yolu ışığı"
+    },
+    "status": {
+      "on": "Açık",
+      "off": "Kapalı",
+      "dock": "Yuvasında",
+      "vacuuming": "Salonu süpürüyor",
+      "mowing": "Çimi biçiyor",
+      "paused": "Duraklatıldı",
+      "waitsBell": "Kapı çalıyor, bekliyor",
+      "film": "Film oynuyor",
+      "game": "Oyun konsolu bağlı",
+      "door": "Kapıda biri var",
+      "playing": "Çalıyor",
+      "lensOpen": "Kapağı açık, izliyor",
+      "lensClosed": "Kapağı kapalı",
+      "washing": "Yıkıyor",
+      "ready": "Boşta",
+      "heating": "Çalışıyor",
+      "closed": "Kapalı"
+    },
+    "openCount": "{n} eşya açık",
+    "allQuiet": "Hepsi kapalı",
+    "back": "Odalar"
+  },
+  "en": {
+    "rooms": {
+      "living": "Living room",
+      "kitchen": "Kitchen",
+      "bedroom": "Bedroom",
+      "garden": "Garden"
+    },
+    "whole": "Whole house",
+    "pickRoom": "Tap a room and the camera moves in.",
+    "pickDevice": "Now tap something in the room.",
+    "names": {
+      "vacuum": "Robot vacuum",
+      "tv": "TV and console",
+      "speaker": "Speaker",
+      "indoor": "Indoor cameras",
+      "curtain": "Living room curtain",
+      "livingLamp": "Living room light",
+      "kitchenLamp": "Kitchen light",
+      "oven": "Oven",
+      "washer": "Washing machine",
+      "thermostat": "Thermostat",
+      "bedroomLamp": "Bedroom light",
+      "mower": "Robot mower",
+      "bell": "Doorbell",
+      "poolLamp": "Pool light",
+      "gardenLamp": "Garden path light"
+    },
+    "status": {
+      "on": "On",
+      "off": "Off",
+      "dock": "On its dock",
+      "vacuuming": "Cleaning the living room",
+      "mowing": "Mowing the lawn",
+      "paused": "Paused",
+      "waitsBell": "Doorbell, waiting",
+      "film": "Playing a film",
+      "game": "Game console connected",
+      "door": "Someone is at the door",
+      "playing": "Playing",
+      "lensOpen": "Shutter open, watching",
+      "lensClosed": "Shutter closed",
+      "washing": "Washing",
+      "ready": "Idle",
+      "heating": "On",
+      "closed": "Closed"
+    },
+    "openCount": "{n} on",
+    "allQuiet": "Everything is off",
+    "back": "Rooms"
+  }
+}

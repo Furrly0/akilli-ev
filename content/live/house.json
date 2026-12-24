@@ -1,0 +1,60 @@
+{
+  "tr": {
+    "title": "Eve dokunun",
+    "text": "Bir odaya girin, süpürgeyi çalıştırın, konsolu televizyona bağlayın, sonra kapıyı çalın. Fotoğraf ile tablet aynı evi gösterir.",
+    "houseAlt": "Hanea evi akşamüstü: ön cephesi açık; üst katta yatak odası, altta salon, merdiven ve mutfak, solda havuz",
+    "tablet": "Kontrol tableti",
+    "systems": { "devices": "Cihazlar", "light": "Işık", "climate": "İklim", "security": "Güvenlik", "energy": "Enerji" },
+    "scenesTitle": "Tek dokunuşla sahneler",
+    "scenes": { "home": "Eve geldim", "movie": "Film", "game": "Oyun gecesi", "night": "İyi geceler", "away": "Evden çık" },
+    "summary": { "lights": "Açık ışık", "heat": "Hedef", "door": "Kapı", "locked": "kilitli", "open": "açık" },
+    "on": "Açık",
+    "off": "Kapalı",
+    "light": {
+      "lamps": {
+        "living": "Salon ışığı",
+        "kitchen": "Mutfak ışığı",
+        "stairs": "Merdiven ışığı",
+        "bedroom": "Yatak odası ışığı",
+        "pool": "Havuz ışığı",
+        "garden": "Bahçe yolu ışığı"
+      },
+      "level": "Parlaklık",
+      "percent": "%{n}",
+      "color": "Işığın rengi",
+      "warm": "Sıcak",
+      "natural": "Doğal",
+      "cold": "Soğuk",
+      "allOff": "Hepsini söndür"
+    }
+  },
+  "en": {
+    "title": "Touch the house",
+    "text": "Step into a room, start the vacuum, connect the console to the TV, then ring the bell. The photo and the tablet show the same home.",
+    "houseAlt": "The Hanea house at dusk with its front open: bedroom upstairs, living room, stairs and kitchen below, pool on the left",
+    "tablet": "Control tablet",
+    "systems": { "devices": "Devices", "light": "Light", "climate": "Climate", "security": "Security", "energy": "Energy" },
+    "scenesTitle": "One-touch scenes",
+    "scenes": { "home": "I'm home", "movie": "Movie", "game": "Game night", "night": "Good night", "away": "Leaving" },
+    "summary": { "lights": "Lights on", "heat": "Target", "door": "Door", "locked": "locked", "open": "unlocked" },
+    "on": "On",
+    "off": "Off",
+    "light": {
+      "lamps": {
+        "living": "Living room light",
+        "kitchen": "Kitchen light",
+        "stairs": "Stairs light",
+        "bedroom": "Bedroom light",
+        "pool": "Pool light",
+        "garden": "Garden path light"
+      },
+      "level": "Brightness",
+      "percent": "{n}%",
+      "color": "Light colour",
+      "warm": "Warm",
+      "natural": "Natural",
+      "cold": "Cool",
+      "allOff": "Turn all off"
+    }
+  }
+}
