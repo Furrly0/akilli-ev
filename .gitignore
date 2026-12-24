@@ -1,0 +1,27 @@
+# Paketler ve derleme çıktısı
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Gizli anahtarlar
+.env*
+!.env.example
+
+# Kişisel ve ders dosyaları: depo herkese açık
+yonerge.md
+DEVAM.md
+rapor/
+*.docx
+*.psd
+
+# Ham görseller (siteye küçültülmüş hâlleri girer)
+yon-gorselleri/
+images-src/
+*.blend1
+
+# Claude Code: skill'ler başkalarının eseri, listesi KAYNAKLAR.md ve skills-lock.json dosyalarında
+.claude/
+.impeccable/
+AGENTS.md
