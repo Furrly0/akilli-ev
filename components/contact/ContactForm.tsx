@@ -63,6 +63,7 @@ export function ContactForm({ t }: { t: Texts }) {
     "aria-invalid": Boolean(errors[field]),
     "aria-describedby": errors[field] ? `${field}-error` : undefined,
     className: box,
+    onChange: () => setErrors({ ...errors, [field]: undefined }), // yazmaya başlayınca hata silinir
   });
   const error = (field: Field) =>
     errors[field] && (
