@@ -59,6 +59,7 @@
     "home": {
       "title": "Işık yanıyor, eve geldiniz",
       "text": "Site kapısı plakanızı tanır, siz durmadan açılır. Aracı otoparkta şarja bırakır, aydınlık bir girişe yürürsünüz.",
+      "imageAlt": "Ev sahibi akşam karanlığında taş yoldan evine yürüyor; kapı ışığı ve pencereler yanıyor",
       "gate": "Plakayı okur, giriş kapısını açar",
       "charge": "Aracı takınca şarjı başlatır",
       "porch": "Giriş ışığını siz varmadan yakar",
@@ -81,6 +82,7 @@
     "sleep": {
       "title": "İyi geceler deyin, yeter",
       "text": "Kapıyı kilitledim mi diye kalkmanız gerekmez. Ev son turu sizin yerinize atar, sonra o da sessizleşir.",
+      "imageAlt": "Aynı yatak odası gece: perde kapalı, ışıklar sönük, ev sahibi uyuyor",
       "lights": "Bütün ışıkları söndürür",
       "lock": "Kapı kilidini denetler",
       "heat": "Isıyı uyku için 19 dereceye indirir",
@@ -153,6 +155,7 @@
     "home": {
       "title": "The light is on, you are home",
       "text": "The site gate knows your number plate and opens as you arrive. Leave the car charging in the car park and walk up to a lit entrance.",
+      "imageAlt": "The resident walks up the stone path at dusk; the door light and the windows are glowing",
       "gate": "Reads the number plate and opens the gate",
       "charge": "Starts charging once the car is plugged in",
       "porch": "Lights the entrance before you reach it",
@@ -175,6 +178,7 @@
     "sleep": {
       "title": "Say good night, that is all",
       "text": "No getting up to see if you locked the door. The home does the last round for you, then goes quiet too.",
+      "imageAlt": "The same bedroom at night: the blind is closed, the lights are off and the resident is asleep",
       "lights": "Turns off every light",
       "lock": "Checks the door lock",
       "heat": "Lowers the heating to 19 degrees for sleep",

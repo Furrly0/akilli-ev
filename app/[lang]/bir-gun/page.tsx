@@ -112,6 +112,7 @@ export default async function DayPage({ params }: Props) {
           layout="photoLeft"
           title={home.title}
           text={home.text}
+          photo={{ src: "/gorseller/gun-1830.webp", alt: home.imageAlt, width: 1344, height: 756 }}
           jobs={[
             { icon: CarFront, text: home.gate },
             { icon: EvCharger, text: home.charge },
@@ -146,6 +147,7 @@ export default async function DayPage({ params }: Props) {
           layout="photoRight"
           title={sleep.title}
           text={sleep.text}
+          photo={{ src: "/gorseller/gun-2330.webp", alt: sleep.imageAlt, width: 1344, height: 756 }}
           jobs={[
             { icon: LightbulbOff, text: sleep.lights },
             { icon: ShieldCheck, text: sleep.lock },
