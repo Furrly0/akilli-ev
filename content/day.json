@@ -1,0 +1,152 @@
+{
+  "tr": {
+    "lineLabel": "Günün saatleri",
+    "jobsTitle": "Evin kendiliğinden yaptıkları",
+    "wake": {
+      "title": "Alarm yok, güneş var",
+      "text": "Perde yavaşça açılır, gün ışığı odaya dolar. Yataktan kalktığınızda oda çoktan ısınmıştır.",
+      "imageAlt": "Hanea evinin üst katı: sabah ışığı alan yatak odası, duvarda termostat, çatıda güneş panelleri",
+      "blinds": "Yatak odasının perdesini açar",
+      "heat": "Odayı siz uyanmadan 21 dereceye getirir",
+      "hall": "Merdiven ışığını kısık yakar",
+      "blindsLabel": "Perde",
+      "blindsValue": "Açık",
+      "heatLabel": "Yatak odası"
+    },
+    "leave": {
+      "title": "Kapıyı çekip çıkın",
+      "text": "Anahtarı çevirmeniz, ışıkları tek tek gezmeniz gerekmez. Siz yola koyulurken ev kendini toparlar.",
+      "imageAlt": "Sabah ışığında boş salon: kanepe, yeşil koltuk ve merdiven, önde bahçe ve havuzun kenarı",
+      "lock": "Kapıyı arkanızdan kilitler",
+      "lights": "Açık kalan ışıkları söndürür",
+      "vacuum": "Robot süpürgeyi başlatır",
+      "lightsLabel": "Işıklar",
+      "lightsValue": "Kapalı",
+      "vacuumLabel": "Robot süpürge",
+      "vacuumValue": "Çalışıyor"
+    },
+    "work": {
+      "title": "Öğle arasında eve bir bakış",
+      "text": "Telefonunuzu açtığınızda evin o anki hâlini görürsünüz. Güneş tepedeyken çok elektrik isteyen işler sıraya girer.",
+      "imageAlt": "Çatısında güneş panelleri, bahçesinde havuzu olan, ön cephesi açık iki katlı Hanea evi",
+      "solar": "Güneş panelinin ürettiği elektriği önce evde kullanır",
+      "washer": "Çamaşır makinesini öğle güneşinde çalıştırır",
+      "pool": "Havuz robotunu temizliğe gönderir",
+      "solarLabel": "Güneş paneli",
+      "solarValue": "4,2 kW",
+      "washerLabel": "Çamaşır",
+      "washerValue": "42 dk"
+    },
+    "home": {
+      "title": "Işık yanıyor, eve geldiniz",
+      "text": "Site kapısı plakanızı tanır, siz durmadan açılır. Aracı otoparkta şarja bırakır, aydınlık bir girişe yürürsünüz.",
+      "gate": "Plakayı okur, giriş kapısını açar",
+      "charge": "Aracı takınca şarjı başlatır",
+      "porch": "Giriş ışığını siz varmadan yakar",
+      "porchLabel": "Giriş ışığı",
+      "porchValue": "Açık, %80",
+      "chargeLabel": "Araç şarjı",
+      "chargeValue": "%46"
+    },
+    "film": {
+      "title": "Tek dokunuş, film başlasın",
+      "text": "Film modunu seçin, salon sinemaya dönsün. Film bitince ışık yavaşça geri gelir.",
+      "blinds": "Salonun perdelerini kapatır",
+      "lights": "Işığı yüzde 15’e kısar",
+      "tv": "Televizyonu açar",
+      "lightsLabel": "Salon ışığı",
+      "lightsValue": "Açık, %15",
+      "tvLabel": "Televizyon",
+      "tvValue": "Açık"
+    },
+    "sleep": {
+      "title": "İyi geceler deyin, yeter",
+      "text": "Kapıyı kilitledim mi diye kalkmanız gerekmez. Ev son turu sizin yerinize atar, sonra o da sessizleşir.",
+      "lights": "Bütün ışıkları söndürür",
+      "lock": "Kapı kilidini denetler",
+      "heat": "Isıyı uyku için 19 dereceye indirir",
+      "lightsLabel": "Işıklar",
+      "lightsValue": "Kapalı",
+      "heatLabel": "Yatak odası"
+    },
+    "closing": {
+      "title": "Yarın yine aynı rahatlık.",
+      "button": "Bize yazın"
+    }
+  },
+  "en": {
+    "lineLabel": "Hours of the day",
+    "jobsTitle": "What the home does on its own",
+    "wake": {
+      "title": "No alarm, just sunlight",
+      "text": "The blinds rise slowly and daylight fills the room. By the time you get up, the bedroom is already warm.",
+      "imageAlt": "Upper floor of the Hanea home: a bedroom in morning light, a thermostat on the wall and solar panels on the roof",
+      "blinds": "Opens the bedroom blinds",
+      "heat": "Warms the room to 21 degrees before you wake",
+      "hall": "Turns the stair light on low",
+      "blindsLabel": "Blinds",
+      "blindsValue": "Open",
+      "heatLabel": "Bedroom"
+    },
+    "leave": {
+      "title": "Just close the door",
+      "text": "No key to turn, no lights to check room by room. While you set off, the home tidies up after itself.",
+      "imageAlt": "Empty living room in morning light: sofa, green armchair and stairs, with the garden and pool edge in front",
+      "lock": "Locks the door behind you",
+      "lights": "Turns off any lights left on",
+      "vacuum": "Starts the robot vacuum",
+      "lightsLabel": "Lights",
+      "lightsValue": "Off",
+      "vacuumLabel": "Robot vacuum",
+      "vacuumValue": "Running"
+    },
+    "work": {
+      "title": "A look at home over lunch",
+      "text": "Open your phone and see how the home is doing right now. While the sun is high, the power-hungry jobs take their turn.",
+      "imageAlt": "Two-storey Hanea home with an open front, solar panels on the roof and a pool in the garden",
+      "solar": "Uses the solar power at home first",
+      "washer": "Runs the washing machine in the midday sun",
+      "pool": "Sends the pool robot out to clean",
+      "solarLabel": "Solar panels",
+      "solarValue": "4.2 kW",
+      "washerLabel": "Laundry",
+      "washerValue": "42 min"
+    },
+    "home": {
+      "title": "The light is on, you are home",
+      "text": "The site gate knows your number plate and opens as you arrive. Leave the car charging in the car park and walk up to a lit entrance.",
+      "gate": "Reads the number plate and opens the gate",
+      "charge": "Starts charging once the car is plugged in",
+      "porch": "Lights the entrance before you reach it",
+      "porchLabel": "Entrance light",
+      "porchValue": "On, 80%",
+      "chargeLabel": "Car charge",
+      "chargeValue": "46%"
+    },
+    "film": {
+      "title": "One tap and the film starts",
+      "text": "Choose film mode and the living room becomes a cinema. When the film ends, the light slowly comes back.",
+      "blinds": "Closes the living room blinds",
+      "lights": "Dims the light to 15 percent",
+      "tv": "Turns the television on",
+      "lightsLabel": "Living room",
+      "lightsValue": "On, 15%",
+      "tvLabel": "Television",
+      "tvValue": "On"
+    },
+    "sleep": {
+      "title": "Say good night, that is all",
+      "text": "No getting up to see if you locked the door. The home does the last round for you, then goes quiet too.",
+      "lights": "Turns off every light",
+      "lock": "Checks the door lock",
+      "heat": "Lowers the heating to 19 degrees for sleep",
+      "lightsLabel": "Lights",
+      "lightsValue": "Off",
+      "heatLabel": "Bedroom"
+    },
+    "closing": {
+      "title": "Tomorrow, just as easy.",
+      "button": "Write to us"
+    }
+  }
+}

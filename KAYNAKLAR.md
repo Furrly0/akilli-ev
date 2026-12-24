@@ -44,4 +44,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | Görsel | Nerede | Nasıl yapıldı |
 |---|---|---|
 | `public/gorseller/ev-acik.webp` | Ana sayfa girişi | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli) |
+| `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Aynı yapay zekâ ev görsellerinden kırpıldı |
+| `public/gorseller/sistem-*.webp` | Akıllı Sistemler | Aynı yapay zekâ ev görsellerinden kırpıldı |
+| `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |
 | Site planı çizimi | Ana sayfa, yeşil bölüm | Kodla çizildi (`components/SitePlan.tsx`) |
