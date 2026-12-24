@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Hanea",
-    "tagline": "Hanea Evleri için akıllı ev sistemi.",
+    "tagline": "Eviniz için akıllı ev sistemi.",
     "note": "Hanea, bir ders projesi için kurgulanmış bir markadır."
   },
   "ui": {
@@ -19,7 +19,7 @@
     "contact": "İletişim"
   },
   "navHint": {
-    "home": "Hanea Evleri’ne giriş",
+    "home": "Hanea ile tanışın",
     "systems": "Cihazlar ve kontrol paneli",
     "day": "Sabahtan geceye bir gün",
     "about": "Neden Hanea?",
@@ -37,7 +37,7 @@
     "lightValue": "Açık, %60",
     "heatLabel": "Yatak odası",
     "statement": "Siz gününüze bakın, ufak işleri ev halletsin.",
-    "statementText": "Hanea Evleri’nde ışık, ısı, kapı ve enerji birbiriyle konuşur. Size yalnız eve gelmek kalır.",
+    "statementText": "Hanea kurulan evde ışık, ısı, kapı ve enerji birlikte çalışır. Size yalnız eve gelmek kalır.",
     "dayTeaser": {
       "title": "Bu evde bir gün",
       "text": "Sabah perdesinden gece kilidine kadar ev size eşlik eder. Üç saate yakından bakın.",
@@ -75,7 +75,7 @@
     "title": "Önce ev, sonra teknoloji",
     "text": "Hanea adını “hane” kelimesinden alır. Işığın, ısının ve kapının kendi hâlinde çalıştığı, size de yalnızca evinizin keyfini çıkarmanın kaldığı evler düşünüyoruz.",
     "placeTitle": "Sekiz ev, tek bir yol.",
-    "placeText": "Hanea Evleri sekiz evlik küçük bir site. Ortadan geçen yol sizi evinize, sonra da arkadaki ortak otoparka götürür. Her evin kendi bahçesi, havuzu ve güneş paneli var.",
+    "placeText": "Hanea Evleri, sistemimizin kurulu olduğu sekiz evlik örnek sitemiz. Ortadan geçen yol sizi evinize, sonra da arkadaki ortak otoparka götürür. Her evin kendi bahçesi, havuzu ve güneş paneli var.",
     "placeImageAlt": "Hanea Evleri yukarıdan: deniz kıyısında, ortadaki yolun iki yanında çatısı güneş panelli sekiz beyaz ev, önde taş giriş, arkada otopark",
     "rulesTitle": "Üç şeyden vazgeçmeyiz",
     "rules": [
@@ -98,7 +98,7 @@
     "metaTitle": "İletişim | Hanea",
     "metaDescription": "Evinize uygun Hanea sistemini konuşmak için bize yazın.",
     "title": "Evinizi konuşalım",
-    "text": "Kaç odanız olduğunu ve en çok neyi kolaylaştırmak istediğinizi yazın, size uygun sistemi önerelim.",
+    "text": "Kaç odanız olduğunu ve en çok neyi kolaylaştırmak istediğinizi yazın, size uygun sistemi önerelim. Hanea Evleri’nde oturmanız gerekmez; sistemi kendi evinize kurarız.",
     "nextTitle": "Yazdıktan sonra",
     "next": [
       "Mesajınızı okur, evinizi anlamaya çalışırız.",

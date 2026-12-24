@@ -1,7 +1,7 @@
 {
   "site": {
     "name": "Hanea",
-    "tagline": "The smart home system for Hanea Homes.",
+    "tagline": "The smart home system for your home.",
     "note": "Hanea is a fictional brand created for a course project."
   },
   "ui": {
@@ -19,7 +19,7 @@
     "contact": "Contact"
   },
   "navHint": {
-    "home": "Enter Hanea Homes",
+    "home": "Meet Hanea",
     "systems": "Devices and the control panel",
     "day": "One day, from morning to night",
     "about": "Why Hanea?",
@@ -37,7 +37,7 @@
     "lightValue": "On, 60%",
     "heatLabel": "Bedroom",
     "statement": "Get on with your day and let the house handle the small jobs.",
-    "statementText": "At Hanea Homes the lights, heating, doors and energy work together. All you have to do is come home.",
+    "statementText": "In a home with Hanea, the lights, heating, doors and energy work together. All you have to do is come home.",
     "dayTeaser": {
       "title": "A day in this home",
       "text": "From the morning blinds to the lock at night, the house keeps you company. Take a closer look at three moments.",
@@ -75,7 +75,7 @@
     "title": "Home first, technology second",
     "text": "Hanea takes its name from “hane”, the Turkish word for household. We imagine homes where the lights, the heating and the door look after themselves, so you can simply enjoy being home.",
     "placeTitle": "Eight homes, one road.",
-    "placeText": "Hanea Homes is a small community of eight houses. The road through the middle takes you home, then on to the shared car park at the back. Every house has its own garden, pool and solar panels.",
+    "placeText": "Hanea Homes is our sample community: eight houses with our system installed. The road through the middle takes you home, then on to the shared car park at the back. Every house has its own garden, pool and solar panels.",
     "placeImageAlt": "Hanea Homes from above: eight white houses with solar roofs on both sides of one road by the sea, a stone gate in front and a car park at the back",
     "rulesTitle": "Three things we never give up",
     "rules": [
@@ -98,7 +98,7 @@
     "metaTitle": "Contact | Hanea",
     "metaDescription": "Write to us to talk about the right Hanea system for your home.",
     "title": "Let’s talk about your home",
-    "text": "Tell us how many rooms you have and what you would most like to make easier, and we will suggest a system that fits.",
+    "text": "Tell us how many rooms you have and what you would most like to make easier, and we will suggest a system that fits. You do not need to live at Hanea Homes; we install it in your own home.",
     "nextTitle": "After you write",
     "next": [
       "We read your message and get to know your home.",
