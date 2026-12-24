@@ -150,7 +150,7 @@ export function useWalk() {
       lit.current.delete(key);
     }
     for (const key of wanted) {
-      if (lamps[key] > 0 || lit.current.has(key)) continue;
+      if (lamps[key] > 0) continue;
       lamps[key] = lampLevel;
       lit.current.add(key);
     }

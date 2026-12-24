@@ -1,6 +1,7 @@
 "use client";
 
 import { SkipForward } from "lucide-react";
+import { useEffect, useRef } from "react";
 import type { HouseTexts } from "../texts";
 import { StopButtons } from "./StopButtons";
 import { useMedia } from "./useMedia";
@@ -12,10 +13,16 @@ import { WalkStage } from "./WalkStage";
 export default function WalkMode({ t }: { t: HouseTexts }) {
   const walk = useWalk();
   const phoneSide = useMedia("(width >= 64rem)"); // geniş ekranda telefon sahnenin üstünde yüzer
+  const stage = useRef<HTMLDivElement>(null);
+
+  // Düğmeye basınca sahne ekranın altında kalıyorsa sayfa ona kayar: giriş gösterisi kaçmasın
+  useEffect(() => {
+    stage.current?.scrollIntoView({ block: "nearest" });
+  }, []);
 
   return (
     <div className="grid grid-cols-1 gap-3 lg:relative">
-      <div className="sticky top-18 z-10 min-w-0 md:relative md:top-0">
+      <div ref={stage} className="sticky top-18 z-10 min-w-0 scroll-mt-24 scroll-mb-4 md:relative md:top-0">
         <WalkStage t={t} walk={walk} phoneSide={phoneSide} sizes="(min-width: 1024px) 2148px, 330vw" />
         {walk.phone !== "hand" && (
           <button

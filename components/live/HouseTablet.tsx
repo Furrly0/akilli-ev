@@ -12,7 +12,7 @@ import {
   Thermometer,
   Zap,
 } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ClimateControls } from "./climate/ClimateControls";
 import { readDevice, type DeviceKey } from "./devices/devices";
@@ -82,7 +82,6 @@ export function useTablet(t: HouseTexts) {
 type Props = { t: HouseTexts; tablet: ReturnType<typeof useTablet>; quiet?: boolean };
 export function HouseTablet({ t, tablet, quiet = false }: Props) {
   const { house } = useHouse();
-  const still = useReducedMotion();
   const bellCard = useRef<HTMLDivElement>(null);
   const { system, room, device, openRoom, openSystem, setDevice, pressDevice } = tablet;
   const lightsOn = lampKeys.filter((key) => house.lamps[key] > 0).length;
@@ -130,8 +129,8 @@ export function HouseTablet({ t, tablet, quiet = false }: Props) {
       </div>
       <motion.div
         key={`${system}-${room}`}
-        initial={{ opacity: 0, y: still ? 0 : 8 }}
-        animate={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 0.25 }}
         className="mt-4 flex-1"
       >
