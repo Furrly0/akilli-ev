@@ -16,6 +16,8 @@ const roundButton =
   "flex size-12 items-center justify-center rounded-full border border-primary text-primary transition-colors hover:bg-secondary disabled:cursor-not-allowed disabled:border-secondary disabled:text-muted disabled:hover:bg-transparent";
 
 export function RoomControls({ t, room, selected, onSelect, onChange }: Props) {
+  const percent = t.percent.replace("{n}", String(room.level));
+
   // Sekmelerde sağ ve sol ok tuşları yandaki odaya geçer
   function onKeyDown(event: KeyboardEvent) {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
@@ -65,28 +67,35 @@ export function RoomControls({ t, room, selected, onSelect, onChange }: Props) {
           onChange={(light) => onChange({ light })}
         />
 
-        {/* Parlaklık: görünen çubuk süs, asıl sürgü üstündeki saydam input */}
-        <div className="relative h-14 overflow-hidden rounded-button bg-secondary has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-primary">
-          <div
-            className="absolute inset-y-0 left-0 border-r-4 border-text bg-accent"
-            style={{ width: room.light ? `${room.level}%` : 0 }}
-          />
-          <p aria-hidden="true" className="absolute inset-0 flex items-center justify-between px-4 font-semibold">
-            <span>{t.level}</span>
-            <span>{room.light ? t.percent.replace("{n}", String(room.level)) : t.off}</span>
+        {/* Parlaklık: ince çubuk ve yuvarlak tutamak süs, asıl sürgü üstlerindeki saydam input */}
+        <div>
+          <p aria-hidden="true" className="flex justify-between">
+            <span className="font-semibold">{t.level}</span>
+            <span className="tabular-nums">{room.light ? percent : t.off}</span>
           </p>
-          <input
-            type="range"
-            min={10}
-            max={100}
-            step={5}
-            value={room.level}
-            disabled={!room.light}
-            aria-label={t.level}
-            aria-valuetext={t.percent.replace("{n}", String(room.level))}
-            onChange={(event) => onChange({ level: Number(event.target.value) })}
-            className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
-          />
+          <div className="relative flex h-11 items-center rounded-button has-focus-visible:outline-3 has-focus-visible:outline-primary">
+            <div className="h-2.5 w-full rounded-full bg-secondary">
+              {/* Tutamak (28 px) iki uçta da çubuğun içinde kalsın diye genişlik ona göre hesaplanır */}
+              <div
+                className={`flex h-full items-center justify-end rounded-full ${room.light ? "bg-accent" : ""}`}
+                style={{ width: `calc(28px + (100% - 28px) * ${(room.level - 10) / 90})` }}
+              >
+                <span className={`size-7 shrink-0 rounded-full border-4 bg-surface ${room.light ? "border-primary" : "border-muted"}`} />
+              </div>
+            </div>
+            <input
+              type="range"
+              min={10}
+              max={100}
+              step={5}
+              value={room.level}
+              disabled={!room.light}
+              aria-label={t.level}
+              aria-valuetext={percent}
+              onChange={(event) => onChange({ level: Number(event.target.value) })}
+              className="absolute inset-0 size-full cursor-pointer opacity-0 disabled:cursor-not-allowed"
+            />
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">

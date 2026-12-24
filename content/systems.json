@@ -3,27 +3,27 @@
     "systemsTitle": "Evi çalıştıran dört sistem",
     "light": {
       "title": "Işık",
-      "text": "Sabah perde güneşle açılır, akşam lambalar göz yormayan bir tona iner. Her odanın parlaklığı ayrı ayarlanır.",
-      "devices": ["Motorlu perde", "LED şerit", "Lambalar"],
-      "alt": "Hanea evinin alt katı: motorlu perdeli salon ve dolap altı LED şeridi yanan mutfak"
+      "text": "Sabah perde güneşle açılır, akşam lambalar göz yormayan bir tona iner. Gece kalktığınızda ışık hareketinizle kendiliğinden yanar.",
+      "devices": ["Motorlu perde", "LED şerit", "Lambalar", "Hareket sensörü"],
+      "alt": "Duvarda yuvarlak hareket sensörü, arkasında basamaklarının altı LED şeritle aydınlanan merdiven"
     },
     "climate": {
       "title": "İklim",
-      "text": "Her oda kendi sıcaklığında kalır. Hava ağırlaşınca ev size pencereyi hatırlatır.",
+      "text": "Her odanın sıcaklığını ayrı ayarlarsınız. Hava ağırlaşınca ev size pencereyi hatırlatır.",
       "devices": ["Termostat", "Hava kalitesi sensörü"],
-      "alt": "Duvarında yuvarlak termostat olan yatak odası"
+      "alt": "Yatak odasının duvarında yuvarlak, siyah termostat ve yanında ahşap başlıklı yatak"
     },
     "security": {
       "title": "Güvenlik",
       "text": "Kapıda kim olduğunu uzaktan görürsünüz. Su kaçağında ana vana kendiliğinden kapanır.",
       "devices": ["Kapı kilidi", "Görüntülü zil", "Dış kamera", "Su kaçağı vanası"],
-      "alt": "Evin yan cephesi: üst katta dış kamera, altta bahçeye inen basamaklar"
+      "alt": "Evin yan cephesi: üst katta pencerenin yanında dış kamera, altta yeşil çerçeveli cam kapı"
     },
     "energy": {
       "title": "Enerji",
-      "text": "Elektriği çatı üretir. Çok harcayan işler güneşin bol olduğu saate kalır.",
+      "text": "Elektriği çatı üretir. Çok elektrik harcayan işler güneşli saatlerde yapılır.",
       "devices": ["Güneş paneli", "Araç şarjı", "Çamaşır makinesi", "Havuz robotu"],
-      "alt": "Çatısında güneş panelleri, bahçesinde havuz olan iki katlı Hanea evi"
+      "alt": "Deniz kıyısında, çatısında güneş panelleri ve bahçesinde havuz olan iki katlı Hanea evi"
     },
     "panel": {
       "title": "Evi buradan yönetin.",
@@ -79,7 +79,7 @@
         "switch": "Kamera",
         "live": "Canlı (gösterim)",
         "off": "Kamera kapalı",
-        "alt": "Kameradan görünen bahçe: havuz, çim ve bahçe duvarı",
+        "alt": "Kameradan görünen bahçe: havuz, çimde iki şezlong, bahçe duvarı ve arkada deniz",
         "denied": "Misafirler kamerayı göremez. Evde yaşayanların mahremiyeti korunur."
       },
       "visitor": {
@@ -120,27 +120,27 @@
     "systemsTitle": "Four systems that run the home",
     "light": {
       "title": "Lighting",
-      "text": "Blinds open with the morning sun and lamps soften in the evening. Every room has its own brightness.",
-      "devices": ["Motorised blinds", "LED strip", "Lamps"],
-      "alt": "Ground floor of a Hanea home: a living room with motorised blinds and a kitchen with a lit LED strip under the cabinets"
+      "text": "Blinds open with the morning sun and lamps soften in the evening. Get up at night and the light comes on by itself as you move.",
+      "devices": ["Motorised blinds", "LED strip", "Lamps", "Motion sensor"],
+      "alt": "Round motion sensor on the wall, with LED strips lighting the steps of the staircase behind it"
     },
     "climate": {
       "title": "Climate",
-      "text": "Each room keeps its own temperature. When the air gets stuffy, the house reminds you to open a window.",
+      "text": "You set the temperature of each room separately. When the air gets stuffy, the house reminds you to open a window.",
       "devices": ["Thermostat", "Air quality sensor"],
-      "alt": "Bedroom with a round thermostat on the wall"
+      "alt": "Round black thermostat on a bedroom wall beside a bed with a wooden headboard"
     },
     "security": {
       "title": "Security",
       "text": "See who is at the door from anywhere. If a pipe leaks, the main valve closes by itself.",
       "devices": ["Door lock", "Video doorbell", "Outdoor camera", "Leak shut-off valve"],
-      "alt": "Side of the house: an outdoor camera upstairs and steps down to the garden"
+      "alt": "Side of the house: an outdoor camera by the upstairs window and a green-framed glass door below"
     },
     "energy": {
       "title": "Energy",
-      "text": "The roof makes the electricity. Power-hungry jobs wait for the sunniest hours.",
+      "text": "The roof makes the electricity. Jobs that use a lot of power run in the sunny hours.",
       "devices": ["Solar panels", "Car charger", "Washing machine", "Pool robot"],
-      "alt": "Two-storey Hanea home with solar panels on the roof and a pool in the garden"
+      "alt": "Two-storey Hanea home by the sea with solar panels on the roof and a pool in the garden"
     },
     "panel": {
       "title": "Run the house from here.",
@@ -196,7 +196,7 @@
         "switch": "Camera",
         "live": "Live (demo)",
         "off": "Camera off",
-        "alt": "Garden seen by the camera: pool, lawn and garden wall",
+        "alt": "Garden seen by the camera: a pool, two sun loungers on the lawn, the garden wall and the sea behind it",
         "denied": "Guests cannot see the camera. This protects the privacy of the people who live here."
       },
       "visitor": {

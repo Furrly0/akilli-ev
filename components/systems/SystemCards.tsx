@@ -6,6 +6,7 @@ import {
   DoorClosedLocked,
   Droplets,
   LampCeiling,
+  Radar,
   SolarPanel,
   SunDim,
   Thermometer,
@@ -50,7 +51,7 @@ export function SystemCards({ t }: { t: SystemsTexts }) {
       <div className="grid-site">
         <article className={`${card} bg-surface lg:col-span-7`}>
           <div className="p-6 md:p-9">
-            <CardText texts={t.light} icons={[Blinds, SunDim, LampCeiling]} listClass={row} />
+            <CardText texts={t.light} icons={[Blinds, SunDim, LampCeiling, Radar]} listClass={row} />
           </div>
           <Image
             src="/gorseller/sistem-isik.webp"

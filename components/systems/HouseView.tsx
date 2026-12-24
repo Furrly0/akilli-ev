@@ -3,27 +3,24 @@ import Image from "next/image";
 import { roomKeys, type Home, type Room, type RoomKey } from "./home";
 import type { PanelTexts } from "./texts";
 
-// Görselin üstüne çizilen alanlar. Sayılar, görselin çekildiği 1344x756 karedeki noktalardır.
-// inside: odanın içi, windows: yan cephedeki pencereleri, blind: perde kapanınca örtülen cam,
-// button: odanın üstündeki düğmenin yeri
-const shapes: Record<RoomKey, { inside: string; windows: string; blind: string; button: string }> = {
+// Görselin üstüne çizilen alanlar. Sayılar, evin 1344x756 piksellik asıl görselindeki noktalardır.
+// inside: odanın içi, glass: perdenin örttüğü camlar, button: odanın üstündeki düğmenin yeri
+const shapes: Record<RoomKey, { inside: string; glass: string; button: string }> = {
   bedroom: {
-    inside: "M727 172 1106 140V381L727 379Z",
-    windows: "M1144 252 1157 255V308L1144 306Z M1206 272 1221 276V319L1206 316Z",
-    blind: "M1144 252 1157 255V308L1144 306Z M1206 272 1221 276V319L1206 316Z",
-    button: "left-[30.4%] top-[16.2%] h-[33.2%] w-[48.6%]",
+    inside: "M678 147 1184 103 1170 373 678 343Z",
+    glass:
+      "M722 206H752V262L741 282V300L750 318H722Z M642 209 667 207V294H642Z M1251 182 1268 184 1265 281 1247 284Z M1294 195 1307 198 1302 278 1289 279Z",
+    button: "left-[28.9%] top-[19.5%] h-[26%] w-[52.5%]",
   },
   living: {
-    inside: "M531 397 848 401V620L531 588Z",
-    windows: "",
-    blind: "M563 469 660 462V505L630 509 563 519Z",
-    button: "left-[5.3%] top-[52.4%] h-[30%] w-[40%]",
+    inside: "M490 349 940 384 936 503V583L504 499 490 487Z",
+    glass: "M588 357 692 365V412L642 421 588 431Z",
+    button: "left-[8.8%] top-[46.6%] h-[25%] w-[47.5%]",
   },
   kitchen: {
-    inside: "M848 401 1106 402V646L848 620Z",
-    windows: "M1144 431 1157 430V549L1144 553Z M1200 421 1220 418V575L1200 588Z",
-    blind: "M1144 431 1157 430V549L1144 553Z",
-    button: "left-[46.5%] top-[52.4%] h-[36%] w-[32.5%]",
+    inside: "M940 384 1168 401 1156 627 936 583V503Z",
+    glass: "M1232 418 1249 411 1243 521 1225 533Z M1280 388 1295 381 1289 512 1271 531Z",
+    button: "left-[56.8%] top-[51%] h-[28.5%] w-[23%]",
   },
 };
 
@@ -37,7 +34,7 @@ type Props = { t: PanelTexts; home: Home; selected: RoomKey; onSelect: (room: Ro
 
 export function HouseView({ t, home, selected, onSelect }: Props) {
   // Akşam karanlığı: bütün kareyi kaplar, odaların yerini boş bırakır
-  const outside = `M490 70H1270V700H490Z ${roomKeys.map((key) => shapes[key].inside + shapes[key].windows).join(" ")}`;
+  const outside = `M408 0H1344V756H408Z ${roomKeys.map((key) => shapes[key].inside + shapes[key].glass).join(" ")}`;
 
   return (
     <div className="relative overflow-hidden rounded-frame">
@@ -49,7 +46,7 @@ export function HouseView({ t, home, selected, onSelect }: Props) {
         className="h-auto w-full"
       />
 
-      <svg viewBox="490 70 780 630" className="absolute inset-0 size-full" aria-hidden="true">
+      <svg viewBox="408 0 936 756" className="absolute inset-0 size-full" aria-hidden="true">
         <path
           d={outside}
           fillRule="evenodd"
@@ -57,19 +54,19 @@ export function HouseView({ t, home, selected, onSelect }: Props) {
         />
         {roomKeys.map((key) => {
           const room = home.rooms[key];
-          const { inside, windows, blind } = shapes[key];
-          const area = `${inside} ${windows}`;
+          const { inside, glass } = shapes[key];
+          const area = `${inside} ${glass}`;
           return (
             <g key={key}>
               <path
-                d={blind}
+                d={glass}
                 className={`fill-bg transition-opacity duration-700 ${room.blind ? "opacity-0" : "opacity-85"}`}
               />
               {/* Lambanın sıcak ışığı */}
               <path
                 d={area}
                 className="fill-accent mix-blend-soft-light transition-opacity duration-500"
-                style={{ opacity: room.light && home.dark ? 0.7 : 0 }}
+                style={{ opacity: room.light && home.dark ? 0.45 : 0 }}
               />
               <path
                 d={area}
