@@ -45,6 +45,8 @@
   --font-heading: var(--font-bricolage), sans-serif;
   --font-body: var(--font-manrope), sans-serif;
 
+  --radius-window: 0.1875rem; /* ışığı yanan küçük pencere işareti */
+  --radius-small: 0.6rem; /* çubuğun içindeki düğmeler */
   --radius-button: 0.75rem;
   --radius-card: 1.25rem;
   --radius-frame: 1.75rem;

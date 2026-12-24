@@ -28,7 +28,7 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
   // Menü açıkken arkadaki sayfa kaymaz ve klavyeyle gezilmez; Esc menüyü kapatır
   useEffect(() => {
     if (!open) return;
-    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    const behind = document.querySelectorAll<HTMLElement>("main, footer, .skip-link");
     behind.forEach((element) => (element.inert = true));
     document.body.style.overflow = "hidden";
 
@@ -73,7 +73,7 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
                   <Link
                     href={pageHref(lang, key)}
                     aria-current={active ? "page" : undefined}
-                    className={`flex min-h-11 items-center rounded-[0.6rem] px-4 font-semibold ${
+                    className={`flex min-h-11 items-center rounded-small px-4 font-semibold ${
                       active ? "bg-primary text-on-primary" : "hover:bg-secondary"
                     }`}
                   >

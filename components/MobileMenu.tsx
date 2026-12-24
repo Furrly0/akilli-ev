@@ -63,7 +63,7 @@ export function MobileMenu({ lang, texts, pathname, onClose, onDismiss }: Props)
                     </span>
                     {/* Bulunulan sayfada ok yerine ışığı yanan pencere */}
                     {active ? (
-                      <span aria-hidden="true" className="mr-1 h-3.5 w-2.5 rounded-[3px] bg-accent" />
+                      <span aria-hidden="true" className="mr-1 h-3.5 w-2.5 rounded-window bg-accent" />
                     ) : (
                       <ArrowRight
                         aria-hidden="true"
