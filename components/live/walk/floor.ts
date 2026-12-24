@@ -19,7 +19,7 @@ export const places: Record<Place, Point> = {
   sofa: { x: 385, y: 490 },
 };
 
-export const stops: Stop[] = ["entrance", "kitchen", "panel", "stairs", "tv", "living", "sofa"];
+export const stops: Stop[] = ["entrance", "panel", "kitchen", "stairs", "tv", "living", "sofa"];
 
 // Gösteri burada başlar: sağ kolonun arkası, karakter görünmez
 export const outside: Point = { x: 925, y: 552 };

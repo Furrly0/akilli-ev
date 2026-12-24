@@ -18,7 +18,15 @@
       "sofa": "Koltuk"
     },
     "going": "yürüyor",
-    "arrived": "{stop} yanında.",
+    "arrived": {
+      "entrance": "Girişte.",
+      "panel": "Yönetim tabletinin yanında.",
+      "kitchen": "Mutfakta.",
+      "stairs": "Merdivenin yanında.",
+      "tv": "Televizyonun önünde.",
+      "living": "Salonda.",
+      "sofa": "Koltukta oturuyor."
+    },
     "skip": "Geç",
     "phone": "Cep telefonu",
     "lightsFollow": "Işıklar beni izlesin",
@@ -54,7 +62,15 @@
       "sofa": "Sofa"
     },
     "going": "walking",
-    "arrived": "At {stop}.",
+    "arrived": {
+      "entrance": "At the entrance.",
+      "panel": "By the control tablet.",
+      "kitchen": "In the kitchen.",
+      "stairs": "By the stairs.",
+      "tv": "In front of the TV.",
+      "living": "In the living room.",
+      "sofa": "Sitting on the sofa."
+    },
     "skip": "Skip",
     "phone": "Mobile phone",
     "lightsFollow": "Lights follow me",

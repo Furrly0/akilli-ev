@@ -53,11 +53,11 @@ export function Walker({ walk }: { walk: ReturnType<typeof useWalk> }) {
     const tapping = animate(standFrame, [24, 31], {
       duration: 7 / 5,
       ease: "linear",
-      repeat: Infinity,
+      repeat: 2, // 4 saniye sonra durur, yeni durakta yeniden başlar
       repeatType: "reverse",
     });
     return () => tapping.stop();
-  }, [phone, going, reducedMotion, standFrame]);
+  }, [phone, going, walk.at, reducedMotion, standFrame]);
 
   // Bulunduğu odanın ışığı kadar aydınlanır; karanlıkta da seçilir
   const { living, kitchen, stairs } = house.lamps;

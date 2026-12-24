@@ -1,13 +1,12 @@
 import { Footprints } from "lucide-react";
 import type { HouseTexts } from "../texts";
-import type { Stop, Walk } from "./types";
-
-const stops: Stop[] = ["entrance", "panel", "kitchen", "stairs", "tv", "living", "sofa"];
+import { stops } from "./floor";
+import type { Walk } from "./types";
 
 // Sahnenin altındaki duraklar. Yürürken aynı durağa ikinci kez basılırsa karakter hemen varır.
 export function StopButtons({ t, walk }: { t: HouseTexts; walk: Walk }) {
   return (
-    <div role="group" aria-label={t.walk.stopsLabel} className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
+    <div role="group" aria-label={t.walk.stopsLabel} className="flex gap-2 overflow-x-auto max-md:*:scroll-mt-[calc(72vw+4.5rem)] [scrollbar-width:none]">
       {stops.map((stop) => {
         const going = walk.going === stop;
         const here = !walk.going && walk.at === stop;

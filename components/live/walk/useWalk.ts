@@ -3,7 +3,7 @@
 import { animate, useMotionValue, useReducedMotion, type AnimationPlaybackControls } from "motion/react";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { useHouse } from "../HouseProvider";
-import type { LampKey } from "../state";
+import { lampKeys, type LampKey } from "../state";
 import {
   distance, findPath, heightAt, outside, places, stopFacing, stopRoom, zoneAt, zoneLamps,
   type Place, type Zone,
@@ -142,8 +142,7 @@ export function useWalk() {
 
   // Işıklar onu izler: yalnız sönük lambayı yakar, çıkınca da yalnız kendi yaktığını söndürür.
   // Ziyaretçi parlaklığı değiştirdiyse lamba artık onundur.
-  const lightZone = useEffectEvent(() => {
-    const wanted = lightsFollow && zone ? zoneLamps[zone] : [];
+  const lightOnly = useEffectEvent((wanted: LampKey[]) => {
     const lamps = { ...house.lamps };
     for (const key of lit.current) {
       if (wanted.includes(key)) continue;
@@ -155,11 +154,12 @@ export function useWalk() {
       lamps[key] = lampLevel;
       lit.current.add(key);
     }
-    change({ lamps });
+    if (lampKeys.some((key) => lamps[key] !== house.lamps[key])) change({ lamps });
   });
   useEffect(() => {
-    if (zone) lightZone();
+    if (zone) lightOnly(lightsFollow ? zoneLamps[zone] : []);
   }, [zone, lightsFollow]);
+  useEffect(() => () => lightOnly([]), []); // moddan çıkınca kendi yaktıklarını söndürür
 
   const walk: Walk = {
     at,

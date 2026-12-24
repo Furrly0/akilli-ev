@@ -19,10 +19,10 @@ const suggestions: Partial<Record<Stop, { Icon: LucideIcon; action: "movie" | "g
 const growTime = 0.55; // telefon elden yerine bu kadar saniyede gelir
 const showTime = 0.15; // sonra ekranı açılır
 
-type Props = { t: HouseTexts; walk: Walk; takeFocus: boolean; className: string };
+type Props = { t: HouseTexts; walk: Walk; className: string };
 
 // Karakterin cep telefonu. Elindeki küçük telefonun yerinden büyüyerek gelir, içinde evin kumandası vardır.
-export function WalkPhone({ t, walk, takeFocus, className }: Props) {
+export function WalkPhone({ t, walk, className }: Props) {
   const { house, playScene } = useHouse();
   const [forgotten, setForgotten] = useState<"oven" | "music" | null>(null); // evden çıkarken açık kalan
   const tablet = useTablet(t);
@@ -50,7 +50,8 @@ export function WalkPhone({ t, walk, takeFocus, className }: Props) {
   }
 
   useLayoutEffect(() => {
-    if (takeFocus) phone.current.focus({ preventScroll: true });
+    // "Geç" düğmesi odaktayken kaybolduysa klavye odağı telefona geçer
+    if (document.activeElement === document.body) phone.current.focus({ preventScroll: true });
     const hand = document.querySelector("[data-walk-phone]")?.getBoundingClientRect();
     const slot = place.current;
     if (still || !hand || !slot) {
@@ -126,7 +127,7 @@ export function WalkPhone({ t, walk, takeFocus, className }: Props) {
             })}
           </div>
 
-          <HouseTablet t={t} tablet={{ ...tablet, openSystem }} />
+          <HouseTablet t={t} tablet={{ ...tablet, openSystem }} quiet />
         </div>
       </div>
     </div>

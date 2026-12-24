@@ -12,8 +12,8 @@ import {
   Thermometer,
   Zap,
 } from "lucide-react";
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { ClimateControls } from "./climate/ClimateControls";
 import { readDevice, type DeviceKey } from "./devices/devices";
 import { DevicesControls } from "./devices/DevicesControls";
@@ -45,13 +45,17 @@ export function useTablet(t: HouseTexts) {
   const [device, setDevice] = useState<DeviceKey | null>(null); // ayarı açık olan eşya
   const [message, setMessage] = useState<{ to: DeviceKey | null; id: number }>({ to: null, id: 0 }); // son dokunuş
 
-  // Esc odadan çıkarır, evin tamamına döner
+  // Esc önce çalan zili susturur, sonra odadan çıkarır
+  const back = useEffectEvent((event: KeyboardEvent) => {
+    if (event.key !== "Escape") return;
+    if (house.bell) change({ bell: false });
+    else setRoom(null);
+  });
   useEffect(() => {
-    if (!room) return;
-    const back = (event: KeyboardEvent) => event.key === "Escape" && setRoom(null);
-    addEventListener("keydown", back);
-    return () => removeEventListener("keydown", back);
-  }, [room]);
+    const press = (event: KeyboardEvent) => back(event);
+    addEventListener("keydown", press);
+    return () => removeEventListener("keydown", press);
+  }, []);
 
   function openRoom(next: RoomKey | null) {
     setRoom(next);
@@ -74,15 +78,24 @@ export function useTablet(t: HouseTexts) {
 }
 
 // Kumandanın ekranı: özet, kapı zili, beş sekme ve seçili sistemin ayarları. Çerçevesini kullanan yer çizer.
-export function HouseTablet({ t, tablet }: { t: HouseTexts; tablet: ReturnType<typeof useTablet> }) {
+// quiet: özet satırı sesli okunmaz (gezerken ışıklar sürekli değişir).
+type Props = { t: HouseTexts; tablet: ReturnType<typeof useTablet>; quiet?: boolean };
+export function HouseTablet({ t, tablet, quiet = false }: Props) {
   const { house } = useHouse();
+  const still = useReducedMotion();
+  const bellCard = useRef<HTMLDivElement>(null);
   const { system, room, device, openRoom, openSystem, setDevice, pressDevice } = tablet;
   const lightsOn = lampKeys.filter((key) => house.lamps[key] > 0).length;
   const Controls = system === "devices" ? null : controls[system];
 
+  // Zil çalınca basılan düğme kaybolur; odak boşta kaldıysa zil kartına geçer
+  useEffect(() => {
+    if (house.bell && document.activeElement === document.body) bellCard.current?.focus({ preventScroll: true });
+  }, [house.bell]);
+
   return (
     <>
-      <p aria-live="polite" className="flex justify-between gap-2 text-sm text-muted">
+      <p aria-live={quiet ? "off" : "polite"} className="flex justify-between gap-2 text-sm text-muted">
         <span>
           {t.summary.lights}: {lightsOn}
         </span>
@@ -93,7 +106,9 @@ export function HouseTablet({ t, tablet }: { t: HouseTexts; tablet: ReturnType<t
           {t.summary.door}: {house.locked ? t.summary.locked : t.summary.open}
         </span>
       </p>
-      <DoorbellCard t={t} />
+      <div ref={bellCard} tabIndex={-1} className="outline-none">
+        <DoorbellCard t={t} />
+      </div>
       <div className="mt-3 grid grid-cols-5 gap-1 rounded-button bg-bg p-1">
         {systemKeys.map((key) => {
           const Icon = systemIcons[key];
@@ -115,7 +130,7 @@ export function HouseTablet({ t, tablet }: { t: HouseTexts; tablet: ReturnType<t
       </div>
       <motion.div
         key={`${system}-${room}`}
-        initial={{ opacity: 0, y: 8 }}
+        initial={{ opacity: 0, y: still ? 0 : 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.25 }}
         className="mt-4 flex-1"
