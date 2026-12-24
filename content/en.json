@@ -21,7 +21,7 @@
   "navHint": {
     "home": "Enter Hanea Homes",
     "systems": "Devices and the control panel",
-    "day": "Six scenes from morning to night",
+    "day": "One day, from morning to night",
     "about": "Why Hanea?",
     "contact": "Let’s talk about your home"
   },
@@ -32,12 +32,29 @@
     "text": "Hanea runs lighting, climate, security and energy from one place.",
     "primary": "See the systems",
     "secondary": "Write to us",
-    "imageAlt": "A two-storey Hanea home with its front open: living room and kitchen below, bedroom above, a pool in the garden",
+    "imageAlt": "A white two-storey Hanea home by the sea with its front open: living room and kitchen below, bedroom above, solar panels on the roof, a pool and olive trees to the left",
     "lightLabel": "Kitchen light",
     "lightValue": "On, 60%",
     "heatLabel": "Bedroom",
-    "statement": "Live your day and let the house look after itself.",
+    "statement": "Get on with your day and let the house handle the small jobs.",
     "statementText": "At Hanea Homes the lights, heating, doors and energy work together. All you have to do is come home.",
+    "dayTeaser": {
+      "title": "A day in this home",
+      "text": "From the morning blinds to the lock at night, the house keeps you company. Take a closer look at three moments.",
+      "link": "See the whole day",
+      "morning": {
+        "text": "The blinds open with the sun.",
+        "imageAlt": "The resident sits up in bed in the morning light, looking out past a half-open blind"
+      },
+      "evening": {
+        "text": "The lights come on before you reach the door.",
+        "imageAlt": "A white house with lit windows at dusk, the resident walking up the stone path to the door"
+      },
+      "night": {
+        "text": "You sleep, and the house goes quiet.",
+        "imageAlt": "The resident asleep in a dark bedroom with the blind closed"
+      }
+    },
     "ctaTitle": "Let’s plan your home together."
   },
   "systems": {
@@ -72,7 +89,7 @@
       },
       {
         "title": "Anyone can use it",
-        "text": "There are separate views for children, older relatives and guests. Nobody has to read a manual."
+        "text": "The owner, the family and guests each get their own view. Nobody has to read a manual."
       }
     ],
     "ctaTitle": "Our door is open. Come and meet us."
@@ -80,12 +97,12 @@
   "contact": {
     "metaTitle": "Contact | Hanea",
     "metaDescription": "Write to us to talk about the right Hanea system for your home.",
-    "title": "Let's talk about your home",
+    "title": "Let’s talk about your home",
     "text": "Tell us how many rooms you have and what you would most like to make easier, and we will suggest a system that fits.",
     "nextTitle": "After you write",
     "next": [
       "We read your message and get to know your home.",
-      "We suggest the right devices and where to start.",
+      "We tell you which devices to start with.",
       "If you like, we show you the sample house at Hanea Homes."
     ],
     "form": {

@@ -21,7 +21,7 @@
   "navHint": {
     "home": "Hanea Evleri’ne giriş",
     "systems": "Cihazlar ve kontrol paneli",
-    "day": "Sabahtan geceye altı sahne",
+    "day": "Sabahtan geceye bir gün",
     "about": "Neden Hanea?",
     "contact": "Evinizi konuşalım"
   },
@@ -32,12 +32,29 @@
     "text": "Hanea; ışığı, iklimi, güvenliği ve enerjiyi tek yerden yönetir.",
     "primary": "Sistemleri gör",
     "secondary": "Bize yazın",
-    "imageAlt": "Ön cephesi açık iki katlı Hanea evi: altta salon ve mutfak, üstte yatak odası, bahçede havuz",
+    "imageAlt": "Deniz kıyısında, ön cephesi açık iki katlı beyaz Hanea evi: altta salon ve mutfak, üstte yatak odası, çatıda güneş panelleri, solda havuz ve zeytin ağaçları",
     "lightLabel": "Mutfak ışığı",
     "lightValue": "Açık, %60",
     "heatLabel": "Yatak odası",
-    "statement": "Siz gününüzü yaşayın, evin işini ev düşünsün.",
+    "statement": "Siz gününüze bakın, ufak işleri ev halletsin.",
     "statementText": "Hanea Evleri’nde ışık, ısı, kapı ve enerji birbiriyle konuşur. Size yalnız eve gelmek kalır.",
+    "dayTeaser": {
+      "title": "Bu evde bir gün",
+      "text": "Sabah perdesinden gece kilidine kadar ev size eşlik eder. Üç saate yakından bakın.",
+      "link": "Günün tamamını izle",
+      "morning": {
+        "text": "Perde güneşle birlikte açılır.",
+        "imageAlt": "Sabah ışığında yatağında oturan ev sahibi, yarı açık perdeden dışarı bakıyor"
+      },
+      "evening": {
+        "text": "Siz kapıya varmadan ışıklar yanar.",
+        "imageAlt": "Akşam alacasında pencereleri aydınlık beyaz ev, ev sahibi taş yoldan kapıya yürüyor"
+      },
+      "night": {
+        "text": "Siz uyursunuz, ev sessizliğe geçer.",
+        "imageAlt": "Perdesi kapalı, karanlık yatak odasında uyuyan ev sahibi"
+      }
+    },
     "ctaTitle": "Evinizi birlikte planlayalım."
   },
   "systems": {
@@ -56,7 +73,7 @@
     "metaTitle": "Hakkımızda | Hanea",
     "metaDescription": "Hanea neden var, akıllı evi nasıl düşünüyor ve Hanea Evleri nasıl bir yer?",
     "title": "Önce ev, sonra teknoloji",
-    "text": "Hanea adını “hane” kelimesinden alır. Işığın, ısının ve kapının kendi hâlinde çalıştığı, sizin de yalnız evde olmanın tadını çıkardığınız evler düşünüyoruz.",
+    "text": "Hanea adını “hane” kelimesinden alır. Işığın, ısının ve kapının kendi hâlinde çalıştığı, size de yalnızca evinizin keyfini çıkarmanın kaldığı evler düşünüyoruz.",
     "placeTitle": "Sekiz ev, tek bir yol.",
     "placeText": "Hanea Evleri sekiz evlik küçük bir site. Ortadan geçen yol sizi evinize, sonra da arkadaki ortak otoparka götürür. Her evin kendi bahçesi, havuzu ve güneş paneli var.",
     "placeImageAlt": "Hanea Evleri yukarıdan: deniz kıyısında, ortadaki yolun iki yanında çatısı güneş panelli sekiz beyaz ev, önde taş giriş, arkada otopark",
@@ -72,7 +89,7 @@
       },
       {
         "title": "Herkes kullanabilir",
-        "text": "Çocuklar, büyükler ve misafirler için ayrı görünümler var. Kimse kullanım kılavuzu okumak zorunda kalmaz."
+        "text": "Ev sahibi, aile ve misafir için ayrı görünümler var. Kimse kullanım kılavuzu okumak zorunda kalmaz."
       }
     ],
     "ctaTitle": "Kapımız açık, gelin tanışalım."
@@ -85,7 +102,7 @@
     "nextTitle": "Yazdıktan sonra",
     "next": [
       "Mesajınızı okur, evinizi anlamaya çalışırız.",
-      "Size uygun cihazları ve sırasını öneririz.",
+      "Hangi cihazlarla başlamanız gerektiğini söyleriz.",
       "İsterseniz Hanea Evleri’nde örnek evi gezdiririz."
     ],
     "form": {

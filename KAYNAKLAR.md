@@ -8,6 +8,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 |---|---|
 | Claude Code (Opus 5.6, Sonnet) | Planlama, kod yazımı, denetim |
 | Gemini Neon (Antigravity) | Ev görsellerinin üretimi, tasarımda ikinci görüş |
+| Gemini Carbon (Antigravity) | Siteyi ilk kez gören biri gibi eleştirme |
 | Google Flow (Nano Banana 3) | Aracın iç görselinin ve ev sahibi karakterinin üretimi |
 
 ## Programlar
@@ -50,11 +51,13 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 
 | Görsel | Nerede | Nasıl yapıldı |
 |---|---|---|
-| `public/gorseller/ev-acik.webp` | Ana sayfa girişi | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli) |
+| `public/gorseller/ev-yeni.webp` | Ana sayfa girişi ve Bir Gün 12.30 | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli) |
+| `public/gorseller/koridor-*.webp` | Bir Gün, hareket sensörü | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli); karanlık hâli aydınlık hâlinden düzenlendi |
+| `public/gorseller/gun-1830-once.webp`, `film-once.webp` | Bir Gün, ışık yanmadan ve film modu açılmadan önce | Aynı sahnelerin yapay zekâ ile düzenlenmiş hâli |
 | `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli); 12.30’daki evin yerleşimi Blender’dan, 08.30 eski ev görselinden kırpıldı |
 | `public/gorseller/sistem-*.webp` | Akıllı Sistemler | Aynı yapay zekâ ev görsellerinden kırpıldı |
 | `public/gorseller/arac-ici.webp` | Hanea’da Bir Gün, araç ekranı | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); ekrandaki panel kodla yapıldı |
 | `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli) |
-| `public/gorseller/paylasim.jpg` | Paylaşım kartı (Open Graph) | Ana sayfadaki yapay zekâ ev görselinden kırpıldı |
+| `public/gorseller/paylasim.jpg` | Paylaşım kartı (Open Graph) | `ev-yeni.webp` ile aynı görselden kırpıldı |
 | `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |
 | Site planı çizimi | Ana sayfa, yeşil bölüm | Kodla çizildi (`components/SitePlan.tsx`) |
