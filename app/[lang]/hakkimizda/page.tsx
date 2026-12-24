@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { ButtonLink } from "@/components/Button";
 import { PageIntro } from "@/components/PageIntro";
-import { SitePlan } from "@/components/SitePlan";
 import { getDictionary, readLang } from "@/lib/i18n";
 import { pageHref, pageMetadata } from "@/lib/pages";
 
@@ -19,14 +19,20 @@ export default async function AboutPage({ params }: Props) {
     <>
       <PageIntro title={about.title} text={about.text} />
 
-      {/* Hanea Evleri: sitenin büyük planı */}
+      {/* Hanea Evleri: sitenin yukarıdan görünüşü */}
       <section className="dark-zone bg-dark text-on-dark">
         <div className="container-site py-20 lg:py-28">
           <div className="grid gap-6 lg:grid-cols-2 lg:items-end">
             <h2 className="text-4xl font-semibold tracking-tight md:text-6xl">{about.placeTitle}</h2>
             <p className="max-w-lg text-lg">{about.placeText}</p>
           </div>
-          <SitePlan className="mt-14 w-full text-secondary" />
+          <Image
+            src="/gorseller/site.webp"
+            alt={about.placeImageAlt}
+            width={1344}
+            height={756}
+            className="mt-14 aspect-4/3 w-full rounded-card object-cover md:aspect-video lg:rounded-frame"
+          />
         </div>
       </section>
 

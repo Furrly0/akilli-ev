@@ -48,6 +48,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Aynı yapay zekâ ev görsellerinden kırpıldı |
 | `public/gorseller/sistem-*.webp` | Akıllı Sistemler | Aynı yapay zekâ ev görsellerinden kırpıldı |
 | `public/gorseller/arac-ici.webp` | Hanea’da Bir Gün, araç ekranı | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); ekrandaki panel kodla yapıldı |
+| `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli) |
 | `public/gorseller/paylasim.jpg` | Paylaşım kartı (Open Graph) | Ana sayfadaki yapay zekâ ev görselinden kırpıldı |
 | `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |
 | Site planı çizimi | Ana sayfa, yeşil bölüm | Kodla çizildi (`components/SitePlan.tsx`) |
