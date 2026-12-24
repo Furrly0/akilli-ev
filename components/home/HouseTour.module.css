@@ -6,9 +6,9 @@
 
 /* 1) Tur */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 34rem) {
-  /* Bölüm uzun, sahne bir ekran: aradaki fark turun kaydırma payıdır (yaklaşık 4,2 ekran) */
+  /* Bölüm uzun, sahne bir ekran: aradaki fark turun kaydırma payıdır (yaklaşık 5 ekran) */
   .tour {
-    height: 520svh;
+    height: 600svh;
   }
 
   /* svh: telefonda adres çubuğu açılıp kapanınca boy değişmez. 4.5rem üst menünün boyu */
@@ -50,6 +50,11 @@
     top: min(0px, (100cqh - 56.25cqw) * 0.2);
     width: max(100cqw, 177.78cqh);
     transform-origin: 0 0;
+  }
+
+  .wall {
+    position: absolute;
+    inset: 0;
   }
 
   .dot {
@@ -134,6 +139,7 @@
 
 /* 2) Liste */
 @media not ((scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 34rem)) {
+  .wall,
   .closeUp,
   .dot,
   .panel,

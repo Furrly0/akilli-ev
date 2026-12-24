@@ -4,6 +4,7 @@ import { motion, type MotionValue, useScroll, useTransform } from "motion/react"
 import Image from "next/image";
 import { type ReactNode, useRef } from "react";
 import { ButtonLink } from "@/components/Button";
+import { FrontWall } from "@/components/home/FrontWall";
 import styles from "@/components/home/HouseTour.module.css";
 import type tourTexts from "@/content/tour.json";
 
@@ -12,33 +13,35 @@ const size = { width: 1344, height: 756 };
 // Kameranın yolu. at: turun neresi (0 = baş, 1 = son). zoom: yakınlık.
 // x ve y: fotoğrafın hangi noktasına yaklaşıldığı, soldan ve üstten yüzde.
 const camera = [
-  { at: 0.06, zoom: 1, x: 80, y: 60 }, // bütün ev
-  { at: 0.17, zoom: 1.6, x: 72, y: 78 }, // merdiven ve salon
-  { at: 0.34, zoom: 1.6, x: 72, y: 78 },
-  { at: 0.45, zoom: 1.6, x: 92, y: 14 }, // yatak odası, termostat
-  { at: 0.54, zoom: 1.6, x: 92, y: 14 },
-  { at: 0.61, zoom: 1.8, x: 100, y: 6 }, // yan duvardaki kamera
-  { at: 0.75, zoom: 1.8, x: 100, y: 6 },
-  { at: 0.82, zoom: 1.25, x: 100, y: 10 }, // çatı ve mutfak
-  { at: 0.9, zoom: 1.25, x: 100, y: 10 },
+  { at: 0.03, zoom: 1, x: 80, y: 60 }, // bütün ev, duvarı kapalı
+  { at: 0.1, zoom: 1.3, x: 78, y: 52 }, // duvara yaklaşır
+  { at: 0.21, zoom: 1.3, x: 78, y: 52 }, // duvar burada ikiye ayrılır
+  { at: 0.3, zoom: 1.6, x: 72, y: 78 }, // merdiven ve salon
+  { at: 0.44, zoom: 1.6, x: 72, y: 78 },
+  { at: 0.53, zoom: 1.6, x: 92, y: 14 }, // yatak odası, termostat
+  { at: 0.61, zoom: 1.6, x: 92, y: 14 },
+  { at: 0.67, zoom: 1.8, x: 100, y: 6 }, // yan duvardaki kamera
+  { at: 0.79, zoom: 1.8, x: 100, y: 6 },
+  { at: 0.85, zoom: 1.25, x: 100, y: 10 }, // çatı ve mutfak
+  { at: 0.92, zoom: 1.25, x: 100, y: 10 },
   { at: 0.98, zoom: 1, x: 80, y: 60 }, // yeniden bütün ev
 ];
 
 // Dört durak. show: yazı ne zaman belirir, durur ve kaybolur.
 // dots: çalışan cihazın fotoğraftaki yeri. photo ve crop yalnız liste hâlinde kullanılır.
 const stops = [
-  { key: "light", show: [0.14, 0.18, 0.33, 0.37], dots: [], photo: "koridor-aydinlik", crop: undefined },
+  { key: "light", show: [0.27, 0.3, 0.43, 0.46], dots: [], photo: "koridor-aydinlik", crop: undefined },
   {
     key: "climate",
-    show: [0.4, 0.44, 0.52, 0.55],
+    show: [0.49, 0.52, 0.59, 0.62],
     dots: [{ left: 75, top: 32.1 }],
     photo: "ev-yeni",
     crop: { scale: 1.8, transformOrigin: "92% 14%" },
   },
-  { key: "security", show: [0.58, 0.62, 0.73, 0.76], dots: [{ left: 93, top: 22.7 }], photo: "gun-1830", crop: undefined },
+  { key: "security", show: [0.64, 0.68, 0.77, 0.8], dots: [{ left: 93, top: 22.7 }], photo: "gun-1830", crop: undefined },
   {
     key: "energy",
-    show: [0.79, 0.83, 0.89, 0.92],
+    show: [0.82, 0.86, 0.91, 0.93],
     dots: [{ left: 71, top: 9.8 }, { left: 84.3, top: 60.5 }],
     photo: "ev-yeni",
     crop: { scale: 1.25, transformOrigin: "100% 10%" },
@@ -59,8 +62,9 @@ export function HouseTour({ t, href }: Props) {
   const x = useTransform(progress, times, camera.map((shot) => `${shot.x * (1 - shot.zoom)}%`));
   const y = useTransform(progress, times, camera.map((shot) => `${shot.y * (1 - shot.zoom)}%`));
 
-  const panelX = useTransform(progress, [0.06, 0.14, 0.92, 0.99], ["-100%", "0%", "0%", "-100%"]);
-  const lightOn = useTransform(progress, [0.23, 0.27], [0, 1]);
+  const panelX = useTransform(progress, [0.21, 0.27, 0.93, 0.99], ["-100%", "0%", "0%", "-100%"]);
+  const lightOn = useTransform(progress, [0.35, 0.38], [0, 1]);
+  const wallOpen = useTransform(progress, [0.09, 0.21], [0, 1]);
   const linkClicks = useTransform(progress, (value) => (value > 0.95 ? "auto" : "none"));
 
   return (
@@ -68,15 +72,15 @@ export function HouseTour({ t, href }: Props) {
       <div className={styles.stage}>
         <div className={styles.photos}>
           <motion.div className={styles.film} style={{ x, y, scale }}>
-            {/* Turun ilk karesi: ileride bu fotoğrafın yerine uçuş videosu gelebilir */}
             <Image {...size} src="/gorseller/ev-yeni.webp" alt={t.houseAlt} className="w-full" />
+            <FrontWall open={wallOpen} />
             {stops.map(({ key, show, dots }) =>
               dots.map((dot) => <Dot key={`${key}-${dot.left}`} progress={progress} show={show} {...dot} />),
             )}
           </motion.div>
 
           {/* Işık: önce karanlık koridor gelir, sonra aynı kadrajın aydınlık hâli üstünde belirir */}
-          <CloseUp progress={progress} show={[0.13, 0.18, 0.36, 0.4]} zoom={[1.15, 1]}>
+          <CloseUp progress={progress} show={[0.26, 0.3, 0.46, 0.49]} zoom={[1.15, 1]}>
             <Image {...size} src="/gorseller/koridor-karanlik.webp" alt="" className="size-full object-cover object-[90%_50%]" />
             <motion.div className="absolute inset-0" style={{ opacity: lightOn }}>
               <Image {...size} src="/gorseller/koridor-aydinlik.webp" alt={t.light.alt} className="size-full object-cover object-[90%_50%]" />
@@ -84,7 +88,7 @@ export function HouseTour({ t, href }: Props) {
           </CloseUp>
 
           {/* Güvenlik: dış kameradan sonra ön kapı ve zil */}
-          <CloseUp progress={progress} show={[0.66, 0.69, 0.74, 0.79]} zoom={[1.3, 1.5]}>
+          <CloseUp progress={progress} show={[0.71, 0.74, 0.78, 0.82]} zoom={[1.3, 1.5]}>
             <Image {...size} src="/gorseller/gun-1830.webp" alt={t.security.alt} className="size-full object-cover object-[65%_50%]" />
           </CloseUp>
         </div>
@@ -96,7 +100,7 @@ export function HouseTour({ t, href }: Props) {
           </div>
         </motion.div>
 
-        <Caption progress={progress} show={[-1, 0, 0.05, 0.09]} className={styles.onSky}>
+        <Caption progress={progress} show={[-1, 0, 0.04, 0.08]} className={styles.onSky}>
           <h2 className="text-4xl font-semibold tracking-tight md:text-5xl xl:text-[3.2vw]">{t.title}</h2>
           <p className="mt-4 max-w-md text-lg text-balance">{t.text}</p>
         </Caption>
