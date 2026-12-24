@@ -130,6 +130,7 @@ export default async function DayPage({ params }: Props) {
           layout="wide"
           title={film.title}
           text={film.text}
+          photo={{ src: "/gorseller/gun-2100.webp", alt: film.imageAlt, width: 1344, height: 756 }}
           jobs={[
             { icon: Blinds, text: film.blinds },
             { icon: LampFloor, text: film.lights },

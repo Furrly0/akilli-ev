@@ -71,6 +71,7 @@
     "film": {
       "title": "Tek dokunuş, film başlasın",
       "text": "Film modunu seçin, salon sinemaya dönsün. Film bitince ışık yavaşça geri gelir.",
+      "imageAlt": "Loş salonda ev sahibi kanepede film izliyor: perde kapalı, televizyonun arkasında sıcak ışık",
       "blinds": "Salonun perdelerini kapatır",
       "lights": "Işığı yüzde 15’e kısar",
       "tv": "Televizyonu açar",
@@ -167,6 +168,7 @@
     "film": {
       "title": "One tap and the film starts",
       "text": "Choose film mode and the living room becomes a cinema. When the film ends, the light slowly comes back.",
+      "imageAlt": "The resident watches a film in the dim living room: the blind is closed and a warm light glows behind the television",
       "blinds": "Closes the living room blinds",
       "lights": "Dims the light to 15 percent",
       "tv": "Turns the television on",
