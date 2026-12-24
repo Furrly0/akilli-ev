@@ -35,7 +35,7 @@ export const scenarios: Record<ScenarioKey, Home> = {
   movie: {
     dark: true,
     rooms: {
-      living: { light: true, level: 30, heat: 23, blind: false },
+      living: { light: true, level: 15, heat: 23, blind: false },
       kitchen: { light: false, level: 60, heat: 21, blind: false },
       bedroom: { light: false, level: 40, heat: 20, blind: false },
     },
@@ -45,7 +45,7 @@ export const scenarios: Record<ScenarioKey, Home> = {
     rooms: {
       living: { light: false, level: 30, heat: 18, blind: false },
       kitchen: { light: false, level: 60, heat: 18, blind: false },
-      bedroom: { light: true, level: 20, heat: 19, blind: false },
+      bedroom: { light: false, level: 20, heat: 19, blind: false },
     },
   },
 };

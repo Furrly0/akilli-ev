@@ -89,7 +89,7 @@ export function RoomControls({ t, room, selected, onSelect, onChange }: Props) {
           />
         </div>
 
-        <div className="flex items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="font-semibold">{t.heat}</p>
           <div className="flex items-center gap-3">
             <button

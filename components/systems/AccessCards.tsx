@@ -115,6 +115,7 @@ const plates = ["HANEA 101", "HANEA 202", "HANEA 303"];
 
 export function VisitorCard({ t, view }: { t: PanelTexts["visitor"]; view: View }) {
   const [passes, setPasses] = useState([{ plate: plates[0], time: "18:30" }]);
+  const listTitle = useRef<HTMLHeadingElement>(null);
 
   // Aynı plakaya yeniden izin verilirse eski satırın yerine yenisi gelir
   function addPass(event: FormEvent<HTMLFormElement>) {
@@ -124,8 +125,10 @@ export function VisitorCard({ t, view }: { t: PanelTexts["visitor"]; view: View 
     setPasses([...passes.filter((item) => item.plate !== pass.plate), pass]);
   }
 
+  // Satır silinince düğmesi de gider; klavye odağı kaybolmasın diye liste başlığına geçer
   function removePass(plate: string) {
     setPasses(passes.filter((item) => item.plate !== plate));
+    listTitle.current?.focus();
   }
 
   const field = "mt-1 block h-12 w-full rounded-button border border-muted bg-surface px-3 font-normal";
@@ -152,7 +155,9 @@ export function VisitorCard({ t, view }: { t: PanelTexts["visitor"]; view: View 
       </form>
 
       <div aria-live="polite" className="mt-4">
-        <h4 className="text-sm font-semibold">{t.list}</h4>
+        <h4 ref={listTitle} tabIndex={-1} className="text-sm font-semibold">
+          {t.list}
+        </h4>
         {passes.length === 0 && <p className="py-2.5 text-sm">{t.empty}</p>}
         <ul className="divide-y divide-secondary">
           {passes.map(({ plate, time }) => (
