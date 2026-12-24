@@ -7,6 +7,7 @@ export const pages = [
   { key: "home", path: "" },
   { key: "systems", path: "akilli-sistemler/" },
   { key: "day", path: "bir-gun/" },
+  { key: "about", path: "hakkimizda/" },
   { key: "contact", path: "iletisim/" },
 ] as const;
 

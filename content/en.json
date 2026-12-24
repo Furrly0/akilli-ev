@@ -15,7 +15,8 @@
   "nav": {
     "home": "Home",
     "systems": "Smart Systems",
-    "day": "One Day",
+    "day": "A Day at Hanea",
+    "about": "About",
     "contact": "Contact"
   },
   "home": {
@@ -24,7 +25,14 @@
     "title": "Your home starts the day with you.",
     "text": "Hanea runs lighting, climate, security and energy from one place.",
     "primary": "See the systems",
-    "secondary": "Write to us"
+    "secondary": "Write to us",
+    "imageAlt": "A two-storey Hanea home with its front open: living room and kitchen below, bedroom above, a pool in the garden",
+    "lightLabel": "Kitchen light",
+    "lightValue": "On, 60%",
+    "heatLabel": "Bedroom",
+    "statement": "Live your day and let the house look after itself.",
+    "statementText": "At Hanea Homes the lights, heating, doors and energy work together. All you have to do is come home.",
+    "ctaTitle": "Let’s plan your home together."
   },
   "systems": {
     "metaTitle": "Smart Systems | Hanea",
@@ -37,6 +45,12 @@
     "metaDescription": "From waking up to lights out: one day with a Hanea resident and how the home keeps up.",
     "title": "A day with a Hanea resident",
     "text": "The blinds open with the sun, the door locks behind you and the house warms up before you return. Follow one day from morning to night."
+  },
+  "about": {
+    "metaTitle": "About | Hanea",
+    "metaDescription": "Why Hanea exists, how we think about smart homes and what Hanea Homes is like.",
+    "title": "Home first, technology second",
+    "text": "Hanea takes its name from “hane”, the Turkish word for household. We imagine homes where the lights, the heating and the door look after themselves, so you can simply enjoy being home."
   },
   "contact": {
     "metaTitle": "Contact | Hanea",

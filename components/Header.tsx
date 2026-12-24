@@ -46,7 +46,7 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
           aria-controls="main-nav"
           aria-label={open ? ui.closeMenu : ui.openMenu}
           onClick={() => setOpen(!open)}
-          className="-mr-2.5 flex size-11 items-center justify-center rounded-button md:hidden"
+          className="-mr-2.5 flex size-11 items-center justify-center rounded-button lg:hidden"
         >
           {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
@@ -54,9 +54,9 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
         <nav
           id="main-nav"
           aria-label={ui.mainNav}
-          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full border-b border-secondary bg-bg px-5 pb-6 md:static md:block md:border-0 md:p-0`}
+          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full border-b border-secondary bg-bg px-5 pb-6 lg:static lg:block lg:border-0 lg:p-0`}
         >
-          <ul className="flex flex-col md:flex-row md:items-center md:gap-7">
+          <ul className="flex flex-col lg:flex-row lg:items-center lg:gap-7">
             {pages.map(({ key }) => {
               const href = pageHref(lang, key);
               const active = pathname === href;
@@ -66,7 +66,7 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
                     href={href}
                     aria-current={active ? "page" : undefined}
                     onClick={() => setOpen(false)}
-                    className={`flex min-h-12 items-center border-b-2 text-lg transition-colors hover:text-primary md:text-base ${
+                    className={`flex min-h-12 items-center border-b-2 text-lg transition-colors hover:text-primary lg:text-base ${
                       active ? "border-primary font-semibold text-primary" : "border-transparent"
                     }`}
                   >
@@ -81,7 +81,7 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
                 hrefLang={otherLang}
                 lang={otherLang}
                 aria-label={ui.otherLangLabel}
-                className="mt-3 inline-flex min-h-11 items-center rounded-button border border-secondary px-4 font-semibold transition-colors hover:bg-secondary md:mt-0"
+                className="mt-3 inline-flex min-h-11 items-center rounded-button border border-secondary px-4 font-semibold transition-colors hover:bg-secondary lg:mt-0"
               >
                 {ui.otherLang}
               </Link>

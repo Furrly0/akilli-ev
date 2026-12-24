@@ -15,7 +15,8 @@
   "nav": {
     "home": "Ana Sayfa",
     "systems": "Akıllı Sistemler",
-    "day": "Bir Gün",
+    "day": "Hanea’da Bir Gün",
+    "about": "Hakkımızda",
     "contact": "İletişim"
   },
   "home": {
@@ -24,7 +25,14 @@
     "title": "Eviniz güne sizinle başlar.",
     "text": "Hanea; ışığı, iklimi, güvenliği ve enerjiyi tek yerden yönetir.",
     "primary": "Sistemleri gör",
-    "secondary": "Bize yazın"
+    "secondary": "Bize yazın",
+    "imageAlt": "Ön cephesi açık iki katlı Hanea evi: altta salon ve mutfak, üstte yatak odası, bahçede havuz",
+    "lightLabel": "Mutfak ışığı",
+    "lightValue": "Açık, %60",
+    "heatLabel": "Yatak odası",
+    "statement": "Siz gününüzü yaşayın, evin işini ev düşünsün.",
+    "statementText": "Hanea Evleri’nde ışık, ısı, kapı ve enerji birbiriyle konuşur. Size yalnız eve gelmek kalır.",
+    "ctaTitle": "Evinizi birlikte planlayalım."
   },
   "systems": {
     "metaTitle": "Akıllı Sistemler | Hanea",
@@ -37,6 +45,12 @@
     "metaDescription": "Sabah uyanıştan gece kapanışa kadar bir Hanea sakininin günü ve evin ona nasıl eşlik ettiği.",
     "title": "Hanea sakininin bir günü",
     "text": "Perde güneşle açılır, kapı arkanızdan kilitlenir, ev siz dönmeden ısınır. Sabahtan geceye bir günü birlikte izleyin."
+  },
+  "about": {
+    "metaTitle": "Hakkımızda | Hanea",
+    "metaDescription": "Hanea neden var, akıllı evi nasıl düşünüyor ve Hanea Evleri nasıl bir yer?",
+    "title": "Önce ev, sonra teknoloji",
+    "text": "Hanea adını “hane” kelimesinden alır. Işığın, ısının ve kapının kendi hâlinde çalıştığı, sizin de yalnız evde olmanın tadını çıkardığınız evler düşünüyoruz."
   },
   "contact": {
     "metaTitle": "İletişim | Hanea",
