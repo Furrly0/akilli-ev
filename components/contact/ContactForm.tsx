@@ -1,8 +1,10 @@
 "use client";
 
 import { CircleAlert, CircleCheck } from "lucide-react";
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Button } from "@/components/Button";
+import { choicesToMessage, readChoices } from "@/components/finder/share";
+import type { FinderTexts } from "@/components/finder/texts";
 import type { getDictionary } from "@/lib/i18n";
 
 type Texts = ReturnType<typeof getDictionary>["contact"]["form"];
@@ -15,10 +17,23 @@ const formUrl = process.env.NEXT_PUBLIC_FORM_URL;
 const box =
   "mt-2 block w-full rounded-button border bg-surface px-4 py-3.5 text-lg aria-invalid:border-error border-muted";
 
-export function ContactForm({ t }: { t: Texts }) {
+export function ContactForm({ t, finder }: { t: Texts; finder: FinderTexts }) {
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
+  const [filled, setFilled] = useState(false);
   const form = useRef<HTMLFormElement>(null);
+  const topic = useRef<HTMLSelectElement>(null);
+  const message = useRef<HTMLTextAreaElement>(null);
+
+  // "Evime uygun sistem" bölümünden gelindiyse seçimler adrestedir: mesajı ve konuyu doldur
+  useEffect(() => {
+    const choices = readChoices(window.location.search);
+    if (!choices || !topic.current || !message.current || message.current.value) return;
+    message.current.value = choicesToMessage(finder, choices);
+    // Tek öncelik varsa konu odur, birden fazlaysa "Genel soru" kalır
+    if (choices.systems.length === 1) topic.current.value = finder.systems[choices.systems[0]];
+    setFilled(true);
+  }, [finder]);
 
   // Alanları denetler; boş nesne dönerse hata yoktur
   function check(data: FormData) {
@@ -75,6 +90,7 @@ export function ContactForm({ t }: { t: Texts }) {
 
   return (
     <form ref={form} onSubmit={onSubmit} noValidate className="grid gap-6">
+      {filled && status !== "sent" && <p className="rounded-card bg-secondary p-5 font-semibold">{finder.message.filled}</p>}
       <div>
         <label htmlFor="name" className="font-semibold">{t.name}</label>
         <input type="text" autoComplete="name" {...link("name")} />
@@ -87,7 +103,7 @@ export function ContactForm({ t }: { t: Texts }) {
       </div>
       <div>
         <label htmlFor="topic" className="font-semibold">{t.topic}</label>
-        <select id="topic" name="topic" className={box}>
+        <select ref={topic} id="topic" name="topic" className={box}>
           {t.topics.map((topic) => (
             <option key={topic}>{topic}</option>
           ))}
@@ -95,7 +111,7 @@ export function ContactForm({ t }: { t: Texts }) {
       </div>
       <div>
         <label htmlFor="message" className="font-semibold">{t.message}</label>
-        <textarea rows={5} {...link("message")} />
+        <textarea ref={message} rows={5} {...link("message")} className={`${box} field-sizing-content min-h-44`} />
         {error("message")}
       </div>
 

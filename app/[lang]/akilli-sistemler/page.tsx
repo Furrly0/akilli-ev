@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
+import { SystemFinder } from "@/components/finder/SystemFinder";
+import { finderTexts } from "@/components/finder/texts";
 import { PageIntro } from "@/components/PageIntro";
 import { ControlPanel } from "@/components/systems/ControlPanel";
 import { RuleFlow } from "@/components/systems/RuleFlow";
@@ -26,6 +28,7 @@ export default async function SystemsPage({ params }: Props) {
       <SystemCards t={t} />
       <ControlPanel t={t.panel} />
       <RuleFlow t={t.rules} />
+      <SystemFinder t={finderTexts[lang]} contactHref={pageHref(lang, "contact")} />
 
       {/* İletişim çağrısı: metinler ana sayfayla ortak */}
       <section className="bg-secondary">

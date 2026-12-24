@@ -1,0 +1,112 @@
+{
+  "tr": {
+    "title": "Evinize ne lazım?",
+    "text": "Üç kısa seçim yapın, size uygun cihaz listesi hemen oluşsun.",
+    "roomsQuestion": "Evinizde kaç oda var?",
+    "roomsHint": "Salonu da sayın, mutfak ve banyoyu saymayın.",
+    "fewer": "Bir oda azalt",
+    "more": "Bir oda artır",
+    "roomCounts": ["1 oda", "2 oda", "3 oda", "4 oda", "5 oda", "6 oda"],
+    "homeQuestion": "Nasıl bir evde oturuyorsunuz?",
+    "homes": {
+      "daire": "Apartman dairesi",
+      "mustakil": "Müstakil ev"
+    },
+    "systemsQuestion": "Önceliğiniz ne?",
+    "systemsHint": "Birden fazla seçebilirsiniz.",
+    "systems": {
+      "isik": "Işık",
+      "iklim": "İklim",
+      "guvenlik": "Güvenlik",
+      "enerji": "Enerji"
+    },
+    "listTitle": "Evinizin listesi",
+    "piece": "adet",
+    "set": "takım",
+    "summary": "{kinds} çeşit cihaz, toplam {total} parça",
+    "empty": "Listeniz için en az bir öncelik seçin.",
+    "note": "Bu bir ön öneridir. Son liste, evinizi konuştuktan sonra belli olur.",
+    "send": "Bu listeyi bize gönderin",
+    "devices": {
+      "lamp": { "name": "Lambalar", "reason": "Her odaya bir, girişe bir." },
+      "blind": { "name": "Motorlu perde", "reason": "Her odanın penceresine bir." },
+      "motion": { "name": "Hareket sensörü", "reason": "Her odaya bir, girişe bir." },
+      "led": { "name": "LED şerit", "reason": "Mutfak dolaplarının altına." },
+      "thermostat": { "name": "Termostat", "reason": "Her oda kendi sıcaklığında kalsın diye." },
+      "air": { "name": "Hava kalitesi sensörü", "reason": "En çok oturduğunuz odaya." },
+      "lock": { "name": "Kapı kilidi", "reason": "Giriş kapısına." },
+      "doorbell": { "name": "Görüntülü zil", "reason": "Kapıda kim olduğunu görmeniz için." },
+      "camera": { "name": "Dış kamera", "reason": "Biri ön kapıya, biri bahçeye." },
+      "valve": { "name": "Su kaçağı vanası", "reason": "Ana su girişine." },
+      "solar": { "name": "Güneş paneli", "reason": "Panel sayısını çatınız belirler." },
+      "charger": { "name": "Araç şarjı", "reason": "Kendi park yeriniz varsa." },
+      "washer": { "name": "Çamaşır makinesi", "reason": "Yıkamayı sizin için uygun saate bırakır." },
+      "vacuum": { "name": "Robot süpürge", "reason": "Siz evden çıkınca çalışmaya başlar." },
+      "pool": { "name": "Havuz robotu", "reason": "Havuzunuz varsa." },
+      "mower": { "name": "Robot çim biçme", "reason": "Bahçenizde çim varsa." }
+    },
+    "message": {
+      "hello": "Merhaba, evime uygun sistemi sizinle konuşmak istiyorum.",
+      "home": "Evim",
+      "systems": "Önceliğim",
+      "list": "Sitenizde çıkan ön liste:",
+      "item": "- {name}: {count} {unit}",
+      "filled": "Listeniz mesaj kutusunda hazır. Adınızı ve e-postanızı yazın, isterseniz mesajı değiştirin."
+    }
+  },
+  "en": {
+    "title": "What does your home need?",
+    "text": "Make three quick choices and your device list appears right away.",
+    "roomsQuestion": "How many rooms do you have?",
+    "roomsHint": "Count the living room, but not the kitchen or bathroom.",
+    "fewer": "One room fewer",
+    "more": "One room more",
+    "roomCounts": ["1 room", "2 rooms", "3 rooms", "4 rooms", "5 rooms", "6 rooms"],
+    "homeQuestion": "What kind of home is it?",
+    "homes": {
+      "daire": "Apartment",
+      "mustakil": "House"
+    },
+    "systemsQuestion": "What matters most?",
+    "systemsHint": "You can choose more than one.",
+    "systems": {
+      "isik": "Lighting",
+      "iklim": "Climate",
+      "guvenlik": "Security",
+      "enerji": "Energy"
+    },
+    "listTitle": "Your home’s list",
+    "piece": "×",
+    "set": "set",
+    "summary": "{kinds} kinds of device, {total} items in total",
+    "empty": "Choose at least one priority to see your list.",
+    "note": "This is a first suggestion. We settle the final list after we talk about your home.",
+    "send": "Send us this list",
+    "devices": {
+      "lamp": { "name": "Lamps", "reason": "One per room, one for the hall." },
+      "blind": { "name": "Motorised blinds", "reason": "One for the window in each room." },
+      "motion": { "name": "Motion sensor", "reason": "One per room, one for the hall." },
+      "led": { "name": "LED strip", "reason": "Under the kitchen cabinets." },
+      "thermostat": { "name": "Thermostat", "reason": "So each room keeps its own temperature." },
+      "air": { "name": "Air quality sensor", "reason": "For the room you use most." },
+      "lock": { "name": "Door lock", "reason": "For the front door." },
+      "doorbell": { "name": "Video doorbell", "reason": "So you can see who is at the door." },
+      "camera": { "name": "Outdoor camera", "reason": "One for the front door, one for the garden." },
+      "valve": { "name": "Leak shut-off valve", "reason": "On the main water supply." },
+      "solar": { "name": "Solar panels", "reason": "Your roof decides how many panels." },
+      "charger": { "name": "Car charger", "reason": "If you have your own parking space." },
+      "washer": { "name": "Washing machine", "reason": "Leaves the wash for a time that suits you." },
+      "vacuum": { "name": "Robot vacuum", "reason": "Starts cleaning when you leave home." },
+      "pool": { "name": "Pool robot", "reason": "If you have a pool." },
+      "mower": { "name": "Robot mower", "reason": "If your garden has a lawn." }
+    },
+    "message": {
+      "hello": "Hello, I would like to talk about the right system for my home.",
+      "home": "My home",
+      "systems": "My priorities",
+      "list": "The first list from your website:",
+      "item": "- {count} {unit} {name}",
+      "filled": "Your list is ready in the message box. Add your name and email, and change the message if you like."
+    }
+  }
+}
