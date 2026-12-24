@@ -56,7 +56,7 @@ export default async function DayPage({ params }: Props) {
           layout="photoLeft"
           title={wake.title}
           text={wake.text}
-          photo={{ src: "/gorseller/gun-0700.webp", alt: wake.imageAlt, width: 1144, height: 644, loading: "eager" }}
+          photo={{ src: "/gorseller/gun-0700.webp", alt: wake.imageAlt, width: 1344, height: 756, loading: "eager" }}
           jobs={[
             { icon: Blinds, text: wake.blinds },
             { icon: Thermometer, text: wake.heat },
@@ -94,7 +94,7 @@ export default async function DayPage({ params }: Props) {
           layout="wide"
           title={work.title}
           text={work.text}
-          photo={{ src: "/gorseller/gun-1230.webp", alt: work.imageAlt, width: 1244, height: 640 }}
+          photo={{ src: "/gorseller/gun-1230.webp", alt: work.imageAlt, width: 1344, height: 756 }}
           jobs={[
             { icon: SolarPanel, text: work.solar },
             { icon: WashingMachine, text: work.washer },

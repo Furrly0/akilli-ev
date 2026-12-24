@@ -8,7 +8,13 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 |---|---|
 | Claude Code (Opus 5.6, Sonnet) | Planlama, kod yazımı, denetim |
 | Gemini Neon (Antigravity) | Ev görsellerinin üretimi, tasarımda ikinci görüş |
-| Google Flow (Nano Banana 3) | Aracın iç görselinin üretimi |
+| Google Flow (Nano Banana 3) | Aracın iç görselinin ve ev sahibi karakterinin üretimi |
+
+## Programlar
+
+| Program | Ne için kullanıldı |
+|---|---|
+| Blender 5.3 | Hanea Evleri yerleşiminin 3D modeli |
 
 ## Skill'ler
 
@@ -45,7 +51,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | Görsel | Nerede | Nasıl yapıldı |
 |---|---|---|
 | `public/gorseller/ev-acik.webp` | Ana sayfa girişi | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli) |
-| `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Aynı yapay zekâ ev görsellerinden kırpıldı |
+| `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli); 12.30’daki evin yerleşimi Blender’dan, 08.30 eski ev görselinden kırpıldı |
 | `public/gorseller/sistem-*.webp` | Akıllı Sistemler | Aynı yapay zekâ ev görsellerinden kırpıldı |
 | `public/gorseller/arac-ici.webp` | Hanea’da Bir Gün, araç ekranı | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); ekrandaki panel kodla yapıldı |
 | `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli) |

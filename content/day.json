@@ -5,7 +5,7 @@
     "wake": {
       "title": "Alarm yok, güneş var",
       "text": "Perde yavaşça açılır, gün ışığı odaya dolar. Yataktan kalktığınızda oda çoktan ısınmıştır.",
-      "imageAlt": "Hanea evinin üst katı: sabah ışığı alan yatak odası, duvarda termostat, çatıda güneş panelleri",
+      "imageAlt": "Ev sahibi yatağında oturmuş, yarı açılan perdeden gelen sabah ışığına bakıyor; duvarda yuvarlak termostat",
       "blinds": "Yatak odasının perdesini açar",
       "heat": "Odayı siz uyanmadan 21 dereceye getirir",
       "hall": "Merdiven ışığını kısık yakar",
@@ -47,7 +47,7 @@
     "work": {
       "title": "Öğle arasında eve bir bakış",
       "text": "Telefonunuzu açtığınızda evin o anki hâlini görürsünüz. Güneş tepedeyken çok elektrik isteyen işler sıraya girer.",
-      "imageAlt": "Çatısında güneş panelleri, bahçesinde havuzu olan, ön cephesi açık iki katlı Hanea evi",
+      "imageAlt": "Deniz kıyısındaki Hanea evi: ön cephesi açık iki kat, çatıda güneş panelleri, bahçede havuz ve robot çim biçme makinesi",
       "solar": "Güneş panelinin ürettiği elektriği önce evde kullanır",
       "washer": "Çamaşır makinesini öğle güneşinde çalıştırır",
       "pool": "Havuz robotunu temizliğe gönderir",
@@ -99,7 +99,7 @@
     "wake": {
       "title": "No alarm, just sunlight",
       "text": "The blinds rise slowly and daylight fills the room. By the time you get up, the bedroom is already warm.",
-      "imageAlt": "Upper floor of the Hanea home: a bedroom in morning light, a thermostat on the wall and solar panels on the roof",
+      "imageAlt": "The resident sits up in bed and looks at the morning light coming through the half open blind; a round thermostat is on the wall",
       "blinds": "Opens the bedroom blinds",
       "heat": "Warms the room to 21 degrees before you wake",
       "hall": "Turns the stair light on low",
@@ -141,7 +141,7 @@
     "work": {
       "title": "A look at home over lunch",
       "text": "Open your phone and see how the home is doing right now. While the sun is high, the power-hungry jobs take their turn.",
-      "imageAlt": "Two-storey Hanea home with an open front, solar panels on the roof and a pool in the garden",
+      "imageAlt": "Hanea home by the sea: two open floors, solar panels on the roof, a pool and a robot lawn mower in the garden",
       "solar": "Uses the solar power at home first",
       "washer": "Runs the washing machine in the midday sun",
       "pool": "Sends the pool robot out to clean",
