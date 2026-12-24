@@ -20,6 +20,8 @@
   --secondary: #c9dad0;
   --accent: #f2b544; /* yalnız süs ve zemin: açık zeminde yazı rengi olamaz */
   --error: #b3261e;
+  --dark: #16302b; /* alt bilgi gibi koyu bölümler */
+  --on-dark: #f3f5f1;
 }
 
 /* Değişkenleri Tailwind sınıflarına bağlar: --color-surface => bg-surface */
@@ -35,12 +37,17 @@
   --color-secondary: var(--secondary);
   --color-accent: var(--accent);
   --color-error: var(--error);
+  --color-dark: var(--dark);
+  --color-on-dark: var(--on-dark);
 
   --font-heading: var(--font-bricolage), sans-serif;
   --font-body: var(--font-manrope), sans-serif;
 
   --radius-button: 0.75rem;
   --radius-card: 1.25rem;
+  --radius-frame: 1.75rem;
+
+  --shadow-card: 0 12px 32px rgb(22 48 43 / 0.14);
 }
 
 @layer base {
@@ -62,6 +69,11 @@
   :focus-visible {
     outline: 3px solid var(--primary);
     outline-offset: 3px;
+  }
+
+  /* Koyu bölümlerde odak halkası amber olur, yeşil görünmez */
+  .dark-zone :focus-visible {
+    outline-color: var(--accent);
   }
 }
 
