@@ -1,11 +1,12 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Logo } from "@/components/Logo";
+import { MenuButton } from "@/components/MenuButton";
 import { MobileMenu } from "@/components/MobileMenu";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import { pageHref, pages } from "@/lib/pages";
@@ -18,6 +19,12 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
+  // Menüyü kapatır, klavye odağını düğmeye geri verir
+  function closeAndFocus() {
+    setOpen(false);
+    menuButton.current?.focus();
+  }
+
   // Menü açıkken arkadaki sayfa kaymaz ve klavyeyle gezilmez; Esc menüyü kapatır
   useEffect(() => {
     if (!open) return;
@@ -27,8 +34,7 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
 
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
-      setOpen(false);
-      menuButton.current?.focus();
+      closeAndFocus();
     }
     // Ekran büyürse (telefon yan çevrilince) tam ekran menü kapanır
     const wide = window.matchMedia("(width >= 64rem)");
@@ -46,15 +52,15 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
 
   return (
     <header
-      className={`sticky top-0 z-50 ${open ? "dark-zone bg-primary text-on-primary" : "bg-bg"}`}
+      className={`sticky top-0 z-50 ${open ? "" : "bg-bg"}`}
     >
-      <div className="mx-auto flex h-18 max-w-[100rem] items-center justify-between gap-4 px-5 lg:px-6">
+      <div className="relative z-10 mx-auto flex h-18 max-w-[100rem] items-center justify-between gap-4 px-5 lg:px-6">
         <Link
           href={pageHref(lang, "home")}
           onClick={() => setOpen(false)}
           className="flex min-h-11 items-center"
         >
-          <Logo name={site.name} light={open} />
+          <Logo name={site.name} />
         </Link>
 
         {/* Geniş ekran menüsü */}
@@ -79,27 +85,31 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-2">
+        {/* Dil ve menü aynı beyaz çubukta durur; geniş ekranda yalnız dil kalır */}
+        <div className={`flex items-center rounded-button bg-surface p-1 ${open ? "" : "shadow-card"}`}>
           <LanguageSwitch lang={lang} label={ui.language} />
-          <button
-            ref={menuButton}
-            type="button"
-            aria-expanded={open}
-            aria-controls={open ? "mobile-nav" : undefined}
-            aria-label={open ? ui.closeMenu : ui.openMenu}
-            onClick={() => setOpen(!open)}
-            className={`flex size-12 items-center justify-center rounded-button transition-colors lg:hidden ${
-              open ? "bg-on-primary text-primary" : "bg-primary text-on-primary hover:bg-primary-hover"
-            }`}
-          >
-            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-          </button>
+          <div className="ml-1 border-l border-secondary pl-1 lg:hidden">
+            <MenuButton
+              ref={menuButton}
+              open={open}
+              label={open ? ui.closeMenu : ui.openMenu}
+              onClick={() => setOpen(!open)}
+            />
+          </div>
         </div>
       </div>
 
-      {open && (
-        <MobileMenu lang={lang} texts={texts} pathname={pathname} onClose={() => setOpen(false)} />
-      )}
+      <AnimatePresence>
+        {open && (
+          <MobileMenu
+            lang={lang}
+            texts={texts}
+            pathname={pathname}
+            onClose={() => setOpen(false)}
+            onDismiss={closeAndFocus}
+          />
+        )}
+      </AnimatePresence>
     </header>
   );
 }

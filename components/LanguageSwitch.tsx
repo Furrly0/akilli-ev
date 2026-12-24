@@ -9,7 +9,7 @@ export function LanguageSwitch({ lang, label }: { lang: Lang; label: string }) {
   const pathname = usePathname();
 
   return (
-    <div role="group" aria-label={label} className="flex rounded-button border border-current p-0.5">
+    <div role="group" aria-label={label} className="flex">
       {languages.map((code) => (
         <Link
           key={code}
@@ -18,7 +18,7 @@ export function LanguageSwitch({ lang, label }: { lang: Lang; label: string }) {
           aria-label={code === "tr" ? "Türkçe" : "English"}
           aria-current={code === lang ? "true" : undefined}
           className={`flex size-11 items-center justify-center rounded-[0.6rem] text-sm font-semibold uppercase ${
-            code === lang ? "bg-secondary text-text" : "hover:underline"
+            code === lang ? "bg-secondary" : "hover:underline"
           }`}
         >
           {code}
