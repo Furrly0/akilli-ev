@@ -57,7 +57,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli); 12.30’daki evin yerleşimi Blender’dan, 08.30 eski ev görselinden kırpıldı |
 | `public/gorseller/sistem-*.webp` | Akıllı Sistemler | Aynı yapay zekâ ev görsellerinden kırpıldı |
 | `public/gorseller/arac-ici.webp` | Hanea’da Bir Gün, araç ekranı | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); ekrandaki panel kodla yapıldı |
-| `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli) |
+| `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi; oyun parkı, merdiven ve bisiklet yolunu da o ekledi (Antigravity, Gemini görsel modeli) |
 | `public/gorseller/paylasim.jpg` | Paylaşım kartı (Open Graph) | `ev-yeni.webp` ile aynı görselden kırpıldı |
 | `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |
 | Site planı çizimi | Ana sayfa, yeşil bölüm | Kodla çizildi (`components/SitePlan.tsx`) |
