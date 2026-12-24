@@ -1,25 +1,20 @@
 import {
   Blinds,
   Bot,
-  CarFront,
-  EvCharger,
-  LampFloor,
-  LampWallUp,
   Lightbulb,
   LightbulbOff,
   LockKeyhole,
-  ShieldCheck,
-  SolarPanel,
   Thermometer,
   ThermometerSnowflake,
-  Tv,
-  WashingMachine,
-  WavesLadder,
 } from "lucide-react";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
 import { CarScene } from "@/components/day/CarScene";
 import { DayLine } from "@/components/day/DayLine";
+import { FilmScene } from "@/components/day/FilmScene";
+import { HomeScene } from "@/components/day/HomeScene";
+import { HouseScene } from "@/components/day/HouseScene";
+import { LightScene } from "@/components/day/LightScene";
 import { Scene } from "@/components/day/Scene";
 import { PageIntro } from "@/components/PageIntro";
 import { StatusCard } from "@/components/StatusCard";
@@ -40,8 +35,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DayPage({ params }: Props) {
   const lang = await readLang(params);
   const { day } = getDictionary(lang);
-  const { lineLabel, jobsTitle, wake, leave, car, work, home, film, sleep, closing } = texts[lang];
-  const shared = { lang, jobsTitle }; // Her sahnede aynı olan bilgiler
+  const { lineLabel, jobsTitle, clip, wake, leave, car, work, home, light, film, sleep, closing } = texts[lang];
+  const shared = { lang, jobsTitle, clipTexts: clip }; // Her sahnede aynı olan bilgiler
 
   return (
     <div className="flex flex-col">
@@ -64,7 +59,7 @@ export default async function DayPage({ params }: Props) {
             { icon: Lightbulb, text: wake.hall },
           ]}
         >
-          <StatusCard icon={Blinds} label={wake.blindsLabel} value={wake.blindsValue} level={100} />
+          <StatusCard icon={Blinds} label={wake.blindsLabel} value={wake.blindsValue} level={50} />
           <StatusCard icon={Thermometer} label={wake.heatLabel} value="21°" level={65} />
         </Scene>
 
@@ -88,59 +83,13 @@ export default async function DayPage({ params }: Props) {
 
         <CarScene t={car} />
 
-        <Scene
-          {...shared}
-          hour="12:30"
-          tone="noon"
-          layout="wide"
-          title={work.title}
-          text={work.text}
-          photo={{ src: "/gorseller/gun-1230.webp", alt: work.imageAlt, width: 1344, height: 756 }}
-          jobs={[
-            { icon: SolarPanel, text: work.solar },
-            { icon: WashingMachine, text: work.washer },
-            { icon: WavesLadder, text: work.pool },
-          ]}
-        >
-          <StatusCard icon={SolarPanel} label={work.solarLabel} value={work.solarValue} level={80} />
-          <StatusCard icon={WashingMachine} label={work.washerLabel} value={work.washerValue} level={55} />
-        </Scene>
+        <HouseScene t={work} shared={shared} />
 
-        <Scene
-          {...shared}
-          hour="18:30"
-          tone="evening"
-          layout="photoLeft"
-          title={home.title}
-          text={home.text}
-          photo={{ src: "/gorseller/gun-1830.webp", alt: home.imageAlt, width: 1344, height: 756 }}
-          jobs={[
-            { icon: CarFront, text: home.gate },
-            { icon: EvCharger, text: home.charge },
-            { icon: LampWallUp, text: home.porch },
-          ]}
-        >
-          <StatusCard icon={LampWallUp} label={home.porchLabel} value={home.porchValue} level={80} />
-          <StatusCard icon={EvCharger} label={home.chargeLabel} value={home.chargeValue} level={46} />
-        </Scene>
+        <HomeScene t={home} shared={shared} />
 
-        <Scene
-          {...shared}
-          hour="21:00"
-          tone="night"
-          layout="wide"
-          title={film.title}
-          text={film.text}
-          photo={{ src: "/gorseller/gun-2100.webp", alt: film.imageAlt, width: 1344, height: 756 }}
-          jobs={[
-            { icon: Blinds, text: film.blinds },
-            { icon: LampFloor, text: film.lights },
-            { icon: Tv, text: film.tv },
-          ]}
-        >
-          <StatusCard icon={LampFloor} label={film.lightsLabel} value={film.lightsValue} level={15} />
-          <StatusCard icon={Tv} label={film.tvLabel} value={film.tvValue} level={100} />
-        </Scene>
+        <LightScene t={light} />
+
+        <FilmScene t={film} shared={shared} />
 
         <Scene
           {...shared}
@@ -150,11 +99,7 @@ export default async function DayPage({ params }: Props) {
           title={sleep.title}
           text={sleep.text}
           photo={{ src: "/gorseller/gun-2330.webp", alt: sleep.imageAlt, width: 1344, height: 756 }}
-          jobs={[
-            { icon: LightbulbOff, text: sleep.lights },
-            { icon: ShieldCheck, text: sleep.lock },
-            { icon: ThermometerSnowflake, text: sleep.heat },
-          ]}
+          note={sleep.note}
         >
           <StatusCard icon={LightbulbOff} label={sleep.lightsLabel} value={sleep.lightsValue} level={0} />
           <StatusCard icon={ThermometerSnowflake} label={sleep.heatLabel} value="19°" level={45} />

@@ -2,6 +2,10 @@
   "tr": {
     "lineLabel": "Günün saatleri",
     "jobsTitle": "Evin kendiliğinden yaptıkları",
+    "clip": {
+      "play": "Videoyu oynat",
+      "pause": "Videoyu durdur"
+    },
     "wake": {
       "title": "Alarm yok, güneş var",
       "text": "Perde yavaşça açılır, gün ışığı odaya dolar. Yataktan kalktığınızda oda çoktan ısınmıştır.",
@@ -10,27 +14,27 @@
       "heat": "Odayı siz uyanmadan 21 dereceye getirir",
       "hall": "Merdiven ışığını kısık yakar",
       "blindsLabel": "Perde",
-      "blindsValue": "Açık",
+      "blindsValue": "Yarı açık",
       "heatLabel": "Yatak odası"
     },
     "leave": {
       "title": "Kapıyı çekip çıkın",
-      "text": "Anahtarı çevirmeniz, ışıkları tek tek gezmeniz gerekmez. Siz yola koyulurken ev kendini toparlar.",
+      "text": "Anahtarı çevirmeniz gerekmez. Siz yola koyulurken kapı kilitlenir, salonun ışıkları söner, süpürge işe başlar.",
       "imageAlt": "Sabah ışığında boş salon: kanepe, yeşil koltuk ve merdiven, önde bahçe ve havuzun kenarı",
       "lock": "Kapıyı arkanızdan kilitler",
-      "lights": "Açık kalan ışıkları söndürür",
+      "lights": "Salonun ışıklarını söndürür",
       "vacuum": "Robot süpürgeyi başlatır",
-      "lightsLabel": "Işıklar",
+      "lightsLabel": "Salon ışıkları",
       "lightsValue": "Kapalı",
       "vacuumLabel": "Robot süpürge",
       "vacuumValue": "Çalışıyor"
     },
     "car": {
       "title": "Yola çıkmadan son bir bakış",
-      "text": "Aracı çalıştırdığınızda ev ekrana gelir. Aklınız bir ışıkta kaldıysa otoparktan çıkmadan söndürürsünüz.",
+      "text": "Aracı çalıştırdığınızda ev ekrana gelir. Bir lambayı açık unuttuysanız otoparktan çıkmadan söndürürsünüz.",
       "imageAlt": "Elektrikli aracın içi: meşe ve yeşil gösterge paneli, ortada geniş ekran, camın ardında beyaz evler",
       "panelLabel": "Araç ekranındaki ev paneli",
-      "lights": "Işıklar",
+      "lights": "Mutfak ışığı",
       "lightsOn": "Açık",
       "lightsOff": "Kapalı",
       "door": "Kapı",
@@ -47,58 +51,106 @@
     "work": {
       "title": "Öğle arasında eve bir bakış",
       "text": "Telefonunuzu açtığınızda evin o anki hâlini görürsünüz. Güneş tepedeyken çok elektrik isteyen işler sıraya girer.",
-      "imageAlt": "Deniz kıyısındaki Hanea evi: ön cephesi açık iki kat, çatıda güneş panelleri, bahçede havuz ve robot çim biçme makinesi",
-      "solar": "Güneş panelinin ürettiği elektriği önce evde kullanır",
-      "washer": "Çamaşır makinesini öğle güneşinde çalıştırır",
-      "pool": "Havuz robotunu temizliğe gönderir",
-      "solarLabel": "Güneş paneli",
-      "solarValue": "4,2 kW",
-      "washerLabel": "Çamaşır",
-      "washerValue": "42 dk"
+      "imageAlt": "Deniz kıyısındaki Hanea evi: ön cephesi açık iki kat, çatıda güneş panelleri, mutfakta buzdolabı ve çamaşır makinesi, bahçede havuz ve robot çim biçme makinesi",
+      "hint": "Evdeki bir cihazı seçin, o an ne yaptığını görün.",
+      "devicesLabel": "Evdeki cihazlar",
+      "devices": {
+        "solar": {
+          "name": "Güneş paneli",
+          "state": "4,2 kW",
+          "text": "Ürettiği elektriği önce ev kullanır."
+        },
+        "fridge": {
+          "name": "Ekranlı buzdolabı",
+          "state": "4°",
+          "text": "Markette “süt var mıydı?” diye sorunca içini telefondan gösterir."
+        },
+        "washer": {
+          "name": "Çamaşır makinesi",
+          "state": "42 dk kaldı",
+          "text": "Yıkamaya güneş tepedeyken başladı."
+        },
+        "vacuum": {
+          "name": "Robot süpürge",
+          "state": "Çalışıyor",
+          "text": "Sabah mutfağı bitirdi, şarj oldu, şimdi salonda."
+        },
+        "mower": {
+          "name": "Robot çim biçme",
+          "state": "Bahçede",
+          "text": "Çimi biçer, işi bitince şarj yerine döner."
+        },
+        "pool": {
+          "name": "Havuz robotu",
+          "state": "Temizlikte",
+          "text": "Suyun üstündeki yaprakları toplar."
+        }
+      }
     },
     "home": {
       "title": "Işık yanıyor, eve geldiniz",
-      "text": "Site kapısı plakanızı tanır, siz durmadan açılır. Aracı otoparkta şarja bırakır, aydınlık bir girişe yürürsünüz.",
-      "imageAlt": "Ev sahibi akşam karanlığında taş yoldan evine yürüyor; kapı ışığı ve pencereler yanıyor",
+      "text": "Site kapısı plakanızı tanır, siz beklemeden açılır. Aracı otoparkta şarja bırakır, aydınlık bir girişe yürürsünüz.",
+      "darkAlt": "Ev sahibi akşam karanlığında taş yoldan evine yürüyor; kapı ışığı ve pencereler henüz karanlık",
+      "litAlt": "Ev sahibi akşam karanlığında taş yoldan evine yürüyor; kapı ışığı ve pencereler yanıyor",
       "gate": "Plakayı okur, giriş kapısını açar",
       "charge": "Aracı takınca şarjı başlatır",
       "porch": "Giriş ışığını siz varmadan yakar",
       "porchLabel": "Giriş ışığı",
-      "porchValue": "Açık, %80",
+      "porchOff": "Kapalı",
+      "porchOn": "Açık, %80",
       "chargeLabel": "Araç şarjı",
       "chargeValue": "%46"
+    },
+    "light": {
+      "title": "Siz yürüyün, ışık yetişir",
+      "text": "Salon ve mutfak siz gelmeden aydınlandı. Koridorun ışığını ev, siz içeri adım atınca yakar; kimse kalmayınca söndürür. Böylece boş koridorda ışık yanmaz.",
+      "privacy": "Sensör yalnız hareketi algılar, görüntü almaz.",
+      "darkAlt": "Ev sahibi akşam karanlık koridora giriyor; sol önde duvarda yuvarlak hareket sensörü",
+      "litAlt": "Aynı koridor aydınlık: tavan ve merdiven ışıkları yanıyor, ev sahibi içeri yürüyor",
+      "sensorLabel": "Hareket sensörü",
+      "sensorOff": "Hareket yok",
+      "sensorOn": "Hareket var",
+      "lightLabel": "Koridor ışığı",
+      "lightOff": "Kapalı",
+      "lightOn": "Açık, %70",
+      "again": "Yeniden geç"
     },
     "film": {
       "title": "Tek dokunuş, film başlasın",
       "text": "Film modunu seçin, salon sinemaya dönsün. Film bitince ışık yavaşça geri gelir.",
-      "imageAlt": "Loş salonda ev sahibi kanepede film izliyor: perde kapalı, televizyonun arkasında sıcak ışık",
+      "beforeAlt": "Salonda ev sahibi kanepede televizyon izliyor: perde yarı açık, oda daha aydınlık",
+      "filmAlt": "Loş salonda ev sahibi kanepede film izliyor: perde kapalı, televizyonun arkasında sıcak ışık",
+      "button": "Film modu",
       "blinds": "Salonun perdelerini kapatır",
       "lights": "Işığı yüzde 15’e kısar",
-      "tv": "Televizyonu açar",
       "lightsLabel": "Salon ışığı",
-      "lightsValue": "Açık, %15",
-      "tvLabel": "Televizyon",
-      "tvValue": "Açık"
+      "lightsBefore": "Açık, %60",
+      "lightsFilm": "Açık, %15",
+      "blindsLabel": "Perde",
+      "blindsBefore": "Yarı açık",
+      "blindsFilm": "Kapalı"
     },
     "sleep": {
       "title": "İyi geceler deyin, yeter",
-      "text": "Kapıyı kilitledim mi diye kalkmanız gerekmez. Ev son turu sizin yerinize atar, sonra o da sessizleşir.",
+      "text": "Kapıyı kilitledim mi diye kalkmanız gerekmez. Ev her şeyi sizin yerinize kontrol eder.",
       "imageAlt": "Aynı yatak odası gece: perde kapalı, ışıklar sönük, ev sahibi uyuyor",
-      "lights": "Bütün ışıkları söndürür",
-      "lock": "Kapı kilidini denetler",
-      "heat": "Isıyı uyku için 19 dereceye indirir",
+      "note": "Kapı kilitli. Işıklar kapalı. Yatak odası 19°.",
       "lightsLabel": "Işıklar",
       "lightsValue": "Kapalı",
       "heatLabel": "Yatak odası"
     },
     "closing": {
-      "title": "Yarın yine aynı rahatlık.",
+      "title": "Yarın da ev sizinle.",
       "button": "Bize yazın"
     }
   },
   "en": {
     "lineLabel": "Hours of the day",
     "jobsTitle": "What the home does on its own",
+    "clip": {
+      "play": "Play video",
+      "pause": "Pause video"
+    },
     "wake": {
       "title": "No alarm, just sunlight",
       "text": "The blinds rise slowly and daylight fills the room. By the time you get up, the bedroom is already warm.",
@@ -107,27 +159,27 @@
       "heat": "Warms the room to 21 degrees before you wake",
       "hall": "Turns the stair light on low",
       "blindsLabel": "Blinds",
-      "blindsValue": "Open",
+      "blindsValue": "Half open",
       "heatLabel": "Bedroom"
     },
     "leave": {
       "title": "Just close the door",
-      "text": "No key to turn, no lights to check room by room. While you set off, the home tidies up after itself.",
+      "text": "No key to turn. While you set off, the door locks, the living room lights go out and the vacuum gets to work.",
       "imageAlt": "Empty living room in morning light: sofa, green armchair and stairs, with the garden and pool edge in front",
       "lock": "Locks the door behind you",
-      "lights": "Turns off any lights left on",
+      "lights": "Turns off the living room lights",
       "vacuum": "Starts the robot vacuum",
-      "lightsLabel": "Lights",
+      "lightsLabel": "Living room",
       "lightsValue": "Off",
       "vacuumLabel": "Robot vacuum",
       "vacuumValue": "Running"
     },
     "car": {
       "title": "One last look before you go",
-      "text": "Start the car and your home appears on the screen. If a light is on your mind, turn it off before you leave the car park.",
+      "text": "Start the car and your home appears on the screen. If you left a lamp on, turn it off before you leave the car park.",
       "imageAlt": "Inside the electric car: an oak and green dashboard, a wide centre screen and white houses beyond the windscreen",
       "panelLabel": "Home panel on the car screen",
-      "lights": "Lights",
+      "lights": "Kitchen light",
       "lightsOn": "On",
       "lightsOff": "Off",
       "door": "Door",
@@ -144,52 +196,96 @@
     "work": {
       "title": "A look at home over lunch",
       "text": "Open your phone and see how the home is doing right now. While the sun is high, the power-hungry jobs take their turn.",
-      "imageAlt": "Hanea home by the sea: two open floors, solar panels on the roof, a pool and a robot lawn mower in the garden",
-      "solar": "Uses the solar power at home first",
-      "washer": "Runs the washing machine in the midday sun",
-      "pool": "Sends the pool robot out to clean",
-      "solarLabel": "Solar panels",
-      "solarValue": "4.2 kW",
-      "washerLabel": "Laundry",
-      "washerValue": "42 min"
+      "imageAlt": "Hanea home by the sea: two open floors, solar panels on the roof, a fridge and a washing machine in the kitchen, a pool and a robot lawn mower in the garden",
+      "hint": "Pick a device in the home and see what it is doing right now.",
+      "devicesLabel": "Devices in the home",
+      "devices": {
+        "solar": {
+          "name": "Solar panels",
+          "state": "4.2 kW",
+          "text": "The home uses the power they make first."
+        },
+        "fridge": {
+          "name": "Smart fridge",
+          "state": "4°",
+          "text": "When you wonder “do we have milk?” at the shop, it shows you the inside on your phone."
+        },
+        "washer": {
+          "name": "Washing machine",
+          "state": "42 min left",
+          "text": "It started the wash while the sun was high."
+        },
+        "vacuum": {
+          "name": "Robot vacuum",
+          "state": "Running",
+          "text": "It finished the kitchen this morning, recharged and is now in the living room."
+        },
+        "mower": {
+          "name": "Robot mower",
+          "state": "In the garden",
+          "text": "It mows the lawn, then returns to its charger."
+        },
+        "pool": {
+          "name": "Pool robot",
+          "state": "Cleaning",
+          "text": "It collects the leaves on the water."
+        }
+      }
     },
     "home": {
       "title": "The light is on, you are home",
-      "text": "The site gate knows your number plate and opens as you arrive. Leave the car charging in the car park and walk up to a lit entrance.",
-      "imageAlt": "The resident walks up the stone path at dusk; the door light and the windows are glowing",
+      "text": "The site gate knows your number plate and opens without making you wait. Leave the car charging in the car park and walk up to a lit entrance.",
+      "darkAlt": "The resident walks up the stone path at dusk; the door light and the windows are still dark",
+      "litAlt": "The resident walks up the stone path at dusk; the door light and the windows are glowing",
       "gate": "Reads the number plate and opens the gate",
       "charge": "Starts charging once the car is plugged in",
       "porch": "Lights the entrance before you reach it",
       "porchLabel": "Entrance light",
-      "porchValue": "On, 80%",
+      "porchOff": "Off",
+      "porchOn": "On, 80%",
       "chargeLabel": "Car charge",
       "chargeValue": "46%"
+    },
+    "light": {
+      "title": "Just walk, the light keeps up",
+      "text": "The living room and kitchen lit up before you arrived. The home turns the hall light on when you step inside, and off again when no one is there. No light burns in an empty hall.",
+      "privacy": "The sensor only detects movement, it does not record images.",
+      "darkAlt": "The resident steps into a dark hall in the evening; a round motion sensor is on the wall in the left foreground",
+      "litAlt": "The same hall, now bright: the ceiling and stair lights are on and the resident walks in",
+      "sensorLabel": "Motion sensor",
+      "sensorOff": "No motion",
+      "sensorOn": "Motion",
+      "lightLabel": "Hall light",
+      "lightOff": "Off",
+      "lightOn": "On, 70%",
+      "again": "Walk in again"
     },
     "film": {
       "title": "One tap and the film starts",
       "text": "Choose film mode and the living room becomes a cinema. When the film ends, the light slowly comes back.",
-      "imageAlt": "The resident watches a film in the dim living room: the blind is closed and a warm light glows behind the television",
+      "beforeAlt": "The resident watches television on the living room sofa: the blind is half open and the room is brighter",
+      "filmAlt": "The resident watches a film in the dim living room: the blind is closed and a warm light glows behind the television",
+      "button": "Film mode",
       "blinds": "Closes the living room blinds",
       "lights": "Dims the light to 15 percent",
-      "tv": "Turns the television on",
       "lightsLabel": "Living room",
-      "lightsValue": "On, 15%",
-      "tvLabel": "Television",
-      "tvValue": "On"
+      "lightsBefore": "On, 60%",
+      "lightsFilm": "On, 15%",
+      "blindsLabel": "Blinds",
+      "blindsBefore": "Half open",
+      "blindsFilm": "Closed"
     },
     "sleep": {
       "title": "Say good night, that is all",
-      "text": "No getting up to see if you locked the door. The home does the last round for you, then goes quiet too.",
+      "text": "No getting up to see if you locked the door. The home checks everything for you.",
       "imageAlt": "The same bedroom at night: the blind is closed, the lights are off and the resident is asleep",
-      "lights": "Turns off every light",
-      "lock": "Checks the door lock",
-      "heat": "Lowers the heating to 19 degrees for sleep",
+      "note": "Door locked. Lights off. Bedroom 19°.",
       "lightsLabel": "Lights",
       "lightsValue": "Off",
       "heatLabel": "Bedroom"
     },
     "closing": {
-      "title": "Tomorrow, just as easy.",
+      "title": "Tomorrow, your home is with you again.",
       "button": "Write to us"
     }
   }
