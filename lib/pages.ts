@@ -18,9 +18,10 @@ export function pageHref(lang: Lang, key: PageKey) {
   return `/${lang}/${page.path}`;
 }
 
-// Her sayfanın kendi başlığı, açıklaması ve diğer dildeki karşılığı
+// Her sayfanın kendi başlığı, açıklaması, diğer dildeki karşılığı ve paylaşım kartı (Open Graph)
 export function pageMetadata(lang: Lang, key: PageKey): Metadata {
-  const { metaTitle, metaDescription } = getDictionary(lang)[key];
+  const texts = getDictionary(lang);
+  const { metaTitle, metaDescription } = texts[key];
   return {
     title: metaTitle,
     description: metaDescription,
@@ -28,5 +29,15 @@ export function pageMetadata(lang: Lang, key: PageKey): Metadata {
       canonical: pageHref(lang, key),
       languages: { tr: pageHref("tr", key), en: pageHref("en", key) },
     },
+    openGraph: {
+      type: "website",
+      title: metaTitle,
+      description: metaDescription,
+      url: pageHref(lang, key),
+      siteName: texts.site.name,
+      locale: lang === "tr" ? "tr_TR" : "en_US",
+      images: [{ url: "/gorseller/paylasim.jpg", width: 1200, height: 630, alt: texts.site.tagline }],
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
