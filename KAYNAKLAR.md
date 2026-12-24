@@ -1,0 +1,44 @@
+# Kaynaklar
+
+Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve fontlar. Yeni bir şey eklenince bu liste de güncellenir.
+
+## Yapay zekâ araçları
+
+| Araç | Ne için kullanıldı |
+|---|---|
+| Claude Code (Opus 5.6, Sonnet) | Planlama, kod yazımı, denetim |
+| Gemini Neon (Antigravity) | Ev görsellerinin üretimi, tasarımda ikinci görüş |
+
+## Skill'ler
+
+| Skill | Kaynak | Ne için |
+|---|---|---|
+| impeccable 4.13.20 | [pbakaus/impeccable](https://github.com/pbakaus/impeccable) | Tasarım kalitesi ve denetimi |
+| choreograph | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Animasyonları planlama |
+| review-animations | [emilkowalski/skills](https://github.com/emilkowalski/skills) | Animasyonları denetleme |
+| accessibility | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | Erişilebilirlik |
+| seo | [addyosmani/web-quality-skills](https://github.com/addyosmani/web-quality-skills) | Arama motoru uyumu |
+
+## Paketler
+
+| Paket | Sürüm | Ne için |
+|---|---|---|
+| Next.js | 16.5.3 | Site altyapısı, düz HTML çıktısı |
+| React | 19.3.1 | Bileşenler |
+| TypeScript | 5.9.3 | Hataları yazarken yakalama |
+| Tailwind CSS | 4.3.5 | Stil |
+| Motion | 15.0.3 | Animasyon |
+| Lucide | 1.96.0 | İkonlar |
+| sharp | 0.35.6 | Görselleri küçültme |
+| ESLint | 9.39.5 | Kod denetimi |
+
+## Fontlar
+
+| Font | Kullanım | Kaynak |
+|---|---|---|
+| Bricolage Grotesque | Başlıklar | Google Fonts |
+| Manrope | Metinler | Google Fonts |
+
+## Görseller
+
+Siteye henüz görsel eklenmedi.
