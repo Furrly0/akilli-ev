@@ -4,7 +4,7 @@ import type { LucideIcon } from "lucide-react";
 export function StatusCard(props: { icon: LucideIcon; label: string; value: string; level: number }) {
   const { icon: Icon, label, value, level } = props;
   return (
-    <div className="rounded-card bg-surface p-4 shadow-card">
+    <div className="rounded-card bg-surface p-4 text-text shadow-card">
       <p className="flex items-center gap-2 text-sm text-muted">
         <Icon aria-hidden="true" className="size-4 shrink-0" />
         {label}
