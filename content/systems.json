@@ -1,0 +1,236 @@
+{
+  "tr": {
+    "systemsTitle": "Evi çalıştıran dört sistem",
+    "light": {
+      "title": "Işık",
+      "text": "Sabah perde güneşle açılır, akşam lambalar göz yormayan bir tona iner. Her odanın parlaklığı ayrı ayarlanır.",
+      "devices": ["Motorlu perde", "LED şerit", "Lambalar"],
+      "alt": "Hanea evinin alt katı: motorlu perdeli salon ve dolap altı LED şeridi yanan mutfak"
+    },
+    "climate": {
+      "title": "İklim",
+      "text": "Her oda kendi sıcaklığında kalır. Hava ağırlaşınca ev size pencereyi hatırlatır.",
+      "devices": ["Termostat", "Hava kalitesi sensörü"],
+      "alt": "Duvarında yuvarlak termostat olan yatak odası"
+    },
+    "security": {
+      "title": "Güvenlik",
+      "text": "Kapıda kim olduğunu uzaktan görürsünüz. Su kaçağında ana vana kendiliğinden kapanır.",
+      "devices": ["Kapı kilidi", "Görüntülü zil", "Dış kamera", "Su kaçağı vanası"],
+      "alt": "Evin yan cephesi: üst katta dış kamera, altta bahçeye inen basamaklar"
+    },
+    "energy": {
+      "title": "Enerji",
+      "text": "Elektriği çatı üretir. Çok harcayan işler güneşin bol olduğu saate kalır.",
+      "devices": ["Güneş paneli", "Araç şarjı", "Çamaşır makinesi", "Havuz robotu"],
+      "alt": "Çatısında güneş panelleri, bahçesinde havuz olan iki katlı Hanea evi"
+    },
+    "panel": {
+      "title": "Evi buradan yönetin.",
+      "text": "Bir senaryo seçin ya da odaları tek tek ayarlayın. Ev, seçiminize göre değişir.",
+      "notice": "Gösterimdir, gerçek bir cihaza bağlı değildir.",
+      "houseAlt": "Panelle birlikte değişen, ön cephesi açık Hanea evi",
+      "on": "Açık",
+      "off": "Kapalı",
+      "percent": "%{n}",
+      "lightsOn": ["Işıklar kapalı", "1 ışık açık", "2 ışık açık", "3 ışık açık"],
+      "locked": "kapı kilitli",
+      "unlocked": "kapı açık",
+      "scenarioTitle": "Senaryo",
+      "scenarios": {
+        "morning": "Sabah",
+        "away": "Evden Çıkış",
+        "movie": "Film",
+        "night": "Gece"
+      },
+      "roomTitle": "Oda",
+      "rooms": {
+        "living": "Salon",
+        "kitchen": "Mutfak",
+        "bedroom": "Yatak Odası"
+      },
+      "light": "Işık",
+      "level": "Parlaklık",
+      "blind": "Perde",
+      "heat": "Sıcaklık",
+      "cooler": "Bir derece düşür",
+      "warmer": "Bir derece artır",
+      "viewTitle": "Görünüm",
+      "views": {
+        "owner": "Ev sahibi",
+        "family": "Aile",
+        "guest": "Misafir"
+      },
+      "door": {
+        "title": "Ön kapı",
+        "locked": "Kilitli",
+        "unlocked": "Kilit açık",
+        "text": "Senaryolar kapıyı kilitler ama hiçbir zaman açmaz.",
+        "lock": "Kapıyı kilitle",
+        "unlock": "Kilidi aç",
+        "question": "Ön kapının kilidi açılsın mı?",
+        "warning": "Kapı, siz yeniden kilitleyene kadar açık kalır.",
+        "confirm": "Evet, aç",
+        "cancel": "Vazgeç",
+        "denied": "Misafirler kapı kilidini yönetemez. Kapıyı ev sahibi veya aile açar."
+      },
+      "camera": {
+        "title": "Bahçe kamerası",
+        "switch": "Kamera",
+        "live": "Canlı (gösterim)",
+        "off": "Kamera kapalı",
+        "alt": "Kameradan görünen bahçe: havuz, çim ve bahçe duvarı",
+        "denied": "Misafirler kamerayı göremez. Evde yaşayanların mahremiyeti korunur."
+      },
+      "visitor": {
+        "title": "Ziyaretçi izni",
+        "text": "Misafirinizin aracı seçtiğiniz saate kadar otoparka girebilir.",
+        "plate": "Plaka (kurgusal)",
+        "time": "Bitiş saati",
+        "add": "İzin ver",
+        "until": "Bitiş {time}",
+        "list": "Verilen izinler",
+        "empty": "Şu an izinli araç yok.",
+        "remove": "İzni kaldır",
+        "denied": "Ziyaretçi iznini yalnız ev sahibi verir."
+      }
+    },
+    "rules": {
+      "title": "Olursa, o zaman.",
+      "text": "Kuralı bir kez siz koyarsınız, ev her seferinde uygular.",
+      "if": "Olursa",
+      "then": "O zaman",
+      "items": [
+        {
+          "if": "Evden çıkıp kapıyı kilitlerseniz",
+          "then": "ışıklar söner, ısıtma 17°’ye iner."
+        },
+        {
+          "if": "Mutfakta su kaçağı algılanırsa",
+          "then": "ana vana kapanır, telefonunuza bildirim gelir."
+        },
+        {
+          "if": "Çatı ihtiyaçtan fazla elektrik üretirse",
+          "then": "araç şarjı ve çamaşır makinesi çalışmaya başlar."
+        }
+      ]
+    }
+  },
+  "en": {
+    "systemsTitle": "Four systems that run the home",
+    "light": {
+      "title": "Lighting",
+      "text": "Blinds open with the morning sun and lamps soften in the evening. Every room has its own brightness.",
+      "devices": ["Motorised blinds", "LED strip", "Lamps"],
+      "alt": "Ground floor of a Hanea home: a living room with motorised blinds and a kitchen with a lit LED strip under the cabinets"
+    },
+    "climate": {
+      "title": "Climate",
+      "text": "Each room keeps its own temperature. When the air gets stuffy, the house reminds you to open a window.",
+      "devices": ["Thermostat", "Air quality sensor"],
+      "alt": "Bedroom with a round thermostat on the wall"
+    },
+    "security": {
+      "title": "Security",
+      "text": "See who is at the door from anywhere. If a pipe leaks, the main valve closes by itself.",
+      "devices": ["Door lock", "Video doorbell", "Outdoor camera", "Leak shut-off valve"],
+      "alt": "Side of the house: an outdoor camera upstairs and steps down to the garden"
+    },
+    "energy": {
+      "title": "Energy",
+      "text": "The roof makes the electricity. Power-hungry jobs wait for the sunniest hours.",
+      "devices": ["Solar panels", "Car charger", "Washing machine", "Pool robot"],
+      "alt": "Two-storey Hanea home with solar panels on the roof and a pool in the garden"
+    },
+    "panel": {
+      "title": "Run the house from here.",
+      "text": "Pick a scene or set the rooms one by one. The house changes with you.",
+      "notice": "This is a demo and is not connected to a real device.",
+      "houseAlt": "A Hanea home with an open front that changes with the panel",
+      "on": "On",
+      "off": "Off",
+      "percent": "{n}%",
+      "lightsOn": ["All lights off", "1 light on", "2 lights on", "3 lights on"],
+      "locked": "door locked",
+      "unlocked": "door unlocked",
+      "scenarioTitle": "Scene",
+      "scenarios": {
+        "morning": "Morning",
+        "away": "Leaving Home",
+        "movie": "Movie",
+        "night": "Night"
+      },
+      "roomTitle": "Room",
+      "rooms": {
+        "living": "Living Room",
+        "kitchen": "Kitchen",
+        "bedroom": "Bedroom"
+      },
+      "light": "Light",
+      "level": "Brightness",
+      "blind": "Blinds open",
+      "heat": "Temperature",
+      "cooler": "One degree cooler",
+      "warmer": "One degree warmer",
+      "viewTitle": "View as",
+      "views": {
+        "owner": "Owner",
+        "family": "Family",
+        "guest": "Guest"
+      },
+      "door": {
+        "title": "Front door",
+        "locked": "Locked",
+        "unlocked": "Unlocked",
+        "text": "Scenes lock the door but never unlock it.",
+        "lock": "Lock the door",
+        "unlock": "Unlock",
+        "question": "Unlock the front door?",
+        "warning": "The door stays unlocked until you lock it again.",
+        "confirm": "Yes, unlock",
+        "cancel": "Cancel",
+        "denied": "Guests cannot control the door lock. The owner or family can open the door."
+      },
+      "camera": {
+        "title": "Garden camera",
+        "switch": "Camera",
+        "live": "Live (demo)",
+        "off": "Camera off",
+        "alt": "Garden seen by the camera: pool, lawn and garden wall",
+        "denied": "Guests cannot see the camera. This protects the privacy of the people who live here."
+      },
+      "visitor": {
+        "title": "Visitor pass",
+        "text": "Your guest’s car can enter the car park until the time you choose.",
+        "plate": "Plate (fictional)",
+        "time": "Valid until",
+        "add": "Give access",
+        "until": "Until {time}",
+        "list": "Active passes",
+        "empty": "No cars have access right now.",
+        "remove": "Remove pass",
+        "denied": "Only the owner can give visitor passes."
+      }
+    },
+    "rules": {
+      "title": "If this, then that.",
+      "text": "You set the rule once and the house follows it every time.",
+      "if": "If",
+      "then": "Then",
+      "items": [
+        {
+          "if": "You leave and lock the door",
+          "then": "the lights go out and the heating drops to 17°."
+        },
+        {
+          "if": "A leak is detected in the kitchen",
+          "then": "the main valve closes and you get a notification."
+        },
+        {
+          "if": "The roof makes more power than you need",
+          "then": "the car charger and washing machine start up."
+        }
+      ]
+    }
+  }
+}
