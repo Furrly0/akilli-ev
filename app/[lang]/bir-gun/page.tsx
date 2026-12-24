@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
+import { CarScene } from "@/components/day/CarScene";
 import { DayLine } from "@/components/day/DayLine";
 import { Scene } from "@/components/day/Scene";
 import { PageIntro } from "@/components/PageIntro";
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function DayPage({ params }: Props) {
   const lang = await readLang(params);
   const { day } = getDictionary(lang);
-  const { lineLabel, jobsTitle, wake, leave, work, home, film, sleep, closing } = texts[lang];
+  const { lineLabel, jobsTitle, wake, leave, car, work, home, film, sleep, closing } = texts[lang];
   const shared = { lang, jobsTitle }; // Her sahnede aynı olan bilgiler
 
   return (
@@ -83,6 +84,8 @@ export default async function DayPage({ params }: Props) {
           <StatusCard icon={LightbulbOff} label={leave.lightsLabel} value={leave.lightsValue} level={0} />
           <StatusCard icon={Bot} label={leave.vacuumLabel} value={leave.vacuumValue} level={15} />
         </Scene>
+
+        <CarScene t={car} />
 
         <Scene
           {...shared}

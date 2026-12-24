@@ -25,6 +25,25 @@
       "vacuumLabel": "Robot süpürge",
       "vacuumValue": "Çalışıyor"
     },
+    "car": {
+      "title": "Yola çıkmadan son bir bakış",
+      "text": "Aracı çalıştırdığınızda ev ekrana gelir. Aklınız bir ışıkta kaldıysa otoparktan çıkmadan söndürürsünüz.",
+      "imageAlt": "Elektrikli aracın içi: meşe ve yeşil gösterge paneli, ortada geniş ekran, camın ardında beyaz evler",
+      "panelLabel": "Araç ekranındaki ev paneli",
+      "lights": "Işıklar",
+      "lightsOn": "Açık",
+      "lightsOff": "Kapalı",
+      "door": "Kapı",
+      "doorLocked": "Kilitli",
+      "doorOpen": "Kilitli değil",
+      "heat": "Isı",
+      "vacuum": "Süpürge",
+      "vacuumOn": "Çalışıyor",
+      "vacuumOff": "Bekliyor",
+      "leave": "Evden çıkıyorum",
+      "waiting": "Ev sizi bekliyor: ekrana dokunup deneyin.",
+      "ready": "Ev hazır. İyi yolculuklar."
+    },
     "work": {
       "title": "Öğle arasında eve bir bakış",
       "text": "Telefonunuzu açtığınızda evin o anki hâlini görürsünüz. Güneş tepedeyken çok elektrik isteyen işler sıraya girer.",
@@ -99,6 +118,25 @@
       "lightsValue": "Off",
       "vacuumLabel": "Robot vacuum",
       "vacuumValue": "Running"
+    },
+    "car": {
+      "title": "One last look before you go",
+      "text": "Start the car and your home appears on the screen. If a light is on your mind, turn it off before you leave the car park.",
+      "imageAlt": "Inside the electric car: an oak and green dashboard, a wide centre screen and white houses beyond the windscreen",
+      "panelLabel": "Home panel on the car screen",
+      "lights": "Lights",
+      "lightsOn": "On",
+      "lightsOff": "Off",
+      "door": "Door",
+      "doorLocked": "Locked",
+      "doorOpen": "Unlocked",
+      "heat": "Heating",
+      "vacuum": "Vacuum",
+      "vacuumOn": "Running",
+      "vacuumOff": "Waiting",
+      "leave": "I'm leaving",
+      "waiting": "Your home is waiting: tap the screen and try it.",
+      "ready": "Your home is ready. Have a good trip."
     },
     "work": {
       "title": "A look at home over lunch",

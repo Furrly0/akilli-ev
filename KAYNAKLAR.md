@@ -8,6 +8,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 |---|---|
 | Claude Code (Opus 5.6, Sonnet) | Planlama, kod yazımı, denetim |
 | Gemini Neon (Antigravity) | Ev görsellerinin üretimi, tasarımda ikinci görüş |
+| Google Flow (Nano Banana 3) | Aracın iç görselinin üretimi |
 
 ## Skill'ler
 
@@ -46,5 +47,6 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/ev-acik.webp` | Ana sayfa girişi | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli) |
 | `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Aynı yapay zekâ ev görsellerinden kırpıldı |
 | `public/gorseller/sistem-*.webp` | Akıllı Sistemler | Aynı yapay zekâ ev görsellerinden kırpıldı |
+| `public/gorseller/arac-ici.webp` | Hanea’da Bir Gün, araç ekranı | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); ekrandaki panel kodla yapıldı |
 | `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |
 | Site planı çizimi | Ana sayfa, yeşil bölüm | Kodla çizildi (`components/SitePlan.tsx`) |
