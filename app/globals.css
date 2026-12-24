@@ -65,6 +65,43 @@
   }
 }
 
+/* Sayfa genişliği: en çok 1200px. 12 kolon, kolon arası 24px (telefonda 4, tablette 8 kolon). */
+@utility container-site {
+  width: min(100% - 2.5rem, 75rem);
+  margin-inline: auto;
+}
+
+@utility grid-site {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+/* Klavye kullananlar için: Tab'a basınca görünür */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 60;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-button);
+  background: var(--primary);
+  color: var(--on-primary);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
