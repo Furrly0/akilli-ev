@@ -54,7 +54,7 @@ export function useWalk() {
   function turnTo(next: number) {
     if (side.current === next) return;
     side.current = next;
-    animate(facing, next, { duration: reducedMotion ? 0 : 0.18 });
+    facing.set(next); // anında döner: çevrilirken yassılmasın
   }
 
   function arrive(stop: Stop) {
