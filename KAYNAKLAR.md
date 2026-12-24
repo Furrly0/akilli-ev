@@ -41,4 +41,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 
 ## Görseller
 
-Siteye henüz görsel eklenmedi.
+| Görsel | Nerede | Nasıl yapıldı |
+|---|---|---|
+| `public/gorseller/ev-acik.webp` | Ana sayfa girişi | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli) |
+| Site planı çizimi | Ana sayfa, yeşil bölüm | Kodla çizildi (`components/SitePlan.tsx`) |
