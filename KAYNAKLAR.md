@@ -61,6 +61,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/ev-gunduz.webp`, `ev-aksam.webp`, `isik-*.webp` | Akıllı Sistemler, dokunulan ev | `ev-yeni.webp` evine televizyon, oyun konsolu ve iç kameralar yapay zekâ ile eklendi, robotlar silindi, akşam hâlleri üretildi (Google Flow, Nano Banana 3); her odanın ışığı ayrı katmana kodla kesildi |
 | `public/gorseller/kamera-salon.webp`, `kamera-giris.webp` | Akıllı Sistemler, iç kamera görüntüleri | Aynı evden yapay zekâ ile üretildi (Google Flow, Nano Banana 3) |
 | `public/gorseller/kapi-zili.webp`, `film-karesi.webp` | Akıllı Sistemler, zil kamerası ve televizyondaki film | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); kurye gerçek bir kişi değil |
+| `public/gorseller/karakter/yuru-bos.webp`, `yuru-telefon.webp`, `telefon-al.webp`, `oturan.webp` | Akıllı Sistemler, "Evde gez" modundaki karakter | Yapay zekâ ile üretildi (Google Flow: pozlar Nano Banana 3, hareketler Veo 3.1 Lite); mavi zemini kendi betiğimizle silindi. Gerçek bir kişi değil |
 | `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi; oyun parkı, merdiven ve bisiklet yolunu da o ekledi (Antigravity, Gemini görsel modeli) |
 | `public/gorseller/paylasim.jpg` | Paylaşım kartı (Open Graph) | `ev-yeni.webp` ile aynı görselden kırpıldı |
 | `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |

@@ -7,6 +7,7 @@ import tv from "@/content/live/devices/tv.json";
 import energy from "@/content/live/energy.json";
 import house from "@/content/live/house.json";
 import security from "@/content/live/security.json";
+import walk from "@/content/live/walk.json";
 import type { Lang } from "@/lib/i18n";
 
 // Her sistemin metni kendi dosyasında; burada tek pakette birleşir.
@@ -21,6 +22,7 @@ export type HouseTexts = typeof house.tr &
     tv: typeof tv.tr & typeof tv.en;
     indoor: typeof indoor.tr & typeof indoor.en;
     appliances: typeof appliances.tr & typeof appliances.en;
+    walk: typeof walk.tr & typeof walk.en;
   };
 
 export function getHouseTexts(lang: Lang): HouseTexts {
@@ -34,5 +36,6 @@ export function getHouseTexts(lang: Lang): HouseTexts {
     tv: tv[lang],
     indoor: indoor[lang],
     appliances: appliances[lang],
+    walk: walk[lang],
   };
 }

@@ -1,7 +1,8 @@
 "use client";
 
+import { motion, type MotionValue } from "motion/react";
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { Curtain } from "./Curtain";
 import { DeviceVisuals } from "./devices/DeviceVisuals";
 import { useHouse } from "./HouseProvider";
@@ -15,29 +16,49 @@ const views: Record<RoomKey, [left: number, top: number, width: number]> = {
   garden: [0, 376, 535],
 };
 
+// Fotoğrafı büyütür ve verilen köşeyi (sol, üst) görünen alanın köşesine getirir
+export const cameraTransform = (left: number, top: number, zoom: number) =>
+  `scale(${zoom}) translate(${(-left / 1074) * 100}%, ${(-top / 756) * 100}%)`;
+
 // Evin canlı fotoğrafı: altta ışıkları kapalı ev, üstünde her lambanın kendi ışığı.
 // Lambanın parlaklığı, o katmanın saydamlığıdır. children: üstteki dokunma noktaları.
 type Props = {
   alt: string;
   sizes: string;
   room?: RoomKey | null; // seçilirse kamera bu odaya yaklaşır
+  follow?: { transform: MotionValue<string>; zoom: number }; // gezme modu: kamera karakteri izler
+  shape?: string; // görünen alanın en boy oranı
   daylight?: number; // 0 akşam, 1 gündüz (yalnız enerji sekmesi kullanır)
   eager?: boolean; // sayfanın başındaki ev hemen yüklenir
   children?: ReactNode;
 };
 
-export function HousePhoto({ alt, sizes, room = null, daylight, eager = false, children }: Props) {
+export function HousePhoto({
+  alt,
+  sizes,
+  room = null,
+  follow,
+  shape = "aspect-[1074/756]",
+  daylight,
+  eager = false,
+  children,
+}: Props) {
   const { house, wave } = useHouse();
   const [left, top, width] = room ? views[room] : [0, 0, 1074];
   const zoom = 1074 / width;
   const camera = {
-    transform: `scale(${zoom}) translate(${(-left / 1074) * 100}%, ${(-top / 756) * 100}%)`,
-    "--zoom": zoom, // dokunma noktaları bununla ters küçülür, hep 44 px kalır
-  } as CSSProperties;
+    transform: follow?.transform ?? cameraTransform(left, top, zoom),
+    "--zoom": follow?.zoom ?? zoom, // dokunma noktaları bununla ters küçülür, hep 44 px kalır
+  };
 
   return (
-    <div className="dark-zone relative aspect-[1074/756] overflow-hidden rounded-card bg-dark lg:rounded-frame">
-      <div className="absolute inset-0 origin-top-left transition-transform duration-700 ease-in-out" style={camera}>
+    <div className={`dark-zone relative overflow-hidden rounded-card bg-dark lg:rounded-frame ${shape}`}>
+      <motion.div
+        className={`absolute inset-x-0 top-0 aspect-[1074/756] origin-top-left ${
+          follow ? "" : "transition-transform duration-700 ease-in-out"
+        }`}
+        style={camera}
+      >
         <Image src="/gorseller/ev-aksam.webp" alt={alt} fill preload={eager} sizes={sizes} className="object-cover" />
         {lampKeys.map((key, index) => (
           <Image
@@ -69,7 +90,7 @@ export function HousePhoto({ alt, sizes, room = null, daylight, eager = false, c
         )}
         <DeviceVisuals daylight={daylight ?? 0} />
         {children}
-      </div>
+      </motion.div>
     </div>
   );
 }

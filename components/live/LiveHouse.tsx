@@ -1,94 +1,40 @@
 "use client";
 
-import {
-  ArrowLeft,
-  Clapperboard,
-  DoorOpen,
-  Gamepad2,
-  House as HouseIcon,
-  Lightbulb,
-  MoonStar,
-  Plug,
-  ShieldCheck,
-  Thermometer,
-  Zap,
-} from "lucide-react";
-import { motion } from "motion/react";
-import { useEffect, useState } from "react";
-import { ClimateControls } from "./climate/ClimateControls";
+import { ArrowLeft, Footprints, SlidersHorizontal } from "lucide-react";
+import dynamic from "next/dynamic";
+import { useState } from "react";
 import { ClimateLayer } from "./climate/ClimateLayer";
-import { devices, readDevice, type DeviceKey } from "./devices/devices";
-import { DevicesControls } from "./devices/DevicesControls";
+import { devices } from "./devices/devices";
 import { DevicesLayer } from "./devices/DevicesLayer";
-import { DoorbellCard } from "./devices/DoorbellCard";
 import { MessageLine } from "./devices/visuals/MessageLine";
-import { EnergyControls } from "./energy/EnergyControls";
 import { EnergyLayer } from "./energy/EnergyLayer";
 import { getDaylight } from "./energy/power";
 import { HousePhoto } from "./HousePhoto";
 import { useHouse } from "./HouseProvider";
-import { LightControls } from "./light/LightControls";
+import { HouseTablet, sceneIcons, useTablet } from "./HouseTablet";
 import { LightLayer } from "./light/LightLayer";
-import { SecurityControls } from "./security/SecurityControls";
 import { SecurityLayer } from "./security/SecurityLayer";
-import { lampKeys, sceneKeys, systemKeys, type RoomKey, type SystemKey } from "./state";
+import { sceneKeys } from "./state";
 import type { HouseTexts } from "./texts";
 
-// Dört sistemin iki parçası var: evin üstündeki dokunma noktaları ve tabletteki ayarlar
-const systems = {
-  light: { Layer: LightLayer, Controls: LightControls },
-  climate: { Layer: ClimateLayer, Controls: ClimateControls },
-  security: { Layer: SecurityLayer, Controls: SecurityControls },
-  energy: { Layer: EnergyLayer, Controls: EnergyControls },
-};
+// Her sistemin evin üstündeki dokunma noktaları (cihazlarınki aşağıda, kamerayla birlikte)
+const layers = { light: LightLayer, climate: ClimateLayer, security: SecurityLayer, energy: EnergyLayer };
 
-const systemIcons = {
-  devices: Plug,
-  light: Lightbulb,
-  climate: Thermometer,
-  security: ShieldCheck,
-  energy: Zap,
-};
+// Gezme modu yalnız seçilince iner; o sırada yerinde aynı boyda koyu bir kutu durur
+const WalkMode = dynamic(() => import("./walk/WalkMode"), {
+  ssr: false,
+  loading: () => <div className="aspect-[1074/756] rounded-card bg-dark md:aspect-[16/10] lg:rounded-frame" />,
+});
 
-const sceneIcons = { home: HouseIcon, movie: Clapperboard, game: Gamepad2, night: MoonStar, away: DoorOpen };
+const modes = [
+  { key: "manage", Icon: SlidersHorizontal },
+  { key: "walk", Icon: Footprints },
+] as const;
 
 const photoSizes = "(min-width: 1280px) 792px, (min-width: 1024px) 64vw, (min-width: 768px) 56vw, 92vw";
 
 export function LiveHouse({ t }: { t: HouseTexts }) {
-  const { house, change, playScene } = useHouse();
-  const [system, setSystem] = useState<SystemKey>("devices");
-  const [room, setRoom] = useState<RoomKey | null>(null); // kameranın baktığı oda, null: evin tamamı
-  const [device, setDevice] = useState<DeviceKey | null>(null); // tablette ayarı açık olan eşya
-  const [message, setMessage] = useState<{ to: DeviceKey | null; id: number }>({ to: null, id: 0 }); // son dokunuş
-  const lightsOn = lampKeys.filter((key) => house.lamps[key] > 0).length;
-
-  // Esc kamerayı evin tamamına geri götürür
-  useEffect(() => {
-    if (!room) return;
-    const back = (event: KeyboardEvent) => event.key === "Escape" && setRoom(null);
-    addEventListener("keydown", back);
-    return () => removeEventListener("keydown", back);
-  }, [room]);
-
-  function openRoom(next: RoomKey | null) {
-    setRoom(next);
-    setDevice(null);
-  }
-
-  function openSystem(next: SystemKey) {
-    setSystem(next);
-    openRoom(null);
-  }
-
-  // Eşyaya dokununca hemen çalışır, ayarı da tablette açılır
-  function pressDevice(key: DeviceKey) {
-    change(readDevice(key, house, t.devices.status).press);
-    setDevice(key);
-    setMessage({ to: key, id: message.id + 1 });
-  }
-
-  const Layer = system === "devices" ? null : systems[system].Layer;
-  const Controls = system === "devices" ? null : systems[system].Controls;
+  const [mode, setMode] = useState<"manage" | "walk">("manage");
 
   return (
     <section aria-labelledby="live-title" className="container-site py-12 lg:py-16">
@@ -99,8 +45,52 @@ export function LiveHouse({ t }: { t: HouseTexts }) {
         <p className="max-w-lg text-lg text-muted">{t.text}</p>
       </div>
 
+      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <div role="group" aria-label={t.walk.modes.label} className="grid w-full grid-cols-2 gap-1 rounded-card bg-surface p-1.5 md:w-auto">
+          {modes.map(({ key, Icon }) => (
+            <button
+              key={key}
+              type="button"
+              aria-pressed={key === mode}
+              onClick={() => setMode(key)}
+              className={`flex min-h-12 items-center justify-center gap-2 rounded-button px-3 font-semibold transition active:scale-97 md:px-5 ${
+                key === mode ? "bg-primary text-on-primary" : "hover:bg-secondary"
+              }`}
+            >
+              {/* Gezme modunun simgesi amber zeminde durur, göze ilk o çarpar */}
+              <span className={`grid size-8 place-items-center rounded-full ${key === "walk" ? "bg-accent text-text" : ""}`}>
+                <Icon aria-hidden="true" className="size-5" />
+              </span>
+              {t.walk.modes[key]}
+            </button>
+          ))}
+        </div>
+        {mode === "walk" && <p className="text-muted">{t.walk.intro}</p>}
+      </div>
+
+      {/* Geniş ekranda sahne, düğmeleriyle birlikte pencereye sığacak kadar büyür */}
+      {mode === "walk" ? (
+        <div className="mt-4 lg:mx-auto lg:max-w-[max(56rem,(100svh-14rem)*1.6)]">
+          <WalkMode t={t} />
+        </div>
+      ) : (
+        <ManageMode t={t} />
+      )}
+    </section>
+  );
+}
+
+// "Evi yönet": solda evin tamamı, sağda duvar tableti
+function ManageMode({ t }: { t: HouseTexts }) {
+  const { house, playScene } = useHouse();
+  const tablet = useTablet(t);
+  const { system, room, message, openRoom, pressDevice } = tablet;
+  const Layer = system === "devices" ? null : layers[system];
+
+  return (
+    <>
       {/* Tablet uzasa da ev görünür: fotoğraf telefonda üstte, daha geniş ekranda solda sabit kalır */}
-      <div className="mt-8 flex flex-col gap-4 md:grid md:grid-cols-12 lg:gap-6">
+      <div className="mt-4 flex flex-col gap-4 md:grid md:grid-cols-12 lg:gap-6">
         <div className="contents md:sticky md:top-24 md:col-span-7 md:block md:self-start lg:col-span-8">
           <div className="sticky top-18 z-10 md:relative md:top-0">
             <HousePhoto
@@ -153,60 +143,10 @@ export function LiveHouse({ t }: { t: HouseTexts }) {
         {/* Tablet: seçili sistemin en çok dört ayarı */}
         <div role="group" aria-label={t.tablet} className="flex flex-col rounded-frame bg-dark p-3 md:col-span-5 md:p-2 lg:col-span-4 lg:p-3">
           <div className="flex flex-1 flex-col rounded-card bg-surface p-4">
-            <p aria-live="polite" className="flex justify-between gap-2 text-sm text-muted">
-              <span>
-                {t.summary.lights}: {lightsOn}
-              </span>
-              <span>
-                {t.summary.heat}: {house.heat}°
-              </span>
-              <span>
-                {t.summary.door}: {house.locked ? t.summary.locked : t.summary.open}
-              </span>
-            </p>
-            <DoorbellCard t={t} />
-            <div className="mt-3 grid grid-cols-5 gap-1 rounded-button bg-bg p-1">
-              {systemKeys.map((key) => {
-                const Icon = systemIcons[key];
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    aria-pressed={key === system}
-                    onClick={() => openSystem(key)}
-                    className={`flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-small text-[0.6875rem] font-semibold transition-colors lg:text-xs ${
-                      key === system ? "bg-primary text-on-primary" : "hover:bg-secondary"
-                    }`}
-                  >
-                    <Icon aria-hidden="true" className="size-5" />
-                    {t.systems[key]}
-                  </button>
-                );
-              })}
-            </div>
-            <motion.div
-              key={`${system}-${room}`}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-              className="mt-4 flex-1"
-            >
-              {Controls ? (
-                <Controls t={t} />
-              ) : (
-                <DevicesControls
-                  t={t}
-                  room={room}
-                  device={device}
-                  onRoom={openRoom}
-                  onDevice={setDevice}
-                  onPress={pressDevice}
-                />
-              )}
-            </motion.div>
+            <HouseTablet t={t} tablet={tablet} />
           </div>
         </div>
       </div>
-    </section>
+    </>
   );
 }

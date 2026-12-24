@@ -1,0 +1,74 @@
+{
+  "tr": {
+    "modes": {
+      "label": "Evi nasıl kullanmak istersiniz?",
+      "manage": "Evi yönet",
+      "walk": "Evde gez"
+    },
+    "intro": "Yere dokunun, yürüsün. Işıklar onu izler.",
+    "stageLabel": "Evin içi: ok tuşlarıyla ya da duraklara basarak yürütün",
+    "stopsLabel": "Nereye yürüsün?",
+    "stops": {
+      "entrance": "Giriş",
+      "panel": "Yönetim tableti",
+      "kitchen": "Mutfak",
+      "stairs": "Merdiven",
+      "tv": "Televizyon",
+      "living": "Salon",
+      "sofa": "Koltuk"
+    },
+    "going": "yürüyor",
+    "arrived": "{stop} yanında.",
+    "skip": "Geç",
+    "phone": "Cep telefonu",
+    "lightsFollow": "Işıklar beni izlesin",
+    "suggestions": {
+      "movie": "Film başlat",
+      "game": "Oyunu aç",
+      "away": "Evden çık"
+    },
+    "leaving": {
+      "clear": "Kapı kilitli, evde açık bir şey kalmadı.",
+      "oven": "Fırın açık kalmıştı, kapattım. Kapı kilitli.",
+      "music": "Müzik çalıyordu, kapattım. Kapı kilitli.",
+      "window": "Salon penceresi açık.",
+      "close": "Kapat"
+    }
+  },
+  "en": {
+    "modes": {
+      "label": "How would you like to use the house?",
+      "manage": "Control the house",
+      "walk": "Walk around"
+    },
+    "intro": "Tap the floor to walk. The lights follow.",
+    "stageLabel": "Inside the house: walk with the arrow keys or by choosing a stop",
+    "stopsLabel": "Where to?",
+    "stops": {
+      "entrance": "Entrance",
+      "panel": "Control tablet",
+      "kitchen": "Kitchen",
+      "stairs": "Stairs",
+      "tv": "TV",
+      "living": "Living room",
+      "sofa": "Sofa"
+    },
+    "going": "walking",
+    "arrived": "At {stop}.",
+    "skip": "Skip",
+    "phone": "Mobile phone",
+    "lightsFollow": "Lights follow me",
+    "suggestions": {
+      "movie": "Start a film",
+      "game": "Start the game",
+      "away": "Leave home"
+    },
+    "leaving": {
+      "clear": "The door is locked and nothing was left on.",
+      "oven": "The oven was still on, so I turned it off. The door is locked.",
+      "music": "Music was still playing, so I stopped it. The door is locked.",
+      "window": "The living room window is open.",
+      "close": "Close it"
+    }
+  }
+}

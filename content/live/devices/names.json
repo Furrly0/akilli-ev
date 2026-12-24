@@ -7,7 +7,7 @@
       "garden": "Bahçe"
     },
     "whole": "Evin tamamı",
-    "pickRoom": "Bir odaya dokunun, kamera yaklaşsın.",
+    "pickRoom": "Bir oda seçin, eşyaları burada açılsın.",
     "pickDevice": "Şimdi bir eşyaya dokunun.",
     "names": {
       "vacuum": "Robot süpürge",
@@ -57,7 +57,7 @@
       "garden": "Garden"
     },
     "whole": "Whole house",
-    "pickRoom": "Tap a room and the camera moves in.",
+    "pickRoom": "Pick a room to see its devices here.",
     "pickDevice": "Now tap something in the room.",
     "names": {
       "vacuum": "Robot vacuum",
