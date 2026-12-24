@@ -32,5 +32,7 @@ npm run build
 | Klasör | İçinde ne var |
 |---|---|
 | `app/` | Sayfalar ve tasarım değerleri (`globals.css`) |
+| `components/` | Header, footer, buton, kart ve sayfa bölümleri |
 | `content/` | Türkçe ve İngilizce metinler |
-| `lib/` | Dil ve font ayarları |
+| `lib/` | Dil, sayfa adresi ve font ayarları |
+| `public/` | Görseller |
