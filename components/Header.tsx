@@ -4,11 +4,13 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { Logo } from "@/components/Logo";
+import { MobileMenu } from "@/components/MobileMenu";
 import type { getDictionary, Lang } from "@/lib/i18n";
 import { pageHref, pages } from "@/lib/pages";
 
-type Texts = Pick<ReturnType<typeof getDictionary>, "nav" | "ui" | "site">;
+type Texts = Pick<ReturnType<typeof getDictionary>, "nav" | "navHint" | "ui" | "site">;
 
 export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
   const { nav, ui, site } = texts;
@@ -16,58 +18,57 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
 
-  // Aynı sayfanın diğer dildeki adresi: /tr/iletisim/ <-> /en/iletisim/
-  const otherLang: Lang = lang === "tr" ? "en" : "tr";
-  const otherHref = pathname.replace(`/${lang}`, `/${otherLang}`);
-
-  // Mobil menü açıkken Esc menüyü kapatır ve odağı düğmeye geri verir
+  // Menü açıkken arkadaki sayfa kaymaz ve klavyeyle gezilmez; Esc menüyü kapatır
   useEffect(() => {
     if (!open) return;
+    const behind = document.querySelectorAll<HTMLElement>("main, footer");
+    behind.forEach((element) => (element.inert = true));
+    document.body.style.overflow = "hidden";
+
     function onKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       setOpen(false);
       menuButton.current?.focus();
     }
+    // Ekran büyürse (telefon yan çevrilince) tam ekran menü kapanır
+    const wide = window.matchMedia("(width >= 64rem)");
+    const onWide = () => setOpen(false);
+
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    wide.addEventListener("change", onWide);
+    return () => {
+      behind.forEach((element) => (element.inert = false));
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+      wide.removeEventListener("change", onWide);
+    };
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-secondary bg-bg">
-      <div className="container-site flex h-18 items-center justify-between">
-        <Link href={pageHref(lang, "home")} className="flex min-h-11 items-center">
-          <Logo name={site.name} />
+    <header
+      className={`sticky top-0 z-50 ${open ? "dark-zone bg-primary text-on-primary" : "bg-bg"}`}
+    >
+      <div className="mx-auto flex h-18 max-w-[100rem] items-center justify-between gap-4 px-5 lg:px-6">
+        <Link
+          href={pageHref(lang, "home")}
+          onClick={() => setOpen(false)}
+          className="flex min-h-11 items-center"
+        >
+          <Logo name={site.name} light={open} />
         </Link>
 
-        <button
-          ref={menuButton}
-          type="button"
-          aria-expanded={open}
-          aria-controls="main-nav"
-          aria-label={open ? ui.closeMenu : ui.openMenu}
-          onClick={() => setOpen(!open)}
-          className="-mr-2.5 flex size-11 items-center justify-center rounded-button lg:hidden"
-        >
-          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        </button>
-
-        <nav
-          id="main-nav"
-          aria-label={ui.mainNav}
-          className={`${open ? "block" : "hidden"} absolute inset-x-0 top-full border-b border-secondary bg-bg px-5 pb-6 lg:static lg:block lg:border-0 lg:p-0`}
-        >
-          <ul className="flex flex-col lg:flex-row lg:items-center lg:gap-7">
+        {/* Geniş ekran menüsü */}
+        <nav aria-label={ui.mainNav} className="hidden lg:block">
+          <ul className="flex rounded-button bg-surface p-1 shadow-card">
             {pages.map(({ key }) => {
-              const href = pageHref(lang, key);
-              const active = pathname === href;
+              const active = pathname === pageHref(lang, key);
               return (
                 <li key={key}>
                   <Link
-                    href={href}
+                    href={pageHref(lang, key)}
                     aria-current={active ? "page" : undefined}
-                    onClick={() => setOpen(false)}
-                    className={`flex min-h-12 items-center border-b-2 text-lg transition-colors hover:text-primary lg:text-base ${
-                      active ? "border-primary font-semibold text-primary" : "border-transparent"
+                    className={`flex min-h-11 items-center rounded-[0.6rem] px-4 font-semibold ${
+                      active ? "bg-primary text-on-primary" : "hover:bg-secondary"
                     }`}
                   >
                     {nav[key]}
@@ -75,20 +76,30 @@ export function Header({ lang, texts }: { lang: Lang; texts: Texts }) {
                 </li>
               );
             })}
-            <li>
-              <Link
-                href={otherHref}
-                hrefLang={otherLang}
-                lang={otherLang}
-                aria-label={ui.otherLangLabel}
-                className="mt-3 inline-flex min-h-11 items-center rounded-button border border-secondary px-4 font-semibold transition-colors hover:bg-secondary lg:mt-0"
-              >
-                {ui.otherLang}
-              </Link>
-            </li>
           </ul>
         </nav>
+
+        <div className="flex items-center gap-2">
+          <LanguageSwitch lang={lang} label={ui.language} />
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={open}
+            aria-controls={open ? "mobile-nav" : undefined}
+            aria-label={open ? ui.closeMenu : ui.openMenu}
+            onClick={() => setOpen(!open)}
+            className={`flex size-12 items-center justify-center rounded-button transition-colors lg:hidden ${
+              open ? "bg-on-primary text-primary" : "bg-primary text-on-primary hover:bg-primary-hover"
+            }`}
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
+        </div>
       </div>
+
+      {open && (
+        <MobileMenu lang={lang} texts={texts} pathname={pathname} onClose={() => setOpen(false)} />
+      )}
     </header>
   );
 }

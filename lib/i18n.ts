@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import en from "@/content/en.json";
 import tr from "@/content/tr.json";
+import { languages, type Lang } from "@/lib/languages";
 
-export const languages = ["tr", "en"] as const;
-export type Lang = (typeof languages)[number];
+export { languages, type Lang };
+
 export const defaultLang: Lang = "tr";
 
 // İki dosyanın anahtarları aynı olmalı: eksik çeviri varsa TypeScript hata verir.

@@ -13,15 +13,15 @@ export function generateStaticParams() {
 
 export default async function LangLayout({ children, params }: LayoutProps<"/[lang]">) {
   const lang = await readLang(params);
-  const { nav, ui, site } = getDictionary(lang);
+  const { nav, navHint, ui, site } = getDictionary(lang);
 
   return (
-    <html lang={lang} className={fontVariables}>
+    <html lang={lang} className={fontVariables} data-scroll-behavior="smooth">
       <body className="flex min-h-dvh flex-col">
         <a href="#icerik" className="skip-link">
           {ui.skip}
         </a>
-        <Header lang={lang} texts={{ nav, ui, site }} />
+        <Header lang={lang} texts={{ nav, navHint, ui, site }} />
         <main id="icerik" tabIndex={-1} className="flex-1">
           {children}
         </main>

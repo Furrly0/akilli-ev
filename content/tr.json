@@ -9,8 +9,7 @@
     "mainNav": "Ana menü",
     "openMenu": "Menüyü aç",
     "closeMenu": "Menüyü kapat",
-    "otherLang": "English",
-    "otherLangLabel": "Switch to English"
+    "language": "Dil"
   },
   "nav": {
     "home": "Ana Sayfa",
@@ -18,6 +17,13 @@
     "day": "Hanea’da Bir Gün",
     "about": "Hakkımızda",
     "contact": "İletişim"
+  },
+  "navHint": {
+    "home": "Hanea Evleri’ne giriş",
+    "systems": "Cihazlar ve kontrol paneli",
+    "day": "Sabahtan geceye altı sahne",
+    "about": "Neden Hanea?",
+    "contact": "Evinizi konuşalım"
   },
   "home": {
     "metaTitle": "Hanea | Akıllı ev sistemleri",
@@ -50,12 +56,58 @@
     "metaTitle": "Hakkımızda | Hanea",
     "metaDescription": "Hanea neden var, akıllı evi nasıl düşünüyor ve Hanea Evleri nasıl bir yer?",
     "title": "Önce ev, sonra teknoloji",
-    "text": "Hanea adını “hane” kelimesinden alır. Işığın, ısının ve kapının kendi hâlinde çalıştığı, sizin de yalnız evde olmanın tadını çıkardığınız evler düşünüyoruz."
+    "text": "Hanea adını “hane” kelimesinden alır. Işığın, ısının ve kapının kendi hâlinde çalıştığı, sizin de yalnız evde olmanın tadını çıkardığınız evler düşünüyoruz.",
+    "placeTitle": "Sekiz ev, tek bir yol.",
+    "placeText": "Hanea Evleri sekiz evlik küçük bir site. Ortadan geçen yol sizi evinize, sonra da arkadaki ortak otoparka götürür. Her evin kendi bahçesi, havuzu ve güneş paneli var.",
+    "rulesTitle": "Üç şeyden vazgeçmeyiz",
+    "rules": [
+      {
+        "title": "Karar sizde kalır",
+        "text": "Ev kendi başına çalışır ama son sözü siz söylersiniz. Her ışık ve her kapı elle de açılır."
+      },
+      {
+        "title": "Evin içi özeldir",
+        "text": "Kameralar yalnız dışarıyı görür. İstediğiniz an kapatırsınız, kapalı olduğu ekranda açıkça yazar."
+      },
+      {
+        "title": "Herkes kullanabilir",
+        "text": "Çocuklar, büyükler ve misafirler için ayrı görünümler var. Kimse kullanım kılavuzu okumak zorunda kalmaz."
+      }
+    ],
+    "ctaTitle": "Kapımız açık, gelin tanışalım."
   },
   "contact": {
     "metaTitle": "İletişim | Hanea",
     "metaDescription": "Evinize uygun Hanea sistemini konuşmak için bize yazın.",
     "title": "Evinizi konuşalım",
-    "text": "Kaç odanız olduğunu ve en çok neyi kolaylaştırmak istediğinizi yazın, size uygun sistemi önerelim."
+    "text": "Kaç odanız olduğunu ve en çok neyi kolaylaştırmak istediğinizi yazın, size uygun sistemi önerelim.",
+    "nextTitle": "Yazdıktan sonra",
+    "next": [
+      "Mesajınızı okur, evinizi anlamaya çalışırız.",
+      "Size uygun cihazları ve sırasını öneririz.",
+      "İsterseniz Hanea Evleri’nde örnek evi gezdiririz."
+    ],
+    "form": {
+      "name": "Adınız",
+      "email": "E-posta adresiniz",
+      "topic": "Konu",
+      "topics": [
+        "Genel soru",
+        "Işık",
+        "İklim",
+        "Güvenlik",
+        "Enerji",
+        "Örnek ev ziyareti"
+      ],
+      "message": "Mesajınız",
+      "send": "Gönder",
+      "sending": "Gönderiliyor…",
+      "privacy": "Bilgilerinizi yalnız size yanıt vermek için kullanırız.",
+      "nameError": "Adınızı yazın.",
+      "emailError": "Geçerli bir e-posta yazın, örneğin ad@ornek.com.",
+      "messageError": "Mesajınız en az 10 karakter olsun.",
+      "sent": "Mesajınız bize ulaştı. Teşekkürler!",
+      "failed": "Mesajınız gönderilemedi. Yazdıklarınız duruyor, biraz sonra yeniden deneyin."
+    }
   }
 }

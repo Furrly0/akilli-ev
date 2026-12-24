@@ -9,8 +9,7 @@
     "mainNav": "Main menu",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "otherLang": "Türkçe",
-    "otherLangLabel": "Türkçeye geç"
+    "language": "Language"
   },
   "nav": {
     "home": "Home",
@@ -18,6 +17,13 @@
     "day": "A Day at Hanea",
     "about": "About",
     "contact": "Contact"
+  },
+  "navHint": {
+    "home": "Enter Hanea Homes",
+    "systems": "Devices and the control panel",
+    "day": "Six scenes from morning to night",
+    "about": "Why Hanea?",
+    "contact": "Let’s talk about your home"
   },
   "home": {
     "metaTitle": "Hanea | Smart home systems",
@@ -50,12 +56,58 @@
     "metaTitle": "About | Hanea",
     "metaDescription": "Why Hanea exists, how we think about smart homes and what Hanea Homes is like.",
     "title": "Home first, technology second",
-    "text": "Hanea takes its name from “hane”, the Turkish word for household. We imagine homes where the lights, the heating and the door look after themselves, so you can simply enjoy being home."
+    "text": "Hanea takes its name from “hane”, the Turkish word for household. We imagine homes where the lights, the heating and the door look after themselves, so you can simply enjoy being home.",
+    "placeTitle": "Eight homes, one road.",
+    "placeText": "Hanea Homes is a small community of eight houses. The road through the middle takes you home, then on to the shared car park at the back. Every house has its own garden, pool and solar panels.",
+    "rulesTitle": "Three things we never give up",
+    "rules": [
+      {
+        "title": "You stay in charge",
+        "text": "The home runs itself, but you have the last word. Every light and every door also works by hand."
+      },
+      {
+        "title": "Indoors is private",
+        "text": "Cameras only look outside. You can switch them off at any moment, and the screen clearly says so."
+      },
+      {
+        "title": "Anyone can use it",
+        "text": "There are separate views for children, older relatives and guests. Nobody has to read a manual."
+      }
+    ],
+    "ctaTitle": "Our door is open. Come and meet us."
   },
   "contact": {
     "metaTitle": "Contact | Hanea",
     "metaDescription": "Write to us to talk about the right Hanea system for your home.",
     "title": "Let's talk about your home",
-    "text": "Tell us how many rooms you have and what you would most like to make easier, and we will suggest a system that fits."
+    "text": "Tell us how many rooms you have and what you would most like to make easier, and we will suggest a system that fits.",
+    "nextTitle": "After you write",
+    "next": [
+      "We read your message and get to know your home.",
+      "We suggest the right devices and where to start.",
+      "If you like, we show you the sample house at Hanea Homes."
+    ],
+    "form": {
+      "name": "Your name",
+      "email": "Your email address",
+      "topic": "Topic",
+      "topics": [
+        "General question",
+        "Lighting",
+        "Climate",
+        "Security",
+        "Energy",
+        "Sample house visit"
+      ],
+      "message": "Your message",
+      "send": "Send",
+      "sending": "Sending…",
+      "privacy": "We only use your details to reply to you.",
+      "nameError": "Please enter your name.",
+      "emailError": "Please enter a valid email, for example name@example.com.",
+      "messageError": "Your message should be at least 10 characters.",
+      "sent": "Your message has reached us. Thank you!",
+      "failed": "Your message could not be sent. Your text is still here, please try again shortly."
+    }
   }
 }
