@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/*
+  Tasarım değerleri: sitedeki bütün renk, font, boşluk ve köşe değerleri burada durur.
+  Bileşenlerde doğrudan HEX yazılmaz; bg-surface, text-muted, rounded-card gibi sınıflar kullanılır.
+  Gece modu (Mavi Saat) sonra eklenecek ve yalnız aşağıdaki renk değişkenlerini değiştirecek.
+*/
+
+/* Gündüz modu: Gün Işığı */
+:root {
+  color-scheme: light;
+
+  --bg: #f3f5f1;
+  --surface: #ffffff;
+  --text: #16302b;
+  --muted: #4f635d;
+  --primary: #1f5a4c;
+  --primary-hover: #17463b;
+  --on-primary: #ffffff;
+  --secondary: #c9dad0;
+  --accent: #f2b544; /* yalnız süs ve zemin: açık zeminde yazı rengi olamaz */
+  --error: #b3261e;
+}
+
+/* Değişkenleri Tailwind sınıflarına bağlar: --color-surface => bg-surface */
+@theme inline {
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-error: var(--error);
+
+  --font-heading: var(--font-bricolage), sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
+
+  --radius-button: 0.75rem;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
