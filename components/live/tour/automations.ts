@@ -129,9 +129,9 @@ export const automations: Automation[] = [
     // Kilidi açmaz, nöbeti kapatmaz: onlar kapıda siz tanınınca olur
     steps: [
       { wait: 0, change: (house) => ({ carOut: house.myCar, lamps: { ...house.lamps, garden: 0, hall: 0 } }) },
-      { wait: 1500, change: (house) => ({ heat: 22, lamps: { ...house.lamps, garden: 80, hall: 70 } }) },
-      { wait: 1600, change: { carOut: null } },
-      { wait: 4200, change: { car: true } },
+      { wait: 4000, change: (house) => ({ heat: 22, lamps: { ...house.lamps, garden: 80, hall: 70 } }) },
+      { wait: 2200, change: { carOut: null } },
+      { wait: 4000, change: { car: true } },
     ],
   },
 ];

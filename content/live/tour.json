@@ -103,7 +103,7 @@
       "powerCut": { "name": "Elektrik kesilirse", "steps": ["Elektrik kesildi.", "Batarya bir saniyede devreye girdi.", "Elektrik geldi, batarya yeniden doluyor."] },
       "leakStop": { "name": "Su kaçağı olursa", "steps": ["Çamaşır makinesi çalışıyor.", "Yerde su var: vana kapandı, makine durdu.", "Telefonunuza haber gitti."] },
       "carLeaves": { "name": "Son kişi evden çıkınca", "steps": ["Araba yola çıkıyor.", "Ev boş: ışıklar söndü, kapı kilitlendi.", "Evdeki sensörler nöbette."] },
-      "carHome": { "name": "Eve yaklaşınca", "steps": ["Eve on dakika kaldı.", "Isıtma 22 dereceye ayarlandı, bahçe yolu yandı.", "Araba yerine giriyor.", "Şarj başladı. Hoş geldiniz."] }
+      "carHome": { "name": "Eve yaklaşınca", "steps": ["Araba yola çıkıyor.", "Dönüşte eve on dakika kaldı. Isıtma 22 dereceye ayarlandı, bahçe yolu yandı.", "Araba yerine giriyor.", "Şarj başladı. Hoş geldiniz."] }
     }
   },
   "en": {
@@ -210,7 +210,7 @@
       "powerCut": { "name": "Power cut", "steps": ["The power is out.", "The battery took over within a second.", "The power is back, the battery is recharging."] },
       "leakStop": { "name": "Water leak", "steps": ["The washing machine is running.", "Water on the floor: the valve closed, the machine stopped.", "Your phone has been told."] },
       "carLeaves": { "name": "When the last person leaves", "steps": ["The car is heading out.", "The house is empty: lights off, door locked.", "The sensors are on guard."] },
-      "carHome": { "name": "When you are nearly home", "steps": ["Ten minutes from home.", "Heating set to 22 degrees, the garden path is lit.", "The car is pulling in.", "Charging has started. Welcome home."] }
+      "carHome": { "name": "When you are nearly home", "steps": ["The car is setting off.", "Ten minutes from home on the way back. Heating set to 22 degrees, the garden path is lit.", "The car is pulling in.", "Charging has started. Welcome home."] }
     }
   }
 }
