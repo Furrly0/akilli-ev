@@ -74,7 +74,7 @@ function Steam() {
         <stop offset="1" stopColor="var(--surface)" stopOpacity="0" />
       </radialGradient>
       {puffs.map(({ x, drift, size }, index) => (
-        <g key={x} transform={`translate(${972 + x} 444)`}>
+        <g key={x} transform={`translate(${972 + x} 428)`}>
           <motion.ellipse
             rx={17 * size}
             ry={30 * size}
@@ -86,7 +86,7 @@ function Steam() {
                 : {
                     opacity: [0, 1, 0.9, 0],
                     x: [0, drift, -drift * 0.5, -x * 0.6],
-                    y: [0, -14, -60, -84],
+                    y: [0, -12, -50, -70],
                     scaleX: [0.6, 1, 1.3, 0.7],
                     scaleY: [0.4, 0.9, 1.1, 0.7],
                   }
@@ -100,6 +100,27 @@ function Steam() {
         </g>
       ))}
     </motion.g>
+  );
+}
+
+// Ocağın üstündeki koyu çelik tencere: yandan ışık alır, içinde su kaynar
+function Pot() {
+  return (
+    <g>
+      <linearGradient id="tour-pot">
+        <stop offset="0" stopColor="black" />
+        <stop offset="0.22" stopColor="color-mix(in srgb, var(--dark) 55%, var(--muted))" />
+        <stop offset="0.34" stopColor="color-mix(in srgb, var(--muted) 60%, var(--on-dark))" />
+        <stop offset="0.5" stopColor="color-mix(in srgb, var(--dark) 70%, var(--muted))" />
+        <stop offset="1" stopColor="black" />
+      </linearGradient>
+      <ellipse cx="972" cy="449" rx="21" ry="3.4" className="fill-dark/60" />
+      <path d="M948.5 430.5h6M989.5 430.5h6" className="stroke-dark" strokeWidth="2.6" strokeLinecap="round" />
+      <path d="M954 427V445.5Q954 449 972 449T990 445.5V427Z" fill="url(#tour-pot)" />
+      <ellipse cx="972" cy="427" rx="18" ry="2.9" className="fill-muted" />
+      <ellipse cx="972" cy="427.4" rx="16.6" ry="2.3" className="fill-dark" />
+      <ellipse cx="970" cy="427.8" rx="11" ry="1.1" className="fill-on-dark" opacity="0.18" />
+    </g>
   );
 }
 
@@ -144,6 +165,9 @@ export function KitchenVisual() {
           <ellipse cx="972" cy="448.3" rx="19" ry="2.9" fill={ember} opacity="0.14" />
           <ellipse cx="972" cy="448.3" rx="19" ry="2.9" className="fill-none" stroke={ember} strokeWidth="1.2" />
           <ellipse cx="972" cy="448.3" rx="11" ry="1.6" className="fill-none" stroke={ember} strokeWidth="0.7" opacity="0.7" />
+        </g>
+        <g className="transition-opacity duration-500" style={{ opacity: house.hob ? 1 : 0 }}>
+          <Pot />
         </g>
         <AnimatePresence>{house.hob && <Steam key="steam" />}</AnimatePresence>
 

@@ -34,7 +34,7 @@ export const rooms: Record<StopKey, Stop> = {
       { key: "hallLamp", x: 60.3, y: 17, Icon: LampCeiling, control: { kind: "lamp", lamp: "hall" } },
       { key: "lock", x: 46.4, y: 55, Icon: Lock, control: { kind: "lock" } },
       { key: "bell", x: 53.2, y: 38, Icon: BellRing, control: { kind: "bell" } },
-      { key: "radiator", x: 62.7, y: 62, Icon: Heater, control: { kind: "heat" } },
+      { key: "radiator", x: 62.7, y: 71, Icon: Heater, control: { kind: "heat" } },
       { key: "hallCamera", x: 67.3, y: 24, Icon: Cctv, control: { kind: "device", device: "indoor" } },
     ],
     doors: [
