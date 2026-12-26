@@ -21,7 +21,11 @@
         "hall": "Hol ışığı",
         "utility": "Teknik oda ışığı",
         "bath": "Banyo ışığı",
-        "bedside": "Başucu lambası"
+        "bedside": "Başucu lambası",
+        "kids": "Çocuk odası ışığı",
+        "kidsNight": "Gece lambası",
+        "study": "Çalışma odası ışığı",
+        "desk": "Masa lambası"
       },
       "level": "Parlaklık",
       "percent": "%{n}",
@@ -54,7 +58,11 @@
         "hall": "Hall light",
         "utility": "Utility room light",
         "bath": "Bathroom light",
-        "bedside": "Bedside lamp"
+        "bedside": "Bedside lamp",
+        "kids": "Kids' room light",
+        "kidsNight": "Night lamp",
+        "study": "Study light",
+        "desk": "Desk lamp"
       },
       "level": "Brightness",
       "percent": "{n}%",

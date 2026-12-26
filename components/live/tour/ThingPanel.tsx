@@ -11,6 +11,7 @@ import { UnlockConfirm } from "../security/UnlockConfirm";
 import { Slider } from "../Slider";
 import type { LampKey, ToggleKey } from "../state";
 import type { HouseTexts } from "../texts";
+import { coloredLamps } from "./photos";
 import { readThing } from "./things";
 import type { Control } from "./types";
 
@@ -63,7 +64,7 @@ export function ThingPanel({ t, control }: { t: HouseTexts; control: Control }) 
 function LampControl({ t, lamp }: { t: HouseTexts; lamp: LampKey }) {
   const { house, change, setLamp } = useHouse();
   const level = house.lamps[lamp];
-  const colored = lamp === "living" || lamp === "kitchen"; // rengi değişen lambalar
+  const colored = coloredLamps.includes(lamp);
   const colorName = house.cool < 34 ? t.light.warm : house.cool < 67 ? t.light.natural : t.light.cold;
 
   return (

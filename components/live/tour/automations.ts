@@ -11,8 +11,8 @@ export const automations: Automation[] = [
     stop: "living",
     steps: [
       { wait: 0, change: { curtainGoal: 100, tv: "off", bell: false } },
-      { wait: 1400, change: lamps({ ...allOff }) },
-      { wait: 1400, change: (house) => ({ ...scenes.movie, lamps: { ...house.lamps, living: 0 } }) },
+      { wait: 1400, change: { lamps: scenes.movie.lamps } },
+      { wait: 1400, change: scenes.movie },
     ],
   },
   {
@@ -20,7 +20,7 @@ export const automations: Automation[] = [
     stop: "living",
     focus: { x: 69, y: 53, zoom: 1.4 },
     steps: [
-      { wait: 0, change: (house) => ({ tv: "film", music: false, bell: false, curtainGoal: 100, lamps: { ...house.lamps, living: 0 } }) },
+      { wait: 0, change: (house) => ({ tv: "film", music: false, bell: false, curtainGoal: 100, lamps: { ...house.lamps, living: scenes.movie.lamps.living } }) },
       { wait: 2600, change: { bell: true } },
       { wait: 900, change: lamps({ living: 35 }) },
     ],
@@ -41,7 +41,7 @@ export const automations: Automation[] = [
     focus: { x: 44, y: 54, zoom: 1.7 },
     steps: [
       { wait: 0, change: (house) => ({ oven: true, lamps: { ...house.lamps, kitchen: 60 } }) },
-      { wait: 3200, change: (house) => ({ guard: "away", locked: true, lamps: { ...house.lamps, kitchen: 0 } }) },
+      { wait: 3200, change: { guard: "away", locked: true, lens: true, lamps: allOff } },
       { wait: 2200, change: { oven: false } },
     ],
   },
@@ -62,6 +62,25 @@ export const automations: Automation[] = [
       { wait: 0, change: { lamps: allOff, nightPath: false } },
       { wait: 1300, change: { nightPath: true } },
       { wait: 1500, change: lamps({ bath: 8 }) },
+    ],
+  },
+  {
+    key: "bedtime",
+    stop: "kids",
+    steps: [
+      { wait: 0, change: (house) => ({ kidsBlind: true, lullaby: false, lamps: { ...house.lamps, kids: 60, kidsNight: 0 } }) },
+      { wait: 3200, change: lamps({ kids: 0, kidsNight: 50 }) },
+      { wait: 1800, change: { lullaby: true } },
+    ],
+  },
+  {
+    key: "gardenEvening",
+    stop: "garden",
+    steps: [
+      { wait: 0, change: (house) => ({ mower: "running", lamps: { ...house.lamps, garden: 0, pool: 0 } }) },
+      { wait: 3600, change: lamps({ garden: 80 }) },
+      { wait: 1500, change: lamps({ pool: 80 }) },
+      { wait: 1500, change: { mower: "dock" } },
     ],
   },
   {
@@ -89,7 +108,7 @@ export const automations: Automation[] = [
     stop: "hall",
     focus: { x: 49, y: 50, zoom: 1.7 },
     steps: [
-      { wait: 0, change: { guard: "away", locked: true, bell: false, lamps: allOff } },
+      { wait: 0, change: { guard: "away", locked: true, lens: true, bell: false, lamps: allOff } },
       { wait: 1400, change: { bell: true } },
       { wait: 1300, change: lamps({ hall: 70 }) },
     ],

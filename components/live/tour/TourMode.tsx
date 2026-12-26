@@ -13,8 +13,14 @@ import type { StopKey, Thing, ThingKey } from "./types";
 import { useAutomation } from "./useAutomation";
 import { useTour } from "./useTour";
 
+type Props = {
+  t: HouseTexts;
+  visited: RefObject<Set<StopKey>>;
+  start?: StopKey; // gezintinin başladığı oda
+};
+
 // "Evde gez": fotoğraf sahnesi, durum satırı, oda şeridi ve odanın paneli
-export default function TourMode({ t, visited }: { t: HouseTexts; visited: RefObject<Set<StopKey>> }) {
+export default function TourMode({ t, visited, start = "living" }: Props) {
   const { house, change } = useHouse();
   const automation = useAutomation();
   const [selected, setSelected] = useState<ThingKey | null>(null);
@@ -26,7 +32,7 @@ export default function TourMode({ t, visited }: { t: HouseTexts; visited: RefOb
     setSelected(null);
     // Basılan kapı kaybolacak: odak sahneye geçer. Şeritten gidildiyse düğmede kalır.
     if (stage.current?.contains(document.activeElement)) focusStage();
-  });
+  }, start);
 
   // Mod açılınca sahne ekranın altında kalıyorsa sayfa ona kayar
   useEffect(() => {

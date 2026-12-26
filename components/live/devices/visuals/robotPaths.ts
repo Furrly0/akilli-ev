@@ -5,10 +5,10 @@ type Point = [x: number, y: number];
 
 // Zemine eğik bakıyoruz: yerdeki daire, yüksekliği eninin 0,36'sı olan bir elips görünür
 export const floorTilt = 0.36;
-const horizon = 265; // ufuk çizgisi: ona yaklaşan robot küçülür
 
 // Yolu animasyonun anlayacağı dizilere çevirir. fullY: robotun tam boyda göründüğü yer.
-function makeRoute(points: Point[], fullY: number, seconds: number) {
+// horizon: fotoğrafın ufuk çizgisi, ona yaklaşan robot küçülür.
+export function makeRoute(points: Point[], fullY: number, seconds: number, horizon = 265) {
   // Zemindeki gerçek uzunluk: ekrandaki dikey yol, eğimden dolayı kısa görünür
   const lengths = points.map(([x, y], i) =>
     i === 0 ? 0 : Math.hypot(x - points[i - 1][0], (y - points[i - 1][1]) / floorTilt),
@@ -25,6 +25,8 @@ function makeRoute(points: Point[], fullY: number, seconds: number) {
     trail: `M${points.map(([x, y]) => `${x} ${y / floorTilt}`).join("L")}`,
   };
 }
+
+export type Route = ReturnType<typeof makeRoute>;
 
 // Robotun yere değdiği noktalar (1074x756). Yuvada başlar, yuvada biter;
 // sehpanın, merdivenin ve adanın hep önünden geçer.

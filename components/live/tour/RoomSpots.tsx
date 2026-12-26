@@ -8,12 +8,15 @@ import type { Door, StopKey, Thing, ThingKey } from "./types";
 // Simge hep eşyanın üstünde durur; adı sağa yazılır. Buradakilerin adı sola yazılır:
 // böylece etiketler birbirine ve fotoğrafın kenarına değmez.
 const nameOnLeft: Record<StopKey, (ThingKey | StopKey)[]> = {
-  hall: ["hallLamp", "carport", "living"],
+  hall: ["hallLamp", "carport", "bedroom"],
   living: ["livingLamp", "tv", "speaker", "bedroom", "kitchen"],
   kitchen: ["kitchenLamp", "radiator"],
-  utility: ["battery", "kitchen"],
-  bedroom: ["bedroomLamp", "bedside", "radiator", "bath"],
+  study: ["studyLamp", "monitor"],
+  utility: ["battery", "hall"],
+  bedroom: ["bedroomLamp", "bedside", "radiator", "bath", "kids"],
+  kids: ["kidsLamp", "kidsNight", "lullaby"],
   bath: ["bathLamp", "shower", "bedroom"],
+  garden: ["gardenLamp", "mower"],
   carport: [],
 };
 

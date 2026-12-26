@@ -6,7 +6,6 @@ import { useHouse } from "../HouseProvider";
 import { rooms } from "./rooms";
 import { stopKeys, type Door, type StopKey } from "./types";
 
-const firstStop: StopKey = "living";
 const hashOf = (stop: StopKey) => `#oda-${stop}`;
 
 // Odadan görünen kapılar ve şeritteki komşular: fotoğrafları önceden iner
@@ -16,11 +15,11 @@ function neighbours(stop: StopKey) {
   return near.filter((key) => key !== undefined);
 }
 
-// Gezinti: hangi odadayız, hangi odadan çıkıyoruz. visited: girilen odalar. onLeave her çıkışta bir kez çalışır.
-export function useTour(visited: RefObject<Set<StopKey>>, onLeave: () => void) {
+// Gezinti: hangi odadayız, hangi odadan çıkıyoruz. visited: girilen odalar. onLeave her çıkışta bir kez çalışır. start: ilk oda.
+export function useTour(visited: RefObject<Set<StopKey>>, onLeave: () => void, start: StopKey) {
   const { house, setLamp } = useHouse();
   const still = useReducedMotion() ?? false;
-  const [at, setAt] = useState<StopKey>(firstStop);
+  const [at, setAt] = useState<StopKey>(start);
   const [trip, setTrip] = useState<{ from: StopKey; x: number; y: number } | null>(null); // x, y: yaklaşılan kapı (%)
   const [moved, setMoved] = useState(false);
   const progress = useMotionValue(1); // geçişin neresindeyiz: 0 yeni başladı, 1 vardık
@@ -77,7 +76,7 @@ export function useTour(visited: RefObject<Set<StopKey>>, onLeave: () => void) {
 
   // Tarayıcının geri tuşu: adresteki odaya döner; başka bir bağlantıya (#...) karışmaz
   const onBack = useEffectEvent(() => {
-    const stop = location.hash ? stopKeys.find((key) => hashOf(key) === location.hash) : firstStop;
+    const stop = location.hash ? stopKeys.find((key) => hashOf(key) === location.hash) : start;
     if (stop && stop !== at) goTo(stop, undefined, false);
   });
 

@@ -51,7 +51,8 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 
 | Görsel | Nerede | Nasıl yapıldı |
 |---|---|---|
-| `public/gorseller/ev-yeni.webp` | Ana sayfa girişi ve Bir Gün 12.30 | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli) |
+| `public/gorseller/ev-yeni.webp` | Bir Gün 12.30 | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli) |
+| `public/gorseller/ev-tur.avif` | Ana sayfa ev turu | `ev-yeni.webp` evine televizyon yapay zekâ ile eklendi (Google Flow, Nano Banana 3); kırpılmamış tam kare |
 | `public/gorseller/koridor-*.webp` | Bir Gün, hareket sensörü | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli); karanlık hâli aydınlık hâlinden düzenlendi |
 | `public/gorseller/gun-1830-once.webp`, `film-once.webp` | Bir Gün, ışık yanmadan ve film modu açılmadan önce | Aynı sahnelerin yapay zekâ ile düzenlenmiş hâli |
 | `public/gorseller/gun-*.webp` | Hanea’da Bir Gün | Yapay zekâ ile üretildi (Antigravity, Gemini görsel modeli); 12.30’daki evin yerleşimi Blender’dan, 08.30 eski ev görselinden kırpıldı |
@@ -59,9 +60,9 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/arac-ici.webp` | Hanea’da Bir Gün, araç ekranı | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); ekrandaki panel kodla yapıldı |
 | `public/gorseller/ev-kapali.webp` | Ana sayfa ev turu, ikiye ayrılan ön duvar | `ev-yeni.webp` üzerine kapalı cephe yapay zekâ ile eklendi (Google Flow, Nano Banana 3); duvarın ayrılması kodla yapıldı |
 | `public/gorseller/ev-gunduz.avif`, `ev-aksam.avif`, `isik-*.avif` | Akıllı Sistemler, dokunulan ev | `ev-yeni.webp` evine televizyon, oyun konsolu ve iç kameralar yapay zekâ ile eklendi, robotlar silindi, akşam hâlleri üretildi (Google Flow, Nano Banana 3); her odanın ışığı ayrı katmana kodla kesildi |
-| `public/gorseller/kamera-salon.webp`, `kamera-giris.webp` | Akıllı Sistemler, iç kamera görüntüleri | Aynı evden yapay zekâ ile üretildi (Google Flow, Nano Banana 3) |
 | `public/gorseller/kapi-zili.webp`, `film-karesi.webp` | Akıllı Sistemler, zil kamerası ve televizyondaki film | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); kurye gerçek bir kişi değil |
-| `public/gorseller/oda/*.avif` (`carport.avif` dışında) | Akıllı Sistemler, "Evde gez": giriş, salon, mutfak, teknik oda, yatak odası, banyo | Işıklı fotoğraflar ve salonun perdeli, karanlık kareleri yapay zekâ ile üretildi (Gemini Neon, Nano Banana 3); öbür odaların karanlık kareleri kendi betiğimizle hesaplandı |
+| `public/gorseller/oda/*.avif` (`carport`, `garden`, `kids`, `study` dışında) | Akıllı Sistemler, "Evde gez" ve iç kameralar: giriş, salon, mutfak, teknik oda, yatak odası, banyo | Işıklı fotoğraflar ve salonun perdeli, karanlık kareleri yapay zekâ ile üretildi (Gemini Neon, Nano Banana 3); öbür odaların karanlık kareleri kendi betiğimizle hesaplandı |
+| `public/gorseller/oda/garden-*.avif`, `kids-*.avif`, `study-*.avif` | Akıllı Sistemler, "Evde gez": bahçe, çocuk odası, çalışma odası | Işıklı ve ışıksız fotoğraflar yapay zekâ ile üretildi (Google Flow, Nano Banana 3); çim robotu ve stor perde aynı fotoğraflardan kodla kesildi |
 | `public/gorseller/oda/carport.avif` | Akıllı Sistemler, "Evde gez": otopark | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); arabalar özgün, marka ve logo yok |
 | `public/gorseller/oda/carport-*-yok.avif`, `carport-*-far.avif` | Akıllı Sistemler, "Evde gez": arabanın yeri boşken ve farları yanarken | Otopark görselinden yapay zekâ ile düzenlendi (Google Flow, Nano Banana 3), yalnız arabanın çevresi kodla kesildi |
 | `public/video/otopark/*.mp4` | Akıllı Sistemler, "Evde gez": arabaların çıkışı ve dönüşü | Otopark görselinden yapay zekâ ile üretildi (Google Flow, Veo); hız, kesim ve ters oynatma FFmpeg ile yapıldı, ses yok |

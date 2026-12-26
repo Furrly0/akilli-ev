@@ -3,7 +3,7 @@
 import { animate, motion, useMotionValueEvent, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { useEffect, useEffectEvent, type ReactNode } from "react";
 import { useHouse } from "../../HouseProvider";
-import { floorTilt, routes, tours, type RobotKey } from "./robotPaths";
+import { floorTilt, routes, tours, type RobotKey, type Route } from "./robotPaths";
 
 // Ölçek ve dönüş, çizimin 0,0 noktasına (robotun yere değdiği yer) göre yapılır
 const fromGround = { transformBox: "view-box", originX: "0px", originY: "0px" } as const;
@@ -13,6 +13,7 @@ const lightEdge = [570, 640];
 
 type Props = {
   robot: RobotKey;
+  route?: Route; // başka bir fotoğraftaki yolu (gezintideki bahçe)
   waiting?: boolean; // çalışırken olduğu yerde beklesin mi (kapı zili)
   turns?: boolean; // gittiği yöne dönsün mü (yuvarlak süpürgede gerekmez)
   trailWidth: number;
@@ -21,10 +22,9 @@ type Props = {
 };
 
 // Yolunda gezen robot ve arkasında bıraktığı iz
-export function Robot({ robot, waiting = false, turns = false, trailWidth, light, children }: Props) {
+export function Robot({ robot, route = routes[robot], waiting = false, turns = false, trailWidth, light, children }: Props) {
   const { house, change } = useHouse();
   const reducedMotion = useReducedMotion();
-  const route = routes[robot];
   const { progress, cleaned, trailOpacity } = tours[robot];
   const command = house[robot];
 

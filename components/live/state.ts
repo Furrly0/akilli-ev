@@ -1,7 +1,7 @@
 // Evin durumu tek yerde durur: fotoğraf, tablet ve telefon hep buradan okur.
 // Bu yüzden telefondan söndürülen ışık, fotoğraftaki evde de söner.
 export const photoLamps = ["living", "kitchen", "stairs", "bedroom", "pool", "garden"] as const; // ev fotoğrafında görünenler
-export const lampKeys = [...photoLamps, "hall", "utility", "bath", "bedside"] as const; // gezintideki odalarla birlikte hepsi
+export const lampKeys = [...photoLamps, "hall", "utility", "bath", "bedside", "kids", "kidsNight", "study", "desk"] as const; // gezintideki odalarla birlikte hepsi
 export const systemKeys = ["devices", "light", "climate", "security", "energy"] as const;
 export const sceneKeys = ["home", "movie", "game", "night", "away"] as const;
 export const roomKeys = ["living", "kitchen", "bedroom", "garden"] as const;
@@ -47,6 +47,11 @@ export type House = {
   towelRail: boolean; // havlupan sıcak mı
   nightPath: boolean; // yatağın altındaki gece ışığı
   leak: boolean; // teknik odada su kaçağı var mı
+  kidsBlind: boolean; // çocuk odasının storu inik mi
+  studyBlind: boolean; // çalışma odasının storu inik mi
+  lullaby: boolean; // çocuk odasındaki hoparlör ninni çalıyor mu
+  monitor: boolean; // çalışma odasındaki ekran açık mı
+  patioHeater: boolean; // kameriyenin ısıtıcısı yanıyor mu
   carOut: null | CarKey; // yolda olan araba
   myCar: CarKey; // otoparkta seçili araba
 };
@@ -55,7 +60,8 @@ export const carKeys = ["suv", "sport", "sedan"] as const;
 export type CarKey = (typeof carKeys)[number];
 
 // Dokununca yalnız açılıp kapanan eşyalar
-export type ToggleKey = "hob" | "shower" | "towelRail" | "nightPath" | "leak" | "grid" | "car";
+export type ToggleKey = "hob" | "shower" | "towelRail" | "nightPath" | "leak" | "grid" | "car" | BlindKey | "lullaby" | "monitor" | "patioHeater";
+export type BlindKey = "kidsBlind" | "studyBlind";
 
 // Robotun hâli: yuvasında, çalışıyor ya da duraklatıldı
 export type Robot = "dock" | "running" | "paused";
@@ -72,16 +78,21 @@ export const allOff: House["lamps"] = {
   utility: 0,
   bath: 0,
   bedside: 0,
+  kids: 0,
+  kidsNight: 0,
+  study: 0,
+  desk: 0,
 };
 
 // Sahnenin değiştirmediği şeyler: saat, hava, şebeke, arabalar, pencere, su kaçağı ve çamaşır (yarıda kesilmez)
 type SceneHouse = Omit<
   House,
-  "lamp" | "curtain" | "window" | "alarm" | "camera" | "hour" | "cloud" | "grid" | "car" | "washer" | "bell" | "leak" | "carOut" | "myCar"
->;
+  "lamp" | "curtain" | "window" | "alarm" | "camera" | "hour" | "cloud" | "grid" | "car" | "washer" | "bell" | "leak" | "carOut" | "myCar" | BlindKey
+> &
+  Partial<Pick<House, BlindKey>>; // stor yazılmazsa sahne ona dokunmaz
 
 // Her sahnede kapanan eşyalar: ocak ve su açık unutulmaz
-const resting = { hob: false, shower: false, towelRail: false, nightPath: false };
+const resting = { hob: false, shower: false, towelRail: false, nightPath: false, lullaby: false, monitor: false, patioHeater: false };
 
 // Sahne: tek dokunuşla değişen her şey. Bir cihaz yazılmazsa TypeScript hata verir,
 // böylece "İyi geceler" deyince açık kalan bir şey olmaz.
@@ -148,6 +159,8 @@ export const scenes: Record<SceneKey, SceneHouse> = {
     music: false,
     volume: 20,
     lens: false,
+    kidsBlind: true,
+    studyBlind: true,
     ...resting,
   },
   // Ev boşken süpürge çıkar, iç kameraların kapağı açılır
@@ -165,6 +178,8 @@ export const scenes: Record<SceneKey, SceneHouse> = {
     music: false,
     volume: 40,
     lens: true,
+    kidsBlind: true,
+    studyBlind: true,
     ...resting,
   },
 };
@@ -196,6 +211,8 @@ export const startHouse: House = {
   washer: false,
   bell: false,
   ...resting,
+  kidsBlind: false,
+  studyBlind: false,
   leak: false,
   carOut: null,
   myCar: "sport",

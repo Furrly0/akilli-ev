@@ -29,10 +29,14 @@ export function readThing(control: Control, house: House, t: HouseTexts): ThingS
       // Kaçak ve kesinti yanlışlıkla başlamasın: dokununca yalnız ayarı açılır. Batarya, şebeke kesilince çalışır.
       if (toggle === "leak") return { on, status: t.tour.status[on ? "leak" : "dry"] };
       if (toggle === "grid") return { on: !on, status: t.tour.status[on ? "gridOn" : "gridOff"] };
+      if (toggle === "kidsBlind" || toggle === "studyBlind") {
+        return { on, status: t.tour.status[on ? "blindDown" : "blindUp"], press: (now) => ({ [toggle]: !now[toggle] }) };
+      }
       const status = toggle === "car" ? t.tour.status[on ? "charging" : "unplugged"] : word(on);
       return { on, status, press: (now) => ({ [toggle]: !now[toggle] }) };
     }
     case "heat":
+      if (control.byWindow && house.window) return { on: false, status: t.tour.status.windowOpen };
       return { on: house.heat > 19, status: `${house.heat}°` };
     case "lock":
       return { on: house.locked, status: house.locked ? t.summary.locked : t.summary.open };

@@ -67,8 +67,8 @@ export function useAutomation() {
     const saved = before.current;
     if (saved && running) restore(saved);
     else if (saved) {
-      const { leak, grid, bell, guard, alarm } = saved;
-      change({ leak, grid, bell, guard, alarm });
+      const { leak, grid, bell, guard, lens, alarm } = saved;
+      change({ leak, grid, bell, guard, lens, alarm });
     }
     clear();
   }
