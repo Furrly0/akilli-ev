@@ -115,14 +115,17 @@ export function EnergyLayer({ t }: { t: HouseTexts }) {
         on={house.oven && house.grid}
         onPress={() => pressBig({ oven: !house.oven })}
       />
-      <Spot
-        x={1000}
-        y={680}
-        icon={Car}
-        label={t.energy.car}
-        on={house.car && house.grid}
-        onPress={() => pressBig({ car: !house.car })}
-      />
+      {/* Araba yoldaysa otoparkta dokunulacak bir şey yok */}
+      {house.carOut !== house.myCar && (
+        <Spot
+          x={1000}
+          y={680}
+          icon={Car}
+          label={t.energy.car}
+          on={house.car && house.grid}
+          onPress={() => pressBig({ car: !house.car })}
+        />
+      )}
       <span
         aria-hidden="true"
         className="pointer-events-none absolute top-[90%] right-[14%] -translate-y-1/2 rounded-full bg-dark px-2 py-0.5 text-xs font-semibold text-on-dark"

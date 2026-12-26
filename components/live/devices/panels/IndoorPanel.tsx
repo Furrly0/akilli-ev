@@ -1,15 +1,19 @@
 "use client";
 
 import { EyeOff } from "lucide-react";
-import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useHouse } from "../../HouseProvider";
 import type { HouseTexts } from "../../texts";
+import { PhotoLayers } from "../../tour/PhotoLayers";
+import { livingCurtain, photos } from "../../tour/photos";
+import type { Layer } from "../../tour/types";
+import { HallVisual } from "../../tour/visuals/HallVisual";
+import { LivingVisual } from "../../tour/visuals/LivingVisual";
 
-// İki kamera: görüntüsü ve baktığı yeri aydınlatan lambalar
+// İki kamera, gezintideki odaların kendisine bakar: lamba, perde, televizyon ve kapı orada nasılsa burada da öyle
 const cameras = {
-  living: { src: "/gorseller/kamera-salon.webp", lamps: ["living"] },
-  entry: { src: "/gorseller/kamera-giris.webp", lamps: ["hall", "kitchen"] },
+  living: { ...photos("living"), lamp: "living", layers: livingCurtain, Visual: LivingVisual },
+  entry: { ...photos("hall"), lamp: "hall", layers: [] as Layer[], Visual: HallVisual },
 } as const;
 const cameraKeys = ["living", "entry"] as const;
 type CameraKey = (typeof cameraKeys)[number];
@@ -21,13 +25,13 @@ const slats = "repeating-linear-gradient(var(--secondary) 0 12px, var(--muted) 1
 export function IndoorPanel({ t, first = "living" }: { t: HouseTexts; first?: CameraKey }) {
   const { house, change } = useHouse();
   const [camera, setCamera] = useState<CameraKey>(first);
-  const { src, lamps } = cameras[camera];
+  const { dark, lit, lamp, layers, Visual } = cameras[camera];
 
-  // Görüntü evin o anki hâli: lamba yanıyorsa renkli, sönükse gece görüşü gibi gri ve loş
-  const level = Math.max(...lamps.map((lamp) => house.lamps[lamp]));
+  // Lamba yanıyorsa görüntü renkli, sönükse gece görüşü gibi gri ve biraz açılmış
+  const level = house.lamps[lamp];
   const tvLight = camera === "living" && house.tv !== "off";
   const gray = level > 0 ? 0 : tvLight ? 0.7 : 1;
-  const brightness = level > 0 ? 0.6 + level * 0.004 : 0.5;
+  const brightness = level > 0 ? 1 : 1.35;
 
   return (
     <div className="grid gap-3">
@@ -49,21 +53,15 @@ export function IndoorPanel({ t, first = "living" }: { t: HouseTexts; first?: Ca
 
       <div className="relative aspect-video overflow-hidden rounded-button bg-dark">
         <div aria-hidden={!house.lens} className="absolute inset-0">
-          <Image
-            key={src}
-            src={src}
-            alt={t.indoor.imageAlt[camera]}
-            fill
-            sizes="360px"
-            className="object-cover transition-[filter] duration-500"
-            style={{ filter: `grayscale(${gray}) brightness(${brightness}) contrast(${level > 0 ? 1 : 1.15})` }}
-          />
-          {/* Televizyonun odaya vuran soluk ışığı */}
+          {/* Tavandan bakıyormuş gibi: kadraj biraz yakın, zemine doğru */}
           <div
-            className={`absolute inset-0 bg-radial-[at_50%_100%] from-secondary/45 to-transparent to-75% mix-blend-screen transition-opacity duration-500 ${
-              tvLight ? "opacity-100" : "opacity-0"
-            }`}
-          />
+            key={camera}
+            className="absolute inset-0 origin-[50%_85%] scale-112 transition-[filter] duration-500"
+            style={{ filter: `grayscale(${gray}) brightness(${brightness})` }}
+          >
+            <PhotoLayers dark={dark} lit={lit} lamp={lamp} layers={layers} alt={t.indoor.imageAlt[camera]} />
+            <Visual />
+          </div>
           <p className="absolute inset-x-2 top-2 flex justify-between text-xs font-semibold text-on-dark">
             <span className="flex items-center gap-1.5 rounded-full bg-dark/80 px-2 py-0.5">
               <span className="size-2 rounded-full bg-accent" />

@@ -84,7 +84,7 @@ export function readDevice(key: DeviceKey, house: House, t: HouseTexts["devices"
       return { on: house.oven, status: house.oven ? t.heating : t.off, press: { oven: !house.oven } };
     case "washer":
       return { on: house.washer, status: house.washer ? t.washing : t.ready, press: { washer: !house.washer } };
-    default: // termostat
-      return { on: house.heat > 19, status: `${house.heat}°`, press: { heat: house.heat > 19 ? 18 : 22 } };
+    default: // termostat: dokununca derece değişmez, yalnız ayarı açılır
+      return { on: house.heat > 19, status: `${house.heat}°`, press: {} };
   }
 }

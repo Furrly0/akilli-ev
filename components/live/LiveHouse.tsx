@@ -14,7 +14,7 @@ import { useHouse } from "./HouseProvider";
 import { HouseTablet, sceneIcons, useTablet } from "./HouseTablet";
 import { LightLayer } from "./light/LightLayer";
 import { SecurityLayer } from "./security/SecurityLayer";
-import { sceneKeys } from "./state";
+import { sceneKeys, type RoomKey } from "./state";
 import type { HouseTexts } from "./texts";
 import type { StopKey } from "./tour/types";
 
@@ -36,6 +36,7 @@ const photoSizes = "(min-width: 1280px) 792px, (min-width: 1024px) 64vw, (min-wi
 
 export function LiveHouse({ t }: { t: HouseTexts }) {
   const [mode, setMode] = useState<"manage" | "walk">("manage");
+  const [start, setStart] = useState<StopKey>("living"); // gezinti hangi odadan başlar
   const visited = useRef(new Set<StopKey>()); // gezilen odalar: ışık yalnız ilk girişte karşılar
 
   return (
@@ -54,7 +55,10 @@ export function LiveHouse({ t }: { t: HouseTexts }) {
               key={key}
               type="button"
               aria-pressed={key === mode}
-              onClick={() => setMode(key)}
+              onClick={() => {
+                setStart("living");
+                setMode(key);
+              }}
               className={`flex min-h-12 items-center justify-center gap-2 rounded-button px-3 font-semibold transition active:scale-97 md:px-5 ${
                 key === mode ? "bg-primary text-on-primary" : "hover:bg-secondary"
               }`}
@@ -72,17 +76,23 @@ export function LiveHouse({ t }: { t: HouseTexts }) {
 
       {mode === "walk" ? (
         <div className="mt-4">
-          <TourMode t={t} visited={visited} />
+          <TourMode t={t} visited={visited} start={start} />
         </div>
       ) : (
-        <ManageMode t={t} />
+        <ManageMode
+          t={t}
+          onWalk={(room) => {
+            setStart(room);
+            setMode("walk");
+          }}
+        />
       )}
     </section>
   );
 }
 
 // "Evi yönet": solda evin tamamı, sağda duvar tableti
-function ManageMode({ t }: { t: HouseTexts }) {
+function ManageMode({ t, onWalk }: { t: HouseTexts; onWalk: (room: RoomKey) => void }) {
   const { house, playScene } = useHouse();
   const tablet = useTablet(t);
   const { system, room, message, openRoom, pressDevice } = tablet;
@@ -111,14 +121,25 @@ function ManageMode({ t }: { t: HouseTexts }) {
               )}
             </HousePhoto>
             {room && (
-              <button
-                type="button"
-                onClick={() => openRoom(null)}
-                className="absolute bottom-3 left-3 flex min-h-11 items-center gap-2 rounded-button bg-dark/80 px-4 font-semibold text-on-dark hover:bg-dark"
-              >
-                <ArrowLeft aria-hidden="true" className="size-5" />
-                {t.devices.whole}
-              </button>
+              <div className="absolute inset-x-3 bottom-3 flex flex-wrap justify-between gap-2 font-semibold">
+                <button
+                  type="button"
+                  onClick={() => openRoom(null)}
+                  className="flex min-h-11 items-center gap-2 rounded-button bg-dark/80 px-4 text-on-dark hover:bg-dark"
+                >
+                  <ArrowLeft aria-hidden="true" className="size-5" />
+                  {t.devices.whole}
+                </button>
+                {/* Seçili odanın içine girer: gezinti o odadan başlar */}
+                <button
+                  type="button"
+                  onClick={() => onWalk(room)}
+                  className="flex min-h-11 items-center gap-2 rounded-button bg-accent px-4 text-dark hover:bg-surface"
+                >
+                  <Footprints aria-hidden="true" className="size-5" />
+                  {t.tour.modes.enter}
+                </button>
+              </div>
             )}
           </div>
 

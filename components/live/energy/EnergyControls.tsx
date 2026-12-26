@@ -8,19 +8,22 @@ import { Slider } from "../Slider";
 import type { HouseTexts } from "../texts";
 import { getPower } from "./power";
 
+const startLevel = 46; // "Bir Gün" sayfasındaki arabayla aynı doluluk (%)
+
 // Tabletteki enerji ayarları: saat, şebeke, araba ve canlı özet
 export function EnergyControls({ t }: { t: HouseTexts }) {
   const { house, change } = useHouse();
-  const [carLevel, setCarLevel] = useState(40); // arabanın doluluğu (%)
+  const [carLevel, setCarLevel] = useState(startLevel); // arabanın doluluğu (%)
   const power = getPower(house);
   const charging = power.car > 0;
+  const away = house.carOut === house.myCar; // yoldaki araba şarj edilemez
 
   // Araba şarjdayken doluluk artar; yavaşlayınca daha seyrek artar, dolunca şarj biter
   useEffect(() => {
     if (!charging) return;
     const timer = setTimeout(
       () => {
-        const next = carLevel >= 100 ? 40 : carLevel + 1; // dolu araba yeniden takılırsa gösterim baştan başlar
+        const next = carLevel >= 100 ? startLevel : carLevel + 1; // dolu araba yeniden takılırsa gösterim baştan başlar
         setCarLevel(next);
         if (next === 100) change({ car: false });
       },
@@ -30,7 +33,9 @@ export function EnergyControls({ t }: { t: HouseTexts }) {
   });
 
   const time = `${String(Math.floor(house.hour)).padStart(2, "0")}${t.energy.timeMark}${house.hour % 1 ? "30" : "00"}`;
-  const carState = !house.grid
+  const carState = away
+    ? t.energy.carAway
+    : !house.grid
     ? t.energy.carOutage
     : power.slowed
       ? t.energy.carSlowed
@@ -78,10 +83,10 @@ export function EnergyControls({ t }: { t: HouseTexts }) {
         type="button"
         role="switch"
         aria-checked={house.car && house.grid}
-        aria-disabled={!house.grid}
+        aria-disabled={!house.grid || away}
         aria-label={t.energy.car}
         aria-describedby="car-state"
-        onClick={() => house.grid && change({ car: !house.car })}
+        onClick={() => house.grid && !away && change({ car: !house.car })}
         className="rounded-card bg-bg p-4 text-left aria-disabled:cursor-not-allowed"
       >
         <span className="flex items-center gap-3">

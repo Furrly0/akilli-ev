@@ -83,13 +83,14 @@ export function SecurityControls({ t }: { t: HouseTexts }) {
 
       <div ref={guardGroup} tabIndex={-1} role="group" aria-label={text.guardTitle}>
         <div className="grid grid-cols-2 gap-1 rounded-button bg-bg p-1">
+          {/* İç kameraların kapağı da uyar: evdeyken kapalı, dışarıdayken açık */}
           {(["home", "away"] as const).map((key) => (
             <button
               key={key}
               type="button"
               aria-pressed={house.guard === key}
               onClick={() =>
-                key === "home" ? change({ guard: "home", alarm: null }) : leave(() => change({ guard: "away" }))
+                key === "home" ? change({ guard: "home", alarm: null, lens: false }) : leave(() => change({ guard: "away", lens: true }))
               }
               className={`min-h-11 rounded-small font-semibold transition-colors ${
                 house.guard === key ? "bg-primary text-on-primary" : "hover:bg-secondary"

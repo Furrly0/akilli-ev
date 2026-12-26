@@ -9,9 +9,13 @@ import { usePopup } from "./usePopup";
 
 // Bahçe kamerasının tablette büyüyen küçük görüntüsü
 export function CameraView({ t }: { t: HouseTexts }) {
-  const { change } = useHouse();
+  const { house, change } = useHouse();
   const close = () => change({ camera: false });
   const closeButton = usePopup(close);
+
+  // Ev fotoğrafında akşam: bahçe ışığı yanıyorsa görüntü loş ve renkli, sönükse gece görüşü gibi gri
+  const lit = house.lamps.garden > 0 || house.lamps.pool > 0;
+  const filter = lit ? "brightness(0.7) saturate(0.8)" : "grayscale(1) brightness(0.45) contrast(1.15)";
 
   return (
     <motion.div
@@ -22,7 +26,7 @@ export function CameraView({ t }: { t: HouseTexts }) {
       transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       className="relative aspect-video overflow-hidden rounded-card bg-dark"
     >
-      <Image src="/gorseller/sistem-kamera.webp" alt={t.security.cameraAlt} fill sizes="360px" className="object-cover" />
+      <Image src="/gorseller/sistem-kamera.webp" alt={t.security.cameraAlt} fill sizes="360px" className="object-cover transition-[filter] duration-500" style={{ filter }} />
       <button
         ref={closeButton}
         type="button"

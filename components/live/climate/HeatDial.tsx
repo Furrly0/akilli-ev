@@ -5,7 +5,7 @@ import type { PointerEvent } from "react";
 import type { HouseTexts } from "../texts";
 
 const min = 16;
-const max = 28;
+const max = 26; // cihaz ayarındaki ve gezintideki sürgüyle aynı
 const step = 0.5;
 const arc = "M20 120 A100 100 0 0 1 220 120"; // yarım halka: merkez 120,120, yarıçap 100
 const roundButton =

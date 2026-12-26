@@ -57,7 +57,7 @@
       "devices": {
         "solar": {
           "name": "Güneş paneli",
-          "state": "4,2 kW",
+          "state": "4,9 kW",
           "text": "Ürettiği elektriği önce ev kullanır."
         },
         "fridge": {
@@ -125,7 +125,7 @@
       "lights": "Işığı yüzde 15’e kısar",
       "lightsLabel": "Salon ışığı",
       "lightsBefore": "Açık, %60",
-      "lightsFilm": "Açık, %15",
+      "lightsFilm": "Açık, %10",
       "blindsLabel": "Perde",
       "blindsBefore": "Yarı açık",
       "blindsFilm": "Kapalı"
@@ -202,7 +202,7 @@
       "devices": {
         "solar": {
           "name": "Solar panels",
-          "state": "4.2 kW",
+          "state": "4.9 kW",
           "text": "The home uses the power they make first."
         },
         "fridge": {
@@ -270,7 +270,7 @@
       "lights": "Dims the light to 15 percent",
       "lightsLabel": "Living room",
       "lightsBefore": "On, 60%",
-      "lightsFilm": "On, 15%",
+      "lightsFilm": "On, 10%",
       "blindsLabel": "Blinds",
       "blindsBefore": "Half open",
       "blindsFilm": "Closed"

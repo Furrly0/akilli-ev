@@ -2,11 +2,10 @@
 
 import { useHouse } from "./HouseProvider";
 
-// Pencerelerin ev fotoğrafındaki (1074x756) köşeleri. Perde bu şeklin dışına taşmaz;
-// salonda alt kenar kanepenin sırtını izler, böylece perde kanepenin arkasında kalır.
+// Salon penceresinin ev fotoğrafındaki (1074x756) köşeleri. Perde bu şeklin dışına taşmaz;
+// alt kenar kanepenin sırtını izler, böylece perde kanepenin arkasında kalır.
 const windows = [
   { id: "living", lamp: "living", left: 316, right: 426, top: 354, bottom: 432, shape: "316,356 426,364.5 426,413 373,421.5 316,431" },
-  { id: "balcony", lamp: "bedroom", left: 371, right: 397, top: 208, bottom: 295, shape: "371.8,210 396.8,209 396.8,294.5 371.8,294" },
 ] as const;
 
 // Keten rengi: açık zemin + biraz kum tonu; pilelerin arası aynı rengin koyusu
