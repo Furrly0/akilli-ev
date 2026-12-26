@@ -32,10 +32,6 @@
     "text": "Hanea runs lighting, climate, security and energy from one place.",
     "primary": "See the systems",
     "secondary": "Write to us",
-    "imageAlt": "A white two-storey Hanea home by the sea with its front open: living room and kitchen below, bedroom above, solar panels on the roof, a pool and olive trees to the left",
-    "lightLabel": "Kitchen light",
-    "lightValue": "On, 60%",
-    "heatLabel": "Bedroom",
     "statement": "Get on with your day and let the house handle the small jobs.",
     "statementText": "In a home with Hanea, the lights, heating, doors and energy work together. All you have to do is come home.",
     "dayTeaser": {
@@ -76,7 +72,6 @@
     "text": "Hanea takes its name from “hane”, the Turkish word for household. We imagine homes where the lights, the heating and the door look after themselves, so you can simply enjoy being home.",
     "placeTitle": "Eight homes, one road.",
     "placeText": "Hanea Homes is our sample community: eight houses with our system installed. The road through the middle takes you home, then on to the shared car park at the back. Every house has its own garden, pool and solar panels. A walking path and a cycle path follow the shore, steps lead down to the cove, and the playground sits among the trees.",
-    "placeImageAlt": "Hanea Homes from above: eight white houses with solar roofs on both sides of one road by the sea, a stone gate in front, a car park at the back, a cycle path and steps down to the cove on the left, and a playground on the right",
     "rulesTitle": "Three things we never give up",
     "rules": [
       {

@@ -66,7 +66,8 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/oda/carport.avif` | Akıllı Sistemler, "Evde gez": otopark | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); arabalar özgün, marka ve logo yok |
 | `public/gorseller/oda/carport-*-yok.avif`, `carport-*-far.avif` | Akıllı Sistemler, "Evde gez": arabanın yeri boşken ve farları yanarken | Otopark görselinden yapay zekâ ile düzenlendi (Google Flow, Nano Banana 3), yalnız arabanın çevresi kodla kesildi |
 | `public/video/otopark/*.mp4` | Akıllı Sistemler, "Evde gez": arabaların çıkışı ve dönüşü | Otopark görselinden yapay zekâ ile üretildi (Google Flow, Veo); hız, kesim ve ters oynatma FFmpeg ile yapıldı, ses yok |
-| `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi; oyun parkı, merdiven ve bisiklet yolunu da o ekledi (Antigravity, Gemini görsel modeli) |
+| `public/video/ana/araba.mp4`, `ucus.mp4`, `ucus-kucuk.mp4` | Ana sayfa ve Hakkımızda: siteden çıkan araba; ana sayfa: kaydırdıkça eve uçuş | Sitenin kendi görsellerinden yapay zekâ ile üretildi (Google Flow, Veo); parçalar FFmpeg ile birleştirildi, ses yok |
+| `public/gorseller/site-kapali.webp` | Ana sayfa açılışı ve Hakkımızda | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi (Antigravity, Gemini görsel modeli); ilk evin ön cephesi sonradan kapatıldı (Google Flow, Nano Banana 3) |
 | `public/gorseller/paylasim.jpg` | Paylaşım kartı (Open Graph) | `ev-yeni.webp` ile aynı görselden kırpıldı |
 | `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |
 | Site planı çizimi | Ana sayfa, yeşil bölüm | Kodla çizildi (`components/SitePlan.tsx`) |

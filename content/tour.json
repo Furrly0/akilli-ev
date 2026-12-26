@@ -1,12 +1,14 @@
 {
   "tr": {
+    "skip": "Turu geç",
+    "flight": ["Sekiz ev, tek sistem.", "Yol sizi eve götürür."],
     "title": "Hanea evde ne yapar?",
-    "text": "Dört sistem birlikte çalışır. Eve yaklaşın, sırayla bakın.",
+    "text": "Dört sistem birlikte çalışır. İçeri girin, sırayla bakın.",
     "houseAlt": "Ön cephesi açık, iki katlı beyaz Hanea evi: altta salon, merdiven ve mutfak, üstte yatak odası, çatıda güneş panelleri",
     "light": {
       "title": "Işık",
       "text": "Karanlıkta eve girersiniz, sensör sizi görür ve merdiven aydınlanır.",
-      "alt": "Ev sahibi akşam kapıdan giriyor, merdiven basamakları ve tavan lambaları yanıyor",
+      "alt": "Evin giriş holü: tavan lambaları yanıyor, solda yeşil dış kapı, sağda ışıklı ahşap merdiven",
       "devices": [
         { "name": "Hareket sensörü", "state": "Sizi gördü" },
         { "name": "Merdiven ışığı", "state": "Açık" }
@@ -21,7 +23,7 @@
     "security": {
       "title": "Güvenlik",
       "text": "Bahçeyi kamera, kapıya geleni görüntülü zil gösterir.",
-      "alt": "Akşam evin yeşil ön kapısı, yanında görüntülü zil, ev sahibi kapıya yürüyor",
+      "alt": "Görüntülü zilin gördüğü: akşam kapının önünde elinde paketle bekleyen kurye, arkasında bahçe yolu",
       "devices": [
         { "name": "Dış kamera", "state": "Açık" },
         { "name": "Görüntülü zil", "state": "Kapıda biri var" }
@@ -30,7 +32,7 @@
     "energy": {
       "title": "Enerji",
       "text": "Çatı güneşten elektrik üretir, çamaşır makinesi o saatlerde çalışır.",
-      "alt": "Çatıdaki güneş panelleri ve alt kattaki mutfakta çamaşır makinesi",
+      "alt": "Ön cephesi açık evin çatısında güneş panelleri",
       "devices": [
         { "name": "Güneş paneli", "state": "Üretiyor" },
         { "name": "Çamaşır makinesi", "state": "Çalışıyor" }
@@ -40,13 +42,15 @@
     "link": "Sistemleri yakından görün"
   },
   "en": {
+    "skip": "Skip the tour",
+    "flight": ["Eight homes, one system.", "The road takes you home."],
     "title": "What Hanea does at home",
-    "text": "Four systems work together. Step closer and see each one.",
+    "text": "Four systems work together. Step inside and see each one.",
     "houseAlt": "The white two-storey Hanea house with an open front: living room, stairs and kitchen below, bedroom above, solar panels on the roof",
     "light": {
       "title": "Light",
       "text": "You come home in the dark, the sensor sees you and the stairs light up.",
-      "alt": "The owner walks in through the front door in the evening, the stair and ceiling lights are on",
+      "alt": "The entrance hall with its ceiling lights on, the green front door on the left and lit wooden stairs on the right",
       "devices": [
         { "name": "Motion sensor", "state": "Saw you" },
         { "name": "Stair light", "state": "On" }
@@ -61,7 +65,7 @@
     "security": {
       "title": "Security",
       "text": "The camera shows the garden, the video doorbell shows who is at the door.",
-      "alt": "The green front door in the evening with a video doorbell beside it, the owner walking up to it",
+      "alt": "What the video doorbell sees: a courier waiting at the door with a parcel in the evening, the garden path behind",
       "devices": [
         { "name": "Outdoor camera", "state": "On" },
         { "name": "Video doorbell", "state": "Someone is here" }
@@ -70,7 +74,7 @@
     "energy": {
       "title": "Energy",
       "text": "The roof makes electricity, and the washing machine runs while the sun is out.",
-      "alt": "Solar panels on the roof and the washing machine in the kitchen downstairs",
+      "alt": "Solar panels on the roof of the open-fronted house",
       "devices": [
         { "name": "Solar panels", "state": "Producing" },
         { "name": "Washing machine", "state": "Running" }

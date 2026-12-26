@@ -7,6 +7,9 @@ const base =
 const variants = {
   primary: "bg-primary text-on-primary hover:bg-primary-hover",
   secondary: "border border-primary text-primary hover:bg-secondary",
+  // Koyu zemin ya da fotoğraf üstünde
+  light: "bg-surface text-text hover:bg-secondary",
+  lightOutline: "border border-on-dark text-on-dark hover:bg-on-dark hover:text-text",
 };
 
 const disabledStyle =

@@ -1,14 +1,14 @@
 /*
-  Ev turunun iki hâli var:
-  1) Tur: fotoğraf ekranda yapışık kalır, kaydırdıkça kamera ilerler.
+  Açılış ve ev turunun iki hâli var:
+  1) Tur: sahne ekranda yapışık kalır, kaydırdıkça eve uçulur, sonra kamera evin içinde ilerler.
   2) Liste: JavaScript yoksa, hareket azaltma açıksa ya da ekran çok alçaksa duraklar alt alta durur.
 */
 
 /* 1) Tur */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (height >= 34rem) {
-  /* Bölüm uzun, sahne bir ekran: aradaki fark turun kaydırma payıdır (yaklaşık 5 ekran) */
+  /* Bölüm uzun, sahne bir ekran: aradaki fark kaydırma payıdır (uçuş 2,5 ekran, tur 5 ekran) */
   .tour {
-    height: 600svh;
+    height: 850svh;
   }
 
   /* svh: telefonda adres çubuğu açılıp kapanınca boy değişmez. 4.5rem üst menünün boyu */
@@ -67,6 +67,32 @@
     overflow: hidden;
   }
 
+  /* Uçuş, tur görsellerinin üstünde durur; bitince silinir ve altından aynı kadrajdaki ev çıkar */
+  .flight,
+  .aerial,
+  .flightClip {
+    position: absolute;
+    inset: 0;
+  }
+
+  .flight {
+    pointer-events: none;
+  }
+
+  .aerial button {
+    pointer-events: auto;
+  }
+
+  .shade {
+    display: none;
+  }
+
+  .skip {
+    position: absolute;
+    left: 0.25rem;
+    bottom: 0.25rem;
+  }
+
   /* Bütün yazılar aynı yerde üst üste durur, her an yalnız biri görünür */
   .caption {
     position: absolute;
@@ -112,7 +138,27 @@
       width: 28vw;
     }
 
-    /* İlk ve son yazı fotoğrafın açık gökyüzünde durur, bu yüzden koyu renktir */
+    .hero {
+      inset: 1.75rem 4vw auto;
+      width: auto;
+    }
+
+    /* Yazının arkasındaki gökyüzü ve denizi koyulaştırır, evlere varmadan biter */
+    .shade {
+      display: block;
+      position: absolute;
+      inset: 0 0 auto;
+      height: 38%;
+      background: linear-gradient(var(--dark), transparent);
+      pointer-events: none;
+    }
+
+    /* Panel gelince ilerleme çizgisinin altında kalır */
+    .skip {
+      left: calc(4vw - 1rem);
+    }
+
+    /* Gökyüzündeki yazılar fotoğrafın açık yerinde durur; bu yüzden koyu renktir */
     .onSky {
       top: 6%;
       color: var(--text);
@@ -143,12 +189,39 @@
   .closeUp,
   .dot,
   .panel,
-  .progress {
+  .progress,
+  .flightClip,
+  .flightLine,
+  .shade,
+  .skip {
     display: none;
+  }
+
+  /* Önce yukarıdan fotoğraf, sonra açılış yazısı, sonra ev ve duraklar */
+  .stage {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .photos {
+    display: contents;
+  }
+
+  .flight {
+    order: -2;
+  }
+
+  .hero {
+    order: -1;
+  }
+
+  .aerial {
+    height: min(56.25vw, 80svh);
   }
 
   /* Motion'un tur için yazdığı saydamlık ve kayma listede geçersizdir */
   .film,
+  .aerial,
   .caption,
   .state {
     opacity: 1 !important;
@@ -157,6 +230,7 @@
 
   .link {
     pointer-events: auto !important;
+    visibility: visible !important;
   }
 
   .listPhoto {
