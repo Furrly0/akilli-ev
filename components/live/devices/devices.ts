@@ -78,7 +78,7 @@ export function readDevice(key: DeviceKey, house: House, t: HouseTexts["devices"
       return { on: house.lens, status: house.lens ? t.lensOpen : t.lensClosed, press: { lens: !house.lens } };
     case "curtain": {
       const open = house.curtainGoal < 50;
-      return { on: open, status: open ? t.on : t.closed, press: { curtainGoal: open ? 100 : 0 } };
+      return { on: open, status: open ? t.open : t.closed, press: { curtainGoal: open ? 100 : 0 } };
     }
     case "oven":
       return { on: house.oven, status: house.oven ? t.heating : t.off, press: { oven: !house.oven } };

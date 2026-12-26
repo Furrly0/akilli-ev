@@ -43,6 +43,7 @@
       "washing": "Yıkıyor",
       "ready": "Boşta",
       "heating": "Çalışıyor",
+      "open": "Açık",
       "closed": "Kapalı"
     },
     "openCount": "{n} eşya açık",
@@ -93,6 +94,7 @@
       "washing": "Washing",
       "ready": "Idle",
       "heating": "On",
+      "open": "Open",
       "closed": "Closed"
     },
     "openCount": "{n} on",
