@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { Curtain } from "./Curtain";
 import { DeviceVisuals } from "./devices/DeviceVisuals";
 import { useHouse } from "./HouseProvider";
-import { lampKeys, type RoomKey } from "./state";
+import { photoLamps, type RoomKey } from "./state";
 
 // Kamera odaya yaklaşınca görünen alan: fotoğrafta (1074x756) sol, üst ve genişlik
 const views: Record<RoomKey, [left: number, top: number, width: number]> = {
@@ -60,7 +60,7 @@ export function HousePhoto({
         style={camera}
       >
         <Image src="/gorseller/ev-aksam.webp" alt={alt} fill preload={eager} sizes={sizes} className="object-cover" />
-        {lampKeys.map((key, index) => (
+        {photoLamps.map((key, index) => (
           <Image
             key={key}
             src={`/gorseller/isik-${key}.webp`}

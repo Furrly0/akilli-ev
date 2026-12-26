@@ -3,11 +3,11 @@
 import { Lightbulb, LightbulbOff } from "lucide-react";
 import { useHouse } from "../HouseProvider";
 import { Spot } from "../Spot";
-import { lampKeys, type LampKey } from "../state";
+import { photoLamps } from "../state";
 import type { HouseTexts } from "../texts";
 
 // Lambaların ev fotoğrafındaki yerleri
-const places: Record<LampKey, { x: number; y: number }> = {
+const places: Record<(typeof photoLamps)[number], { x: number; y: number }> = {
   living: { x: 420, y: 400 },
   kitchen: { x: 855, y: 412 },
   stairs: { x: 632, y: 430 },
@@ -19,7 +19,7 @@ const places: Record<LampKey, { x: number; y: number }> = {
 export function LightLayer({ t }: { t: HouseTexts }) {
   const { house, setLamp } = useHouse();
 
-  return lampKeys.map((key) => {
+  return photoLamps.map((key) => {
     const on = house.lamps[key] > 0;
     return (
       <Spot

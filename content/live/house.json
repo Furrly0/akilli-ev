@@ -17,7 +17,11 @@
         "stairs": "Merdiven ışığı",
         "bedroom": "Yatak odası ışığı",
         "pool": "Havuz ışığı",
-        "garden": "Bahçe yolu ışığı"
+        "garden": "Bahçe yolu ışığı",
+        "hall": "Hol ışığı",
+        "utility": "Teknik oda ışığı",
+        "bath": "Banyo ışığı",
+        "bedside": "Başucu lambası"
       },
       "level": "Parlaklık",
       "percent": "%{n}",
@@ -46,7 +50,11 @@
         "stairs": "Stairs light",
         "bedroom": "Bedroom light",
         "pool": "Pool light",
-        "garden": "Garden path light"
+        "garden": "Garden path light",
+        "hall": "Hall light",
+        "utility": "Utility room light",
+        "bath": "Bathroom light",
+        "bedside": "Bedside lamp"
       },
       "level": "Brightness",
       "percent": "{n}%",

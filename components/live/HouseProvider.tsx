@@ -7,10 +7,13 @@ import { scenes, startHouse, type House, type LampKey, type SceneKey } from "./s
 type HouseControl = {
   house: House;
   wave: boolean; // sahne çalışırken ışıklar sırayla değişir
-  change: (part: Partial<House>) => void;
+  change: (part: Change) => void;
   setLamp: (key: LampKey, level: number) => void;
   playScene: (key: SceneKey) => void;
 };
+
+// Evde ne değişecek: hazır değerler ya da evin son hâline bakan bir fonksiyon
+export type Change = Partial<House> | ((house: House) => Partial<House>);
 
 const HouseContext = createContext<HouseControl | null>(null);
 
@@ -20,6 +23,14 @@ function withAlarm(before: House, after: House): House {
   if (after.guard === "home") return { ...after, alarm: null };
   const windowOpened = after.window && (!before.window || before.guard === "home");
   return windowOpened ? { ...after, alarm: "window" } : after;
+}
+
+// Eşyalar birbirini etkiler: su kaçağı varken su akmaz, yoldaki araba şarj olmaz
+function withRules(before: House, after: House): House {
+  const safe = withAlarm(before, after);
+  if (safe.leak) return { ...safe, shower: false, washer: false };
+  if (safe.carOut === safe.myCar) return { ...safe, car: false };
+  return safe;
 }
 
 export function HouseProvider({ children }: { children: ReactNode }) {
@@ -38,9 +49,9 @@ export function HouseProvider({ children }: { children: ReactNode }) {
     return () => clearTimeout(timer);
   }, [curtain, curtainGoal, reducedMotion]);
 
-  function change(part: Partial<House>) {
+  function change(part: Change) {
     setWave(false);
-    setHouse((now) => withAlarm(now, { ...now, ...part }));
+    setHouse((now) => withRules(now, { ...now, ...(typeof part === "function" ? part(now) : part) }));
   }
 
   function setLamp(key: LampKey, level: number) {
@@ -50,7 +61,7 @@ export function HouseProvider({ children }: { children: ReactNode }) {
 
   function playScene(key: SceneKey) {
     setWave(true);
-    setHouse((now) => withAlarm(now, { ...now, ...scenes[key] }));
+    setHouse((now) => withRules(now, { ...now, ...scenes[key] }));
   }
 
   return <HouseContext value={{ house, wave, change, setLamp, playScene }}>{children}</HouseContext>;
