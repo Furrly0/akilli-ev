@@ -1,7 +1,7 @@
 "use client";
 
 import { animate, useMotionValue, useReducedMotion } from "motion/react";
-import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useState, type RefObject } from "react";
 import { useHouse } from "../HouseProvider";
 import { rooms } from "./rooms";
 import { stopKeys, type Door, type StopKey } from "./types";
@@ -16,15 +16,14 @@ function neighbours(stop: StopKey) {
   return near.filter((key) => key !== undefined);
 }
 
-// Gezinti: hangi odadayız, hangi odadan çıkıyoruz. onLeave her çıkışta bir kez çalışır.
-export function useTour(onLeave: () => void) {
+// Gezinti: hangi odadayız, hangi odadan çıkıyoruz. visited: girilen odalar. onLeave her çıkışta bir kez çalışır.
+export function useTour(visited: RefObject<Set<StopKey>>, onLeave: () => void) {
   const { house, setLamp } = useHouse();
   const still = useReducedMotion() ?? false;
   const [at, setAt] = useState<StopKey>(firstStop);
   const [trip, setTrip] = useState<{ from: StopKey; x: number; y: number } | null>(null); // x, y: yaklaşılan kapı (%)
   const [moved, setMoved] = useState(false);
   const progress = useMotionValue(1); // geçişin neresindeyiz: 0 yeni başladı, 1 vardık
-  const visited = useRef(new Set<StopKey>());
 
   function goTo(to: StopKey, door?: Door, remember = true) {
     if (to === at) return setTrip(null); // aynı odaya ikinci basış geçişi bitirir

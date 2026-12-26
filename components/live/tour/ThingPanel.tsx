@@ -4,6 +4,7 @@ import { BellOff, BellRing, Lock, LockOpen } from "lucide-react";
 import { useState } from "react";
 import { Switch } from "@/components/systems/Switch";
 import { DevicePanel } from "../devices/DevicePanel";
+import { IndoorPanel } from "../devices/panels/IndoorPanel";
 import { DoorScene } from "../devices/visuals/DoorScene";
 import { useHouse } from "../HouseProvider";
 import { UnlockConfirm } from "../security/UnlockConfirm";
@@ -20,6 +21,14 @@ const mainButton =
 export function ThingPanel({ t, control }: { t: HouseTexts; control: Control }) {
   const { house, change } = useHouse();
 
+  // Evin izin vermediği an ayar yerine nedeni yazar: yoldaki araba şarj olmaz, kaçak varken su akmaz
+  const key = control.kind === "toggle" ? control.toggle : control.kind === "device" ? control.device : null;
+  const reason =
+    key === "car" && house.carOut === house.myCar ? t.tour.cars.away.replace("{car}", t.tour.cars[house.myCar])
+    : (key === "shower" || key === "washer") && house.leak ? t.tour.status.leak
+    : null;
+  if (reason) return <p className="rounded-button bg-bg p-4 font-semibold">{reason}</p>;
+
   switch (control.kind) {
     case "lamp":
       return <LampControl t={t} lamp={control.lamp} />;
@@ -27,7 +36,8 @@ export function ThingPanel({ t, control }: { t: HouseTexts; control: Control }) 
       if (control.device === "curtain") return <DevicePanel t={t} device="curtain" />;
       return (
         <div className="rounded-button bg-bg p-3">
-          <DevicePanel t={t} device={control.device} />
+          {/* Holdeki kamera girişe bakar */}
+          {control.device === "indoor" ? <IndoorPanel t={t} first="entry" /> : <DevicePanel t={t} device={control.device} />}
         </div>
       );
     case "toggle":
@@ -73,18 +83,11 @@ function LampControl({ t, lamp }: { t: HouseTexts; lamp: LampKey }) {
 
 function ToggleControl({ t, toggle }: { t: HouseTexts; toggle: ToggleKey }) {
   const { house, change } = useHouse();
-  const { on, status } = readThing({ kind: "toggle", toggle }, house, t);
-
-  // Evin izin vermediği an anahtar yerine nedeni yazar: yoldaki araba şarj olmaz, kaçak varken su akmaz
-  const reason =
-    toggle === "car" && house.carOut === house.myCar ? t.tour.cars.away.replace("{car}", t.tour.cars[house.myCar])
-    : toggle === "shower" && house.leak ? t.tour.status.leak
-    : null;
-  if (reason) return <p className="rounded-button bg-bg p-4 font-semibold">{reason}</p>;
+  const { status } = readThing({ kind: "toggle", toggle }, house, t);
 
   return (
     <div className="rounded-button bg-bg px-4 py-1">
-      <Switch label={t.tour.toggles[toggle]} on={on} stateText={status} onChange={(next) => change({ [toggle]: next })} />
+      <Switch label={t.tour.toggles[toggle]} on={house[toggle]} stateText={status} onChange={(next) => change({ [toggle]: next })} />
     </div>
   );
 }

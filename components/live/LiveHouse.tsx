@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Footprints, SlidersHorizontal } from "lucide-react";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ClimateLayer } from "./climate/ClimateLayer";
 import { devices } from "./devices/devices";
 import { DevicesLayer } from "./devices/DevicesLayer";
@@ -16,6 +16,7 @@ import { LightLayer } from "./light/LightLayer";
 import { SecurityLayer } from "./security/SecurityLayer";
 import { sceneKeys } from "./state";
 import type { HouseTexts } from "./texts";
+import type { StopKey } from "./tour/types";
 
 // Her sistemin evin üstündeki dokunma noktaları (cihazlarınki aşağıda, kamerayla birlikte)
 const layers = { light: LightLayer, climate: ClimateLayer, security: SecurityLayer, energy: EnergyLayer };
@@ -35,6 +36,7 @@ const photoSizes = "(min-width: 1280px) 792px, (min-width: 1024px) 64vw, (min-wi
 
 export function LiveHouse({ t }: { t: HouseTexts }) {
   const [mode, setMode] = useState<"manage" | "walk">("manage");
+  const visited = useRef(new Set<StopKey>()); // gezilen odalar: ışık yalnız ilk girişte karşılar
 
   return (
     <section aria-labelledby="live-title" className="container-site py-12 lg:py-16">
@@ -70,7 +72,7 @@ export function LiveHouse({ t }: { t: HouseTexts }) {
 
       {mode === "walk" ? (
         <div className="mt-4">
-          <TourMode t={t} />
+          <TourMode t={t} visited={visited} />
         </div>
       ) : (
         <ManageMode t={t} />

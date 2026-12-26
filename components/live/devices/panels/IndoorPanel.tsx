@@ -6,23 +6,25 @@ import { useEffect, useState } from "react";
 import { useHouse } from "../../HouseProvider";
 import type { HouseTexts } from "../../texts";
 
-// İki kamera: görüntüsü ve baktığı odanın lambası
+// İki kamera: görüntüsü ve baktığı yeri aydınlatan lambalar
 const cameras = {
-  living: { src: "/gorseller/kamera-salon.webp", lamp: "living" },
-  entry: { src: "/gorseller/kamera-giris.webp", lamp: "kitchen" },
+  living: { src: "/gorseller/kamera-salon.webp", lamps: ["living"] },
+  entry: { src: "/gorseller/kamera-giris.webp", lamps: ["hall", "kitchen"] },
 } as const;
 const cameraKeys = ["living", "entry"] as const;
+type CameraKey = (typeof cameraKeys)[number];
 
 // Panjurun yatay çıtaları
 const slats = "repeating-linear-gradient(var(--secondary) 0 12px, var(--muted) 12px 13px)";
 
-export function IndoorPanel({ t }: { t: HouseTexts }) {
+// first: ilk açılan kamera
+export function IndoorPanel({ t, first = "living" }: { t: HouseTexts; first?: CameraKey }) {
   const { house, change } = useHouse();
-  const [camera, setCamera] = useState<(typeof cameraKeys)[number]>("living");
-  const { src, lamp } = cameras[camera];
+  const [camera, setCamera] = useState<CameraKey>(first);
+  const { src, lamps } = cameras[camera];
 
   // Görüntü evin o anki hâli: lamba yanıyorsa renkli, sönükse gece görüşü gibi gri ve loş
-  const level = house.lamps[lamp];
+  const level = Math.max(...lamps.map((lamp) => house.lamps[lamp]));
   const tvLight = camera === "living" && house.tv !== "off";
   const gray = level > 0 ? 0 : tvLight ? 0.7 : 1;
   const brightness = level > 0 ? 0.6 + level * 0.004 : 0.5;

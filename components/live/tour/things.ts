@@ -26,12 +26,10 @@ export function readThing(control: Control, house: House, t: HouseTexts): ThingS
     case "toggle": {
       const { toggle } = control;
       const on = house[toggle];
-      // Şebeke ve su kaçağının durumu "açık/kapalı" değil, ne olduğunu söyler
-      const status =
-        toggle === "grid" ? t.tour.status[on ? "gridOn" : "gridOff"]
-        : toggle === "leak" ? t.tour.status[on ? "leak" : "dry"]
-        : toggle === "car" ? t.tour.status[on ? "charging" : "unplugged"]
-        : word(on);
+      // Kaçak ve kesinti yanlışlıkla başlamasın: dokununca yalnız ayarı açılır. Batarya, şebeke kesilince çalışır.
+      if (toggle === "leak") return { on, status: t.tour.status[on ? "leak" : "dry"] };
+      if (toggle === "grid") return { on: !on, status: t.tour.status[on ? "gridOn" : "gridOff"] };
+      const status = toggle === "car" ? t.tour.status[on ? "charging" : "unplugged"] : word(on);
       return { on, status, press: (now) => ({ [toggle]: !now[toggle] }) };
     }
     case "heat":

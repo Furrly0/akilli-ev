@@ -27,9 +27,9 @@ function withAlarm(before: House, after: House): House {
 
 // Eşyalar birbirini etkiler: su kaçağı varken su akmaz, yoldaki araba şarj olmaz
 function withRules(before: House, after: House): House {
-  const safe = withAlarm(before, after);
-  if (safe.leak) return { ...safe, shower: false, washer: false };
-  if (safe.carOut === safe.myCar) return { ...safe, car: false };
+  let safe = withAlarm(before, after);
+  if (safe.leak) safe = { ...safe, shower: false, washer: false };
+  if (safe.carOut === safe.myCar) safe = { ...safe, car: false };
   return safe;
 }
 

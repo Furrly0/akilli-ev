@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import { useHouse } from "../HouseProvider";
 import type { HouseTexts } from "../texts";
 import { automations } from "./automations";
@@ -9,22 +9,20 @@ import { rooms } from "./rooms";
 import { RoomStrip } from "./RoomStrip";
 import { readThing } from "./things";
 import { TourStage } from "./TourStage";
-import type { Thing, ThingKey } from "./types";
+import type { StopKey, Thing, ThingKey } from "./types";
 import { useAutomation } from "./useAutomation";
 import { useTour } from "./useTour";
 
 // "Evde gez": fotoğraf sahnesi, durum satırı, oda şeridi ve odanın paneli
-export default function TourMode({ t }: { t: HouseTexts }) {
+export default function TourMode({ t, visited }: { t: HouseTexts; visited: RefObject<Set<StopKey>> }) {
   const { house, change } = useHouse();
   const automation = useAutomation();
   const [selected, setSelected] = useState<ThingKey | null>(null);
   const stage = useRef<HTMLDivElement>(null);
   const focusStage = () => stage.current?.focus({ preventScroll: true });
 
-  const tour = useTour(() => {
-    // Odadan çıkınca gösteri biter: kaçak, kesinti, zil ve boş ev hâli öbür odaya taşınmaz
-    if (automation.running || automation.done) change({ leak: false, grid: true, bell: false, guard: "home" });
-    automation.stop();
+  const tour = useTour(visited, () => {
+    automation.leave();
     setSelected(null);
     // Basılan kapı kaybolacak: odak sahneye geçer. Şeritten gidildiyse düğmede kalır.
     if (stage.current?.contains(document.activeElement)) focusStage();
@@ -79,7 +77,7 @@ export default function TourMode({ t }: { t: HouseTexts }) {
         {tour.trip ? "" : message}
       </p>
 
-      <RoomStrip t={t} tour={tour} className="self-start max-md:order-last" />
+      <RoomStrip t={t} tour={tour} className="self-start" />
 
       {/* Geniş ekranda panel sahne, durum satırı ve şeritle aynı hizada biter */}
       <div className="min-w-0 lg:relative lg:col-start-2 lg:row-span-3 lg:row-start-1">

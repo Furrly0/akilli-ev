@@ -22,7 +22,7 @@ type Props = {
 
 // Fotoğrafın yanındaki tablet: odanın otomasyonları ve eşyaları, ya da seçilen eşyanın ayarı
 export function RoomPanel({ t, stop, selected, onSelect, automation }: Props) {
-  const { house, change } = useHouse();
+  const { house } = useHouse();
   const panel = useRef<HTMLDivElement>(null);
   const lastThing = useRef<ThingKey | null>(null);
   const thing = rooms[stop].things.find((item) => item.key === selected);
@@ -46,13 +46,6 @@ export function RoomPanel({ t, stop, selected, onSelect, automation }: Props) {
     lastThing.current = selected;
   }, [selected]);
 
-  // Eşyaya dokununca hemen çalışır, ayarı da açılır
-  function pressThing({ key, control }: Thing) {
-    const { press } = readThing(control, house, t);
-    if (press) change(press);
-    onSelect(key);
-  }
-
   return (
     // Geniş ekranda koyu çerçeve sabit durur, uzun liste yalnız beyaz yüzeyin içinde kayar
     <div className="rounded-frame bg-dark p-2 shadow-card lg:h-full lg:p-3">
@@ -73,7 +66,7 @@ export function RoomPanel({ t, stop, selected, onSelect, automation }: Props) {
                       <button
                         type="button"
                         data-thing={item.key}
-                        onClick={() => pressThing(item)}
+                        onClick={() => onSelect(item.key)}
                         className="flex min-h-14 w-full items-center gap-3 rounded-button bg-bg px-3 text-left transition-colors hover:bg-secondary"
                       >
                         <item.Icon aria-hidden="true" className={`size-6 shrink-0 ${on ? "text-primary" : "text-muted"}`} />

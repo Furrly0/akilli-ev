@@ -48,7 +48,7 @@ export function TourStage({ t, tour, selected, focus, busy, onPress, onDoor, onS
   const shown = stopKeys.filter((stop) => stop === at || stop === trip?.from);
 
   return (
-    <div ref={ref} tabIndex={-1} role="group" aria-label={t.tour.stops[at]} className="dark-zone relative md:rounded-card">
+    <div ref={ref} tabIndex={-1} role="group" aria-label={t.tour.stops[at]} className="dark-zone relative max-lg:scroll-mt-20 md:rounded-card">
       <div ref={view} className="overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] md:rounded-card">
         <div className="relative aspect-video w-[max(100%,46svh*16/9)] overflow-hidden bg-dark md:w-full">
           {shown.map((stop) => {
@@ -76,8 +76,10 @@ export function TourStage({ t, tour, selected, focus, busy, onPress, onDoor, onS
       </div>
 
       {trip && (
+        // Klavyede aynı işi Esc yapar; odak, birazdan kaybolacak düğmeye gitmesin
         <button
           type="button"
+          tabIndex={-1}
           onClick={onSkip}
           className="absolute right-3 bottom-3 z-30 flex min-h-11 items-center gap-2 rounded-button bg-dark/80 px-4 font-semibold text-on-dark hover:bg-dark"
         >
