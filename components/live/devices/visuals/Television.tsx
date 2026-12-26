@@ -43,7 +43,7 @@ function TvGlow({ channel, daylight }: { channel: "film" | "game"; daylight: num
       </defs>
       <motion.g style={{ opacity: breath }}>
         <image
-          href="/gorseller/isik-living.webp"
+          href="/gorseller/isik-living.avif"
           width="1074"
           height="756"
           mask={`url(#${id}mask)`}

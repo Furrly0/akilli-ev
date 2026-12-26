@@ -52,11 +52,11 @@ export function HousePhoto({
         className="absolute inset-0 origin-top-left transition-transform duration-700 ease-in-out"
         style={camera}
       >
-        <Image src="/gorseller/ev-aksam.webp" alt={alt} fill preload={eager} sizes={sizes} className="object-cover" />
+        <Image src="/gorseller/ev-aksam.avif" alt={alt} fill preload={eager} sizes={sizes} className="object-cover" />
         {photoLamps.map((key, index) => (
           <Image
             key={key}
-            src={`/gorseller/isik-${key}.webp`}
+            src={`/gorseller/isik-${key}.avif`}
             alt=""
             fill
             sizes={sizes}
@@ -72,7 +72,7 @@ export function HousePhoto({
         {/* Gündüz: saat ilerledikçe silinir, altındaki akşam ve yanan lambalar görünür */}
         {daylight !== undefined && (
           <Image
-            src="/gorseller/ev-gunduz.webp"
+            src="/gorseller/ev-gunduz.avif"
             alt=""
             fill
             loading="eager"
