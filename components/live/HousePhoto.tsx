@@ -1,6 +1,5 @@
 "use client";
 
-import { motion, type MotionValue } from "motion/react";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { Curtain } from "./Curtain";
@@ -26,8 +25,6 @@ type Props = {
   alt: string;
   sizes: string;
   room?: RoomKey | null; // seçilirse kamera bu odaya yaklaşır
-  follow?: { transform: MotionValue<string>; zoom: number }; // gezme modu: kamera karakteri izler
-  shape?: string; // görünen alanın en boy oranı
   daylight?: number; // 0 akşam, 1 gündüz (yalnız enerji sekmesi kullanır)
   eager?: boolean; // sayfanın başındaki ev hemen yüklenir
   children?: ReactNode;
@@ -37,8 +34,6 @@ export function HousePhoto({
   alt,
   sizes,
   room = null,
-  follow,
-  shape = "aspect-[1074/756]",
   daylight,
   eager = false,
   children,
@@ -47,16 +42,14 @@ export function HousePhoto({
   const [left, top, width] = room ? views[room] : [0, 0, 1074];
   const zoom = 1074 / width;
   const camera = {
-    transform: follow?.transform ?? cameraTransform(left, top, zoom),
-    "--zoom": follow?.zoom ?? zoom, // dokunma noktaları bununla ters küçülür, hep 44 px kalır
+    transform: cameraTransform(left, top, zoom),
+    "--zoom": zoom, // dokunma noktaları bununla ters küçülür, hep 44 px kalır
   };
 
   return (
-    <div className={`dark-zone relative overflow-hidden rounded-card bg-dark lg:rounded-frame ${shape}`}>
-      <motion.div
-        className={`absolute inset-x-0 top-0 aspect-[1074/756] origin-top-left ${
-          follow ? "" : "transition-transform duration-700 ease-in-out"
-        }`}
+    <div className="dark-zone relative aspect-[1074/756] overflow-hidden rounded-card bg-dark lg:rounded-frame">
+      <div
+        className="absolute inset-0 origin-top-left transition-transform duration-700 ease-in-out"
         style={camera}
       >
         <Image src="/gorseller/ev-aksam.webp" alt={alt} fill preload={eager} sizes={sizes} className="object-cover" />
@@ -90,7 +83,7 @@ export function HousePhoto({
         )}
         <DeviceVisuals daylight={daylight ?? 0} />
         {children}
-      </motion.div>
+      </div>
     </div>
   );
 }

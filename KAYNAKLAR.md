@@ -9,7 +9,7 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | Claude Code (Opus 5.6, Sonnet) | Planlama, kod yazımı, denetim |
 | Gemini Neon (Antigravity) | Ev görsellerinin üretimi, tasarımda ikinci görüş |
 | Gemini Carbon (Antigravity) | Siteyi ilk kez gören biri gibi eleştirme |
-| Google Flow (Nano Banana 3) | Aracın iç görselinin ve ev sahibi karakterinin üretimi |
+| Google Flow (Nano Banana 3) | Araçların, otoparkın ve evin akşam görsellerinin üretimi |
 
 ## Programlar
 
@@ -61,7 +61,6 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/ev-gunduz.webp`, `ev-aksam.webp`, `isik-*.webp` | Akıllı Sistemler, dokunulan ev | `ev-yeni.webp` evine televizyon, oyun konsolu ve iç kameralar yapay zekâ ile eklendi, robotlar silindi, akşam hâlleri üretildi (Google Flow, Nano Banana 3); her odanın ışığı ayrı katmana kodla kesildi |
 | `public/gorseller/kamera-salon.webp`, `kamera-giris.webp` | Akıllı Sistemler, iç kamera görüntüleri | Aynı evden yapay zekâ ile üretildi (Google Flow, Nano Banana 3) |
 | `public/gorseller/kapi-zili.webp`, `film-karesi.webp` | Akıllı Sistemler, zil kamerası ve televizyondaki film | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); kurye gerçek bir kişi değil |
-| `public/gorseller/karakter/yuru-bos.webp`, `yuru-telefon.webp`, `telefon-al.webp`, `oturan.webp` | Akıllı Sistemler, "Evde gez" modundaki karakter | Yapay zekâ ile üretildi (Google Flow: pozlar Nano Banana 3, hareketler Veo 3.1 Lite); mavi zemini kendi betiğimizle silindi. Gerçek bir kişi değil |
 | `public/gorseller/oda/*.avif` (`carport.avif` dışında) | Akıllı Sistemler, "Evde gez": giriş, salon, mutfak, teknik oda, yatak odası, banyo | Işıklı fotoğraflar ve salonun perdeli, karanlık kareleri yapay zekâ ile üretildi (Gemini Neon, Nano Banana 3); öbür odaların karanlık kareleri kendi betiğimizle hesaplandı |
 | `public/gorseller/oda/carport.avif` | Akıllı Sistemler, "Evde gez": otopark | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); arabalar özgün, marka ve logo yok |
 | `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi; oyun parkı, merdiven ve bisiklet yolunu da o ekledi (Antigravity, Gemini görsel modeli) |

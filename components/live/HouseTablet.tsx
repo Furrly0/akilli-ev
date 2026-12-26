@@ -37,7 +37,7 @@ const systemIcons = {
 
 export const sceneIcons = { home: HouseIcon, movie: Clapperboard, game: Gamepad2, night: MoonStar, away: DoorOpen };
 
-// Kumandada ne açık: sistem, oda ve eşya. Duvar tableti de cep telefonu da bunu kullanır.
+// Kumandada ne açık: sistem, oda ve eşya. Duvar tableti bunu kullanır.
 export function useTablet(t: HouseTexts) {
   const { house, change } = useHouse();
   const [system, setSystem] = useState<SystemKey>("devices");
@@ -78,9 +78,8 @@ export function useTablet(t: HouseTexts) {
 }
 
 // Kumandanın ekranı: özet, kapı zili, beş sekme ve seçili sistemin ayarları. Çerçevesini kullanan yer çizer.
-// quiet: özet satırı sesli okunmaz (gezerken ışıklar sürekli değişir).
-type Props = { t: HouseTexts; tablet: ReturnType<typeof useTablet>; quiet?: boolean };
-export function HouseTablet({ t, tablet, quiet = false }: Props) {
+type Props = { t: HouseTexts; tablet: ReturnType<typeof useTablet> };
+export function HouseTablet({ t, tablet }: Props) {
   const { house } = useHouse();
   const bellCard = useRef<HTMLDivElement>(null);
   const { system, room, device, openRoom, openSystem, setDevice, pressDevice } = tablet;
@@ -94,7 +93,7 @@ export function HouseTablet({ t, tablet, quiet = false }: Props) {
 
   return (
     <>
-      <p aria-live={quiet ? "off" : "polite"} className="flex justify-between gap-2 text-sm text-muted">
+      <p aria-live="polite" className="flex justify-between gap-2 text-sm text-muted">
         <span>
           {t.summary.lights}: {lightsOn}
         </span>

@@ -21,9 +21,9 @@ import type { HouseTexts } from "./texts";
 const layers = { light: LightLayer, climate: ClimateLayer, security: SecurityLayer, energy: EnergyLayer };
 
 // Gezme modu yalnız seçilince iner; o sırada yerinde aynı boyda koyu bir kutu durur
-const WalkMode = dynamic(() => import("./walk/WalkMode"), {
+const TourMode = dynamic(() => import("./tour/TourMode"), {
   ssr: false,
-  loading: () => <div className="aspect-[1074/756] rounded-card bg-dark md:aspect-[16/10] lg:rounded-frame" />,
+  loading: () => <div className="aspect-video rounded-card bg-dark max-md:h-[46svh] max-md:w-full" />,
 });
 
 const modes = [
@@ -46,7 +46,7 @@ export function LiveHouse({ t }: { t: HouseTexts }) {
       </div>
 
       <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
-        <div role="group" aria-label={t.walk.modes.label} className="grid w-full grid-cols-2 gap-1 rounded-card bg-surface p-1.5 md:w-auto">
+        <div role="group" aria-label={t.tour.modes.label} className="grid w-full grid-cols-2 gap-1 rounded-card bg-surface p-1.5 md:w-auto">
           {modes.map(({ key, Icon }) => (
             <button
               key={key}
@@ -61,17 +61,16 @@ export function LiveHouse({ t }: { t: HouseTexts }) {
               <span className={`grid size-8 place-items-center rounded-full ${key === "walk" ? "bg-accent text-text" : ""}`}>
                 <Icon aria-hidden="true" className="size-5" />
               </span>
-              {t.walk.modes[key]}
+              {t.tour.modes[key]}
             </button>
           ))}
         </div>
-        {mode === "walk" && <p className="text-muted">{t.walk.intro}</p>}
+        {mode === "walk" && <p className="text-muted">{t.tour.intro}</p>}
       </div>
 
-      {/* Geniş ekranda sahne, düğmeleriyle birlikte pencereye sığacak kadar büyür */}
       {mode === "walk" ? (
-        <div className="mt-4 lg:mx-auto lg:max-w-[max(56rem,(100svh-14rem)*1.6)]">
-          <WalkMode t={t} />
+        <div className="mt-4">
+          <TourMode t={t} />
         </div>
       ) : (
         <ManageMode t={t} />
