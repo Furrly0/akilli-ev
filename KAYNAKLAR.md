@@ -63,6 +63,8 @@ Projede kullanılan paketler, yapay zekâ araçları, skill'ler, görseller ve f
 | `public/gorseller/kapi-zili.webp`, `film-karesi.webp` | Akıllı Sistemler, zil kamerası ve televizyondaki film | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); kurye gerçek bir kişi değil |
 | `public/gorseller/oda/*.avif` (`carport.avif` dışında) | Akıllı Sistemler, "Evde gez": giriş, salon, mutfak, teknik oda, yatak odası, banyo | Işıklı fotoğraflar ve salonun perdeli, karanlık kareleri yapay zekâ ile üretildi (Gemini Neon, Nano Banana 3); öbür odaların karanlık kareleri kendi betiğimizle hesaplandı |
 | `public/gorseller/oda/carport.avif` | Akıllı Sistemler, "Evde gez": otopark | Yapay zekâ ile üretildi (Google Flow, Nano Banana 3); arabalar özgün, marka ve logo yok |
+| `public/gorseller/oda/carport-*-yok.avif`, `carport-*-far.avif` | Akıllı Sistemler, "Evde gez": arabanın yeri boşken ve farları yanarken | Otopark görselinden yapay zekâ ile düzenlendi (Google Flow, Nano Banana 3), yalnız arabanın çevresi kodla kesildi |
+| `public/video/otopark/*.mp4` | Akıllı Sistemler, "Evde gez": arabaların çıkışı ve dönüşü | Otopark görselinden yapay zekâ ile üretildi (Google Flow, Veo); hız, kesim ve ters oynatma FFmpeg ile yapıldı, ses yok |
 | `public/gorseller/site.webp` | Hakkımızda, sitenin görünüşü | Yerleşim Blender’da modellendi, gerçek fotoğraf görünümüne yapay zekâ çevirdi; oyun parkı, merdiven ve bisiklet yolunu da o ekledi (Antigravity, Gemini görsel modeli) |
 | `public/gorseller/paylasim.jpg` | Paylaşım kartı (Open Graph) | `ev-yeni.webp` ile aynı görselden kırpıldı |
 | `app/icon.svg` | Tarayıcı sekmesi simgesi | Kodla çizildi |

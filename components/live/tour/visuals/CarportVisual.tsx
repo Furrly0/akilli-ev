@@ -1,27 +1,27 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useHouse } from "../../HouseProvider";
 import { carKeys, type CarKey } from "../../state";
-import { cars, ready } from "../cars";
+import { cars, type Box } from "../cars";
 
-const startLimit = 1200; // klip bu kadar ms'de başlamazsa yumuşak geçişle yetinilir
+const startLimit = 2500; // klip bu kadar ms'de başlamazsa yumuşak geçişle yetinilir
 const full = "absolute inset-0 size-full";
 
 // Otoparkın hareketli katmanı: farlar, şarj ışığı ve arabanın çıkıp dönmesi
 export function CarportVisual() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
-      {ready ? <RealCars /> : <DrawnCars />}
+      <Cars />
       <ChargeGlow />
     </div>
   );
 }
 
-// Gerçek kareler ve klipler: araba kadrajdan sürülerek çıkar, geri geri park olur
-function RealCars() {
+// Araba kadrajdan sürülerek çıkar, geri geri park olur
+function Cars() {
   const { house } = useHouse();
   const still = useReducedMotion();
   const [seen, setSeen] = useState(house.carOut);
@@ -51,8 +51,8 @@ function RealCars() {
     <>
       {carKeys.map((key) => (
         <div key={key}>
-          <Frame src={cars[key].lights} shown={key === house.myCar} />
-          <Frame src={cars[key].empty} shown={key === emptyCar} />
+          <Frame src={cars[key].lights} box={cars[key].box} shown={key === house.myCar} />
+          <Frame src={cars[key].empty} box={cars[key].box} shown={key === emptyCar} />
         </div>
       ))}
       {clip && (
@@ -73,80 +73,15 @@ function RealCars() {
   );
 }
 
-function Frame({ src, shown }: { src: string; shown: boolean }) {
+// Fotoğrafın yalnız arabanın durduğu parçası; altındaki otopark fotoğrafıyla aynı hizada durur
+function Frame({ src, box, shown }: { src: string; box: Box; shown: boolean }) {
   return (
-    <Image
-      src={src}
-      alt=""
-      fill
-      sizes="(width >= 64rem) 60rem, 100vw"
-      className={`object-cover transition-opacity duration-400 ${shown ? "opacity-100" : "opacity-0"}`}
-    />
-  );
-}
-
-// Klipler gelene kadar: farlar parlar, akşam biraz kararır ve arabanın üstüne yumuşak bir gölge iner
-function DrawnCars() {
-  const { house } = useHouse();
-  const still = useReducedMotion();
-  const time = (duration: number, delay = 0) => (still ? { duration: 0 } : { duration, delay });
-
-  return (
-    <>
-      <motion.div
-        initial={false}
-        animate={{ opacity: house.carOut ? 0.35 : 0 }}
-        transition={time(1.2, house.carOut ? 0.5 : 0)}
-        className="absolute inset-0 bg-dark mix-blend-multiply"
-      />
-      {carKeys.map((key) => {
-        const { body, lamps } = cars[key];
-        const out = house.carOut === key;
-        const lit = house.myCar === key;
-        return (
-          <div key={key}>
-            <motion.svg
-              viewBox="0 0 1344 756"
-              initial={false}
-              animate={{ opacity: out ? 0.85 : 0 }}
-              transition={time(1.2, out ? 0.7 : 0)}
-              className={`${full} mix-blend-multiply`}
-            >
-              <radialGradient id={`carport-shade-${key}`}>
-                <stop offset="0.35" stopColor="var(--dark)" />
-                <stop offset="1" stopColor="var(--dark)" stopOpacity="0" />
-              </radialGradient>
-              <ellipse cx={body.x} cy={body.y} rx={body.rx} ry={body.ry} fill={`url(#carport-shade-${key})`} />
-            </motion.svg>
-            <motion.svg
-              viewBox="0 0 1344 756"
-              initial={false}
-              animate={{ opacity: out ? [0.8, 1, 1, 0] : lit ? 0.8 : 0 }}
-              transition={out ? time(1.8) : time(0.5)}
-              className={`${full} mix-blend-screen`}
-            >
-              <radialGradient id={`carport-lamp-${key}`}>
-                <stop offset="0" stopColor="var(--surface)" stopOpacity="0.75" />
-                <stop offset="0.25" stopColor="var(--surface)" stopOpacity="0.28" />
-                <stop offset="1" stopColor="var(--surface)" stopOpacity="0" />
-              </radialGradient>
-              <radialGradient id={`carport-wet-${key}`}>
-                <stop offset="0" stopColor="var(--surface)" stopOpacity="0.2" />
-                <stop offset="1" stopColor="var(--surface)" stopOpacity="0" />
-              </radialGradient>
-              {lamps.map(({ shape, center: [x, y] }) => (
-                <g key={shape}>
-                  <ellipse cx={x} cy={y} rx="46" ry="24" fill={`url(#carport-lamp-${key})`} />
-                  {/* Islak zemindeki kısa yansıma */}
-                  <ellipse cx={x} cy="566" rx="36" ry="34" fill={`url(#carport-wet-${key})`} />
-                  <path d={shape} fill="var(--surface)" />
-                </g>
-              ))}
-            </motion.svg>
-          </div>
-        );
-      })}
-    </>
+    <div
+      className={`absolute transition-opacity duration-400 ${shown ? "opacity-100" : "opacity-0"}`}
+      style={{ left: `${box.left}%`, top: `${box.top}%`, width: `${box.width}%`, height: `${box.height}%` }}
+    >
+      <Image src={src} alt="" fill sizes="(width >= 64rem) 22rem, 40vw" />
+    </div>
   );
 }
 
